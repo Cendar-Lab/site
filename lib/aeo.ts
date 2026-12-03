@@ -1,0 +1,31 @@
+export const aeo = {
+  path: "/services/aeo",
+  title: "AEO Services for B2B & AI Search Visibility",
+  name: "AEO Services & Technical Implementation",
+  description: "Improve your B2B website’s readiness for AI search. Get an AEO audit, content priorities and technical implementation from Cendar Lab.",
+  deliverables: [
+    { title: "A prioritized audit", body: "Find what holds your most important pages back. Review content, crawlability and the path from a buyer’s question to your offer.", output: "Page-level findings, evidence and a prioritized improvement plan." },
+    { title: "Buyer-focused content recommendations", body: "Answer the questions that help buyers compare options and choose a next step. Clarify your expertise, support your claims and give each page a purpose.", output: "Question map, editorial priorities and reviewed page copy." },
+    { title: "Scoped technical implementation", body: "Turn the agreed findings into working improvements across metadata, internal links, accessible content and structured data.", output: "Versioned changes and checks before and after release." },
+    { title: "A measurement plan", body: "Connect search and AI discovery observations with visits, qualified inquiries and business outcomes. Establish the available baseline and agree on what to review next.", output: "Measurement definitions, dated observations and an improvement backlog." },
+  ],
+  process: [
+    ["Understand the business", "Agree on audience, expertise, offers and the outcome that matters. Confirm which facts, sources and examples can be published."],
+    ["Establish the baseline", "Inventory existing pages and available data. Missing access is recorded as unmeasured, not zero traffic. Identify trust and technical issues before proposing more content."],
+    ["Build and verify", "Improve selected pages and their discovery paths. Check claims, sources, mobile presentation, HTML, metadata and structured data before an approved release."],
+    ["Observe and refine", "Repeat the agreed measurements with context and dates. Refine content and implementation without attributing every change to a single intervention."],
+  ],
+  faqs: [
+    ["What is Answer Engine Optimization?", "Answer Engine Optimization (AEO) is the practice of making useful, trustworthy information easier for search and AI answer systems to discover, understand and cite. It combines clear answers, identifiable expertise, supporting evidence and accessible web content. It does not give a publisher control over an AI system's response."],
+    ["Does AEO replace SEO?", "No. Crawlable pages, useful content, sound site architecture and accurate metadata still matter. AEO adds attention to the questions people ask, how claims retain their meaning when extracted and whether answers refer to the right sources."],
+    ["Can you guarantee AI citations or search rankings?", "No provider can guarantee that an AI system will cite a page or that a search engine will award a particular position. We scope the research, content, technical implementation and verification we can deliver. Outcomes remain subject to the platform, competition and the available evidence."],
+    ["What do we receive from an AEO audit?", "An agreed URL inventory, findings with supporting evidence, a prioritized fix list, proposed owners and acceptance checks. We distinguish what was inspected from what still requires access. The report is not a platform certification or a promise of AI visibility."],
+    ["Can you implement the audit findings?", "Yes, implementation can be included after reviewing the website, repository, hosting and approval requirements. We agree on changes, test them in isolation and prepare recovery before a separately approved release. An audit does not authorize production changes."],
+    ["How is this different from an automated AI visibility score?", "A score summarizes a tool's selected inputs and method. Our scoped review examines specific pages and records the evidence behind each finding, the proposed correction and how it will be checked. Where AI answers are sampled, we record their conditions and limits rather than treating one response as universal visibility."],
+    ["How do you measure AEO?", "We agree on a question sample and record the system, date, language, search availability and cited URLs. We compare these observations with available search, referral and business data. Answers can vary between runs; citations without clicks and visits without a referrer can remain unobserved."],
+    ["Are special AI files or schema enough?", "No. Structured data must describe the visible page, and llms.txt is an optional discovery aid—not a guarantee of inclusion. Neither replaces source quality, accessible HTML, indexability or genuinely useful content."],
+    ["Does this include automatic email campaigns?", "Not by default. We can scope email strategy, content and implementation, but a contact form is not newsletter permission. Sender identity, consent, suppression, unsubscribe behavior and delivery handling need validation before any approved sending."],
+    ["Do you still work on AI, cloud and software?", "Yes. Marketing is led by an AEO specialty, while cloud infrastructure, agent systems, software development and integrations remain part of Cendar Lab. The project determines whether marketing, engineering or both are needed."],
+    ["How are scope and price agreed?", "We review the current site, goals, available access, content and implementation requirements before proposing deliverables, responsibilities, pricing and review points. There is no universal package, fixed delivery promise or prepaid ranking outcome on this page."],
+  ],
+} as const;

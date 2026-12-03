@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+<title id="title">Three files at a site root, three different jobs</title><desc id="desc">robots.txt states crawl permission, sitemap.xml lists every URL for discovery, and llms.txt offers a short curated summary read on demand by an agent. None of the three is a ranking signal.</desc>
+<rect width="1200" height="630" rx="28" fill="#f7f8f4"/>
+<path d="M56 104H1144M56 568H1144" stroke="#b7c7ba"/>
+<text x="56" y="70" font-family="Georgia,serif" font-size="34" fill="#243c36">Cendar Lab<tspan x="1144" text-anchor="end" font-family="Arial,sans-serif" font-size="20">FIELD NOTES / MACHINE-READABLE FILES</tspan></text>
+<text x="56" y="180" font-family="Georgia,serif" font-size="56" fill="#243c36">Three files. Three jobs.</text>
+<g fill="#dce8dc" stroke="#b7c7ba"><rect x="56" y="224" width="340" height="252" rx="18"/><rect x="430" y="224" width="340" height="252" rx="18"/></g>
+<rect x="804" y="224" width="340" height="252" rx="18" fill="#243c36"/>
+<g font-family="Arial,sans-serif" font-size="19" fill="#4d6554"><text x="88" y="266">PERMISSION</text><text x="462" y="266">DISCOVERY</text></g>
+<text x="836" y="266" font-family="Arial,sans-serif" font-size="19" fill="#dce8dc">ORIENTATION</text>
+<g font-family="Georgia,serif" font-size="36" fill="#243c36"><text x="88" y="318">robots.txt</text><text x="462" y="318">sitemap.xml</text></g>
+<text x="836" y="318" font-family="Georgia,serif" font-size="36" fill="#f7f8f4">llms.txt</text>
+<g font-family="Arial,sans-serif" font-size="21" fill="#3d5348"><text x="88" y="366">May you fetch this?</text><text x="88" y="398">Read by crawlers,</text><text x="88" y="430">on their schedule.</text><text x="462" y="366">Every URL we have.</text><text x="462" y="398">Exhaustive, machine</text><text x="462" y="430">oriented, no editing.</text></g>
+<g font-family="Arial,sans-serif" font-size="21" fill="#dce8dc"><text x="836" y="366">The five things</text><text x="836" y="398">worth reading.</text><text x="836" y="430">Fetched on demand.</text></g>
+
+<text x="56" y="524" font-family="Arial,sans-serif" font-size="25" fill="#285b48">Google: &#8220;You don&#8217;t need to create new machine readable files, AI text files, or markup&#8221;</text>
+<text x="56" y="605" font-family="Arial,sans-serif" font-size="20" fill="#285b48">NAVIGATION, NOT ADJUDICATION</text><text x="1144" y="605" text-anchor="end" font-family="Arial,sans-serif" font-size="20" fill="#285b48">cendarlab.com</text>
+</svg>

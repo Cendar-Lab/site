@@ -1,0 +1,22 @@
+node_modules/
+.next/
+.env*
+!.env.example
+.local-data/
+*.tsbuildinfo
+*.blend1
+test-results/
+playwright-report/
+
+# Datasets e artefatos de ML ficam no GCS (scripts/cendar-data.ts); o Git guarda so o manifest.json
+*.jsonl
+*.parquet
+*.safetensors
+*.gguf
+*.bin
+*.pt
+*.ckpt
+*.tar.gz
+checkpoints/
+mlruns/
+wandb/

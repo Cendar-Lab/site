@@ -1,0 +1,6 @@
+# Texto em LF para o runtime Linux; scripts nativos Windows em CRLF.
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.psm1 text eol=crlf
+*.cmd text eol=crlf
+*.bat text eol=crlf

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+<title id="title">Model Context Protocol (MCP) in Production Architecture</title>
+<desc id="desc">Architectural diagram illustrating the Model Context Protocol topology: Host runtime managing language models and clients, routing JSON-RPC 2.0 messages over Stdio and SSE transports to isolated MCP Servers connected to databases and APIs.</desc>
+<rect width="1200" height="630" rx="28" fill="#f7f8f4"/>
+<path d="M56 104H1144M56 568H1144" stroke="#b7c7ba"/>
+<text x="56" y="70" font-family="Georgia,serif" font-size="34" fill="#243c36">Cendar Lab<tspan x="1144" text-anchor="end" font-family="Arial,sans-serif" font-size="20">FIELD NOTES / AI AGENT INFRASTRUCTURE</tspan></text>
+<text x="56" y="175" font-family="Georgia,serif" font-size="52" fill="#243c36">Model Context Protocol. Three boundaries.</text>
+
+<!-- Card 1: Host & Client Layer -->
+<rect x="56" y="215" width="340" height="270" rx="18" fill="#dce8dc" stroke="#b7c7ba"/>
+<text x="80" y="255" font-family="Arial,sans-serif" font-size="16" font-weight="bold" fill="#4d6554">HOST &amp; CLIENT LAYER</text>
+<text x="80" y="298" font-family="Georgia,serif" font-size="28" fill="#243c36">Agent Runtime</text>
+<g font-family="Arial,sans-serif" font-size="16" fill="#3d5348">
+  <text x="80" y="342">&#8226; Harness (Pi, Claude, IDE)</text>
+  <text x="80" y="374">&#8226; Model context window</text>
+  <text x="80" y="406">&#8226; Dynamic tool indexing</text>
+  <text x="80" y="438">&#8226; HITL authorization gate</text>
+</g>
+
+<!-- Card 2: Transport & Wire Protocol -->
+<rect x="430" y="215" width="340" height="270" rx="18" fill="#e8eee8" stroke="#b7c7ba"/>
+<text x="454" y="255" font-family="Arial,sans-serif" font-size="16" font-weight="bold" fill="#4d6554">WIRE PROTOCOL</text>
+<text x="454" y="298" font-family="Georgia,serif" font-size="28" fill="#243c36">JSON-RPC 2.0</text>
+<g font-family="Arial,sans-serif" font-size="16" fill="#3d5348">
+  <text x="454" y="342">&#8226; Stdio: local child process</text>
+  <text x="454" y="374">&#8226; SSE: cloud-native streaming</text>
+  <text x="454" y="406">&#8226; Capability negotiation</text>
+  <text x="454" y="438">&#8226; Structured error codes</text>
+</g>
+
+<!-- Card 3: MCP Servers & Resources -->
+<rect x="804" y="215" width="340" height="270" rx="18" fill="#243c36"/>
+<text x="828" y="255" font-family="Arial,sans-serif" font-size="16" font-weight="bold" fill="#dce8dc">ISOLATED SERVERS</text>
+<text x="828" y="298" font-family="Georgia,serif" font-size="28" fill="#f7f8f4">Backend Tools</text>
+<g font-family="Arial,sans-serif" font-size="16" fill="#dce8dc">
+  <text x="828" y="342">&#8226; Tools (actions with schema)</text>
+  <text x="828" y="374">&#8226; Resources (read-only URIs)</text>
+  <text x="828" y="406">&#8226; Sandboxed execution</text>
+  <text x="828" y="438">&#8226; OpenTelemetry metrics</text>
+</g>
+
+<text x="56" y="525" font-family="Arial,sans-serif" font-size="22" fill="#285b48">Eliminating N&#215;M custom integrations with standardized, secure model interfaces</text>
+<text x="56" y="605" font-family="Arial,sans-serif" font-size="20" fill="#285b48">STANDARDIZED CLIENT-SERVER ARCHITECTURE FOR AI AGENTS</text>
+<text x="1144" y="605" text-anchor="end" font-family="Arial,sans-serif" font-size="20" fill="#285b48">cendarlab.com</text>
+</svg>

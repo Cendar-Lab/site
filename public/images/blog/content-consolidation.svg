@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+<title id="title">Content consolidation workflow: resolving cannibalization into single authority</title>
+<desc id="desc">How overlapping articles competing for identical search queries are audited, synthesized into an authoritative canonical page, and connected via permanent 301 redirects and sitemap updates.</desc>
+<rect width="1200" height="630" rx="28" fill="#f7f8f4"/>
+<path d="M56 104H1144M56 568H1144" stroke="#b7c7ba"/>
+<text x="56" y="70" font-family="Georgia,serif" font-size="34" fill="#243c36">Cendar Lab<tspan x="1144" text-anchor="end" font-family="Arial,sans-serif" font-size="20">FIELD NOTES / TECHNICAL SEO &amp; AEO</tspan></text>
+<text x="56" y="180" font-family="Georgia,serif" font-size="56" fill="#243c36">Content consolidation. One authority.</text>
+
+<rect x="56" y="224" width="516" height="252" rx="18" fill="#f0f3ee" stroke="#b7c7ba"/>
+<text x="88" y="266" font-family="Arial,sans-serif" font-size="19" fill="#7a423e">FRAGMENTED ARCHITECTURE (BEFORE)</text>
+<text x="88" y="318" font-family="Georgia,serif" font-size="36" fill="#243c36">Split Authority</text>
+<g font-family="Arial,sans-serif" font-size="20" fill="#3d5348">
+  <text x="88" y="366">&#8226; 3 competing URLs targeting identical queries</text>
+  <text x="88" y="400">&#8226; Divided backlinks and volatile SERP rankings</text>
+  <text x="88" y="434">&#8226; Weak, partial document chunks in RAG models</text>
+</g>
+
+<rect x="628" y="224" width="516" height="252" rx="18" fill="#243c36"/>
+<text x="660" y="266" font-family="Arial,sans-serif" font-size="19" fill="#dce8dc">UNIFIED ARCHITECTURE (AFTER 301)</text>
+<text x="660" y="318" font-family="Georgia,serif" font-size="36" fill="#f7f8f4">Canonical Authority</text>
+<g font-family="Arial,sans-serif" font-size="20" fill="#dce8dc">
+  <text x="660" y="366">&#8226; Single master guide with comprehensive facts</text>
+  <text x="660" y="400">&#8226; Concentrated link equity via 301 redirects</text>
+  <text x="660" y="434">&#8226; High-entropy primary source for AI citations</text>
+</g>
+
+<text x="56" y="524" font-family="Arial,sans-serif" font-size="25" fill="#285b48">Google: &#8220;A 301 redirect is the strongest signal that a page has permanently moved&#8221;</text>
+<text x="56" y="605" font-family="Arial,sans-serif" font-size="20" fill="#285b48">ONE EXHAUSTIVE RESOURCE OUTPERFORMS THREE THIN PAGES</text>
+<text x="1144" y="605" text-anchor="end" font-family="Arial,sans-serif" font-size="20" fill="#285b48">cendarlab.com</text>
+</svg>

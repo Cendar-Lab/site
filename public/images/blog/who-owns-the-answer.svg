@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+<title id="title">Who owns the answer: entity consensus vs factual drift</title>
+<desc id="desc">How search engines and generative AI models resolve authorship and factual consensus across digital touchpoints, contrasting cross-platform drift with unified entity resolution and empirical provenance.</desc>
+<rect width="1200" height="630" rx="28" fill="#f7f8f4"/>
+<path d="M56 104H1144M56 568H1144" stroke="#b7c7ba"/>
+<text x="56" y="70" font-family="Georgia,serif" font-size="34" fill="#243c36">Cendar Lab<tspan x="1144" text-anchor="end" font-family="Arial,sans-serif" font-size="20">FIELD NOTES / ENTITY AEO &amp; AUTHORSHIP</tspan></text>
+<text x="56" y="180" font-family="Georgia,serif" font-size="56" fill="#243c36">Who owns the answer? Identity &amp; consensus.</text>
+
+<rect x="56" y="224" width="516" height="252" rx="18" fill="#f0f3ee" stroke="#b7c7ba"/>
+<text x="88" y="266" font-family="Arial,sans-serif" font-size="19" fill="#7a423e">FACTUAL DRIFT (CONFIDENCE COLLAPSE)</text>
+<text x="88" y="318" font-family="Georgia,serif" font-size="36" fill="#243c36">Contradictory Touchpoints</text>
+<g font-family="Arial,sans-serif" font-size="20" fill="#3d5348">
+  <text x="88" y="366">&#8226; Website, PDF, and social cite divergent facts</text>
+  <text x="88" y="400">&#8226; Anonymous bylines lack external graph links</text>
+  <text x="88" y="434">&#8226; AI models detect conflict and omit citations</text>
+</g>
+
+<rect x="628" y="224" width="516" height="252" rx="18" fill="#243c36"/>
+<text x="660" y="266" font-family="Arial,sans-serif" font-size="19" fill="#dce8dc">FACTUAL CONSENSUS (VERIFIED ATTRIBUTION)</text>
+<text x="660" y="318" font-family="Georgia,serif" font-size="36" fill="#f7f8f4">Unified Entity Graph</text>
+<g font-family="Arial,sans-serif" font-size="20" fill="#dce8dc">
+  <text x="660" y="366">&#8226; Canonical Organization &amp; Person nodes (@id)</text>
+  <text x="660" y="400">&#8226; Empirical arithmetic and dated methodology</text>
+  <text x="660" y="434">&#8226; High-confidence primary source citation</text>
+</g>
+
+<text x="56" y="524" font-family="Arial,sans-serif" font-size="25" fill="#285b48">KDD 2024 GEO Study: Authoritative data and statistics improve AI citation probability by up to 40%</text>
+<text x="56" y="605" font-family="Arial,sans-serif" font-size="20" fill="#285b48">PRIMARY PROVENANCE OUTWEIGHS RECYCLED PROSE</text>
+<text x="1144" y="605" text-anchor="end" font-family="Arial,sans-serif" font-size="20" fill="#285b48">cendarlab.com</text>
+</svg>

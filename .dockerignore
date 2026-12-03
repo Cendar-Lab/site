@@ -1,0 +1,16 @@
+.git
+.github
+node_modules
+.next
+out
+dist
+.turbo
+.env*
+!.env.example
+.local-data
+assets
+*.tsbuildinfo
+*.log
+*.tmp
+.DS_Store
+Thumbs.db

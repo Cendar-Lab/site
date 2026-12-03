@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+<title id="title">Google Search Console and AI traffic: reporting reality vs blind spots</title>
+<desc id="desc">Google Search Console aggregates AI Overviews into standard Web search metrics and hides zero-click answer reads. External AI engines like ChatGPT and Perplexity require GA4 and server log telemetry.</desc>
+<rect width="1200" height="630" rx="28" fill="#f7f8f4"/>
+<path d="M56 104H1144M56 568H1144" stroke="#b7c7ba"/>
+<text x="56" y="70" font-family="Georgia,serif" font-size="34" fill="#243c36">Cendar Lab<tspan x="1144" text-anchor="end" font-family="Arial,sans-serif" font-size="20">FIELD NOTES / SEARCH REPORTING &amp; AEO</tspan></text>
+<text x="56" y="180" font-family="Georgia,serif" font-size="56" fill="#243c36">Search Console. What it hides.</text>
+
+<rect x="56" y="224" width="516" height="252" rx="18" fill="#dce8dc" stroke="#b7c7ba"/>
+<text x="88" y="266" font-family="Arial,sans-serif" font-size="19" fill="#4d6554">WHAT GSC ACTUALLY REPORTS</text>
+<text x="88" y="318" font-family="Georgia,serif" font-size="36" fill="#243c36">Aggregated Web</text>
+<g font-family="Arial,sans-serif" font-size="20" fill="#3d5348">
+  <text x="88" y="366">&#8226; AI Overviews merged into 'Web' search</text>
+  <text x="88" y="400">&#8226; Impression logged only if link in viewport</text>
+  <text x="88" y="434">&#8226; Position 1 assigned to AI Overview container</text>
+</g>
+
+<rect x="628" y="224" width="516" height="252" rx="18" fill="#243c36"/>
+<text x="660" y="266" font-family="Arial,sans-serif" font-size="19" fill="#dce8dc">THE THREE CRITICAL BLIND SPOTS</text>
+<text x="660" y="318" font-family="Georgia,serif" font-size="36" fill="#f7f8f4">Zero-Click &amp; Agents</text>
+<g font-family="Arial,sans-serif" font-size="20" fill="#dce8dc">
+  <text x="660" y="366">&#8226; Zero-click answer reads (0 clicks logged)</text>
+  <text x="660" y="400">&#8226; 100% blind to Perplexity, ChatGPT &amp; Claude</text>
+  <text x="660" y="434">&#8226; Anonymizes multi-sentence conversational queries</text>
+</g>
+
+<text x="56" y="524" font-family="Arial,sans-serif" font-size="25" fill="#285b48">Google: &#8220;Clicks and impressions from AI Overviews are included in standard Search reports&#8221;</text>
+<text x="56" y="605" font-family="Arial,sans-serif" font-size="20" fill="#285b48">MEASURE AI REFERRALS VIA GA4 AND SERVER LOGS, NOT VENDOR ESTIMATES</text>
+<text x="1144" y="605" text-anchor="end" font-family="Arial,sans-serif" font-size="20" fill="#285b48">cendarlab.com</text>
+</svg>

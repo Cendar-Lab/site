@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+<title id="title">One robots.txt, three separate decisions</title><desc id="desc">A single robots.txt file branches into three independent decisions: model training, search indexing and a fetch requested by a person. Each vendor names a different user agent for each one.</desc>
+<rect width="1200" height="630" rx="28" fill="#f7f8f4"/>
+<path d="M56 104H1144M56 568H1144" stroke="#b7c7ba"/>
+<text x="56" y="70" font-family="Georgia,serif" font-size="34" fill="#243c36">Cendar Lab<tspan x="1144" text-anchor="end" font-family="Arial,sans-serif" font-size="20">FIELD NOTES / CRAWLER ACCESS</tspan></text>
+<text x="56" y="176" font-family="Georgia,serif" font-size="50" fill="#243c36">One file. Three decisions.</text>
+<rect x="56" y="302" width="268" height="104" rx="16" fill="#243c36"/>
+<text x="84" y="346" font-family="Arial,sans-serif" font-size="19" fill="#dce8dc">YOUR SITE ROOT</text>
+<text x="84" y="382" font-family="Georgia,serif" font-size="34" fill="#f7f8f4">robots.txt</text>
+<g stroke="#285b48" fill="none" stroke-width="3"><path d="M324 354h52v-100h54M376 354h54M376 354v100h54"/><path d="m424 244 12 10-12 10m0 80 12 10-12 10m0 80 12 10-12 10"/></g>
+<g fill="#dce8dc" stroke="#b7c7ba"><rect x="446" y="212" width="698" height="84" rx="14"/><rect x="446" y="312" width="698" height="84" rx="14"/><rect x="446" y="412" width="698" height="84" rx="14"/></g>
+<g font-family="Georgia,serif" font-size="31" fill="#243c36"><text x="478" y="250">Model training</text><text x="478" y="350">Search indexing</text><text x="478" y="450">Fetch a person asked for</text></g>
+<g font-family="Arial,sans-serif" font-size="19" fill="#4d6554"><text x="478" y="280">GPTBot · ClaudeBot · Google-Extended</text><text x="478" y="380">OAI-SearchBot · Claude-SearchBot · PerplexityBot</text><text x="478" y="480">ChatGPT-User · Claude-User · Perplexity-User</text></g>
+<g font-family="Arial,sans-serif" font-size="18" fill="#285b48" text-anchor="end"><text x="1116" y="250">no link back</text><text x="1116" y="350">your visibility</text><text x="1116" y="450">robots.txt may not apply</text></g>
+<text x="56" y="540" font-family="Arial,sans-serif" font-size="24" fill="#285b48">Blocking a search agent is a documented visibility cost, not a neutral default.</text>
+<text x="56" y="605" font-family="Arial,sans-serif" font-size="20" fill="#285b48">DECIDE EACH ROW SEPARATELY</text><text x="1144" y="605" text-anchor="end" font-family="Arial,sans-serif" font-size="20" fill="#285b48">cendarlab.com</text>
+</svg>

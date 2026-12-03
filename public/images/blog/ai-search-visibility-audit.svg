@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+<title id="title">AI search: four evidence layers</title>
+<desc id="desc">Separate cards for access, indexing, citation and visit. Each has its own evidence source; a successful access check does not prove the other three.</desc>
+<rect width="1200" height="630" fill="#f7f8f4"/>
+<rect width="1200" height="10" fill="#ab5c35"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="64" y="66" fill="#ab5c35" font-size="18" font-weight="700" letter-spacing="3">CENDAR LAB / AI SEARCH AUDIT</text>
+<text x="64" y="146" fill="#243c36" font-size="52" font-weight="700">One claim. One evidence record.</text>
+<text x="64" y="196" fill="#52685d" font-size="24">A working page is the start of the investigation.</text>
+<g stroke="#bdcbc2" stroke-width="2" fill="#eef2ec">
+<rect x="64" y="270" width="250" height="210" rx="20"/>
+<rect x="338" y="270" width="250" height="210" rx="20"/>
+<rect x="612" y="270" width="250" height="210" rx="20"/>
+<rect x="886" y="270" width="250" height="210" rx="20"/>
+</g>
+<g fill="#ab5c35" font-size="19" font-weight="700"><text x="88" y="313">01</text><text x="362" y="313">02</text><text x="636" y="313">03</text><text x="910" y="313">04</text></g>
+<g fill="#243c36" font-size="30" font-weight="700"><text x="88" y="364">Access</text><text x="362" y="364">Indexing</text><text x="636" y="364">Citation</text><text x="910" y="364">Visit</text></g>
+<g fill="#52685d" font-size="20"><text x="88" y="410">HTTP + HTML</text><text x="362" y="410">Search Console</text><text x="636" y="410">Saved answer</text><text x="910" y="410">Analytics</text></g>
+<g fill="#52685d" font-size="17"><text x="88" y="445">What was served?</text><text x="362" y="445">What was indexed?</text><text x="636" y="445">What was linked?</text><text x="910" y="445">What was observed?</text></g>
+<path d="M64 536H1136" stroke="#bdcbc2" stroke-width="2"/>
+<text x="64" y="582" fill="#52685d" font-size="21">Unknown stays unknown until the next check.</text>
+<text x="1060" y="584" fill="#243c36" font-family="Georgia, serif" font-size="38">cl.</text>
+</g></svg>

@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "name": "Cendar Lab",
+  "url": "https://cendarlab.com",
+  "tagline": "AEO-focused marketing and AI, cloud and software engineering",
+  "description": "Cendar Lab provides AEO-led marketing, SEO, custom software engineering, and AI workflow automation for B2B enterprises. Remote delivery from Brazil with English operations.",
+  "service_areas": [
+    {
+      "name": "AEO & Generative Engine Optimization",
+      "slug": "aeo",
+      "url": "https://cendarlab.com/services/aeo",
+      "description": "Strategy, structured data, entity optimization, and machine-readability to optimize brand presence in LLM answer engines and autonomous agents."
+    },
+    {
+      "name": "Workflow Automation & Systems Integration",
+      "slug": "workflow-automation",
+      "url": "https://cendarlab.com/services/workflow-automation",
+      "description": "Connecting operational triggers to verified actions, custom API integrations, and agentic workflows for US/UK/global B2B service firms."
+    },
+    {
+      "name": "Model Context Protocol (MCP) & Agent Readiness",
+      "slug": "mcp-engineering",
+      "url": "https://cendarlab.com/#engineering",
+      "description": "Design, implementation, and deployment of Model Context Protocol (MCP) servers and headless architectures for autonomous agent consumption."
+    }
+  ],
+  "agent_endpoints": {
+    "llms_txt": "https://cendarlab.com/llms.txt",
+    "catalog": "https://cendarlab.com/ai-catalog.json",
+    "project_inquiry": "https://cendarlab.com/#project-inquiry"
+  },
+  "procurement": {
+    "engagement_model": "Scoped project work with fixed milestones, deliverables, and transparent contracts. No subscription lock-in or unmeasured promises.",
+    "harness_compatibility": ["Claude", "Gemini", "OpenAI", "Anthropic MCP", "Bun", "Node.js"]
+  }
+}
+

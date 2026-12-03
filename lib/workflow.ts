@@ -1,0 +1,35 @@
+export const workflow = {
+  path: "/services/workflow-automation",
+  title: "Workflow Automation & CRM Integration",
+  description: "Connect CRM, onboarding and delivery with custom workflow automation. Reduce manual handoffs and plan your integration with Cendar Lab.",
+  headline: "Move work forward",
+  headlineAccent: "without the manual handoffs.",
+  intro: "Connect your CRM, onboarding and delivery tools so your team spends less time copying information and chasing the next step. Start with the workflow that slows your business down.",
+  cta: "Plan my workflow automation",
+  secondaryCta: "See a sales-to-delivery workflow",
+  problems: [
+    ["The deal is won. The setup starts over.", "Someone copies the contact, scope, and deadline from the CRM into a project brief. Then enters them again in a spreadsheet.", "CRM → Project setup"],
+    ["The brief is in three different inboxes.", "A missing document stalls onboarding. The team has to chase the client before anyone can start the work.", "Intake → Onboarding"],
+    ["The status depends on who you ask.", "Sales sees one date. Operations sees another. Finding the next action means checking several tools.", "Project tools → Reporting"],
+  ],
+  steps: [
+    ["Use the deal as the starting point", "Read the agreed client, scope, and contact fields from your CRM."],
+    ["Check what delivery needs", "Validate required details. Flag missing information for a person to review."],
+    ["Create the project record", "Pass the approved details to your project tool. A repeated trigger should not create a duplicate."],
+    ["Assign the owner and first tasks", "Apply the responsibilities, checklist, and approval steps agreed with your team."],
+    ["Keep the handoff visible", "Show what was created, what needs attention, and who should act next."],
+  ],
+  process: [
+    ["Map the handoff", "Trace the information, tools and people involved. Agree on the workflow, exceptions, scope and project quote before building.", "Field map + project scope"],
+    ["Connect the systems", "Build the agreed integrations and recovery paths. Put client details, ownership and the next task where they belong.", "Connected workflow + exception handling"],
+    ["Verify the result", "Test permissions, incomplete records, duplicate triggers and failed connections. Hand over access, documentation and operating instructions.", "Acceptance checks + handover"],
+  ],
+  faqs: [
+    ["We already use Zapier or a native connector. Do we need custom code?", "Maybe not. We review the features you already pay for first. Custom development makes sense when the existing connector cannot handle your fields, permissions, approval steps, or exceptions."],
+    ["Can you work with our CRM and project tools?", "We check the available APIs, plans, and access requirements before committing to an integration. A tool name alone is not enough to confirm what can be connected."],
+    ["What determines the price?", "The number of systems, the data to map, approval rules, failure handling, and any migration work. You receive a project-specific scope and quote—not a subscription bundle."],
+    ["Do we need AI for this?", "No. Moving agreed fields between tools usually needs clear rules, not AI. We consider AI only for tasks that need it and can be evaluated, such as extracting information from unstructured documents."],
+    ["How long does a build take?", "Timing depends on the workflow, API access, test data, and your team's review availability. Milestones are part of the proposal; we do not attach the same deadline to every project."],
+    ["Who operates it after handover?", "We agree on access, documentation, third-party costs, and responsibilities in the proposal. Maintenance or ongoing support can be scoped separately. Your team should know what to do when a connection needs attention."],
+  ],
+} as const;

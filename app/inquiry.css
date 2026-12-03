@@ -1,0 +1,36 @@
+/* Shared form and consent refinements; legacy page layout remains untouched. */
+select, summary { font: inherit; }
+select:focus-visible, summary:focus-visible { outline: 3px solid #ab5c35; outline-offset: 5px; }
+.inquiry-form { gap: 18px; }
+.inquiry-form fieldset { border: 0; padding: 0; margin: 0; min-width: 0; display: grid; grid-template-columns: 1fr; gap: 20px; }
+.inquiry-form label { font-size: 14px; line-height: 1.5; font-weight: 500; }
+.inquiry-form input:not([type=checkbox]), .inquiry-form textarea, .inquiry-form select { width: 100%; font-size: 16px; line-height: 1.5; border: 1px solid var(--color-muted); background: var(--color-surface); border-radius: 6px; min-height: 48px; padding: 12px; color: var(--color-ink); margin-top: 8px; }
+.inquiry-form .field-help { font-size: 14px; line-height: 1.6; margin-top: 8px; }
+.inquiry-form .field-error { display: block; font-size: 14px; line-height: 1.6; color: #993d2c; }
+.inquiry-form .field-error:empty { display: none; }
+.inquiry-form .consent { font-size: 14px; align-items: flex-start; }
+.inquiry-form .consent input { margin: 4px 0; }
+.inquiry-form .button { justify-content: space-between; font-size: 15px; min-height: 54px; gap: 12px; padding-inline: 18px; }
+.inquiry-form .button:disabled { opacity: .7; transform: none; }
+@media (max-width: 360px) {
+  .inquiry-form .button { font-size: 14px; gap: 6px; padding-inline: 10px; }
+  .inquiry-form .button > svg { display: none; }
+}
+.inquiry-form .form-status { font-size: 15px; }
+.inquiry-form .form-status:empty { display: none; }
+.inquiry-form .text-link { background: transparent; border: 0; color: var(--color-accent); text-decoration: underline; padding: 10px 0; }
+.inquiry-form [aria-invalid=true] { border-color: #993d2c; }
+.inquiry-form [disabled] { cursor: not-allowed; }
+.project-details { border-block: 1px solid var(--line); padding-block: 4px 12px; }
+.project-details summary { min-height: 48px; padding-block: 12px; cursor: pointer; font-size: 14px; }
+.project-details > div { margin-block: 16px; }
+.error-summary { padding: 18px; border: 1px solid #993d2c; border-radius: 8px; }
+.error-summary button { display: block; color: #993d2c; text-decoration: underline; background: transparent; border: 0; min-height: 44px; text-align: left; padding: 8px 0; }
+.consent-banner { position: static; max-width: 1160px; width: calc(100% - 40px); margin: 0 auto 24px; box-shadow: none; border: 1px solid var(--line); }
+.consent-banner p { font-size: 14px; max-width: 75ch; }
+.consent-banner button { font-size: 14px; margin-block: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .button { transition: none; }
+  .button:hover { transform: none; }
+}
