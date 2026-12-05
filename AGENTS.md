@@ -18,5 +18,5 @@ Cada PR tem prévia em `*.previa.cendarlab.com`. Deploy e banco pedem o titular.
 - Sem segredo no repo: `DATABASE_URL` vem do cofre. Nada de `.env` no git.
 
 ## Git
-Branch `<tipo>/<assunto>` a partir da `main`, PR em rascunho no primeiro commit; o robô `prs-em-dia` mescla.
+Branch `<tipo>/<assunto>` a partir da `main`, PR em rascunho no primeiro commit; o `ci-proprio` mescla. A fonte é o Forgejo (`origin` = `git.cendarlab.com`, onde o PR é aberto, rascunho = título com prefixo `WIP:`); o remoto `github` é só a vitrine pública, que o Forgejo atualiza depois de cada mescla na `main`.
 Padrão geral: `factory/agentes/padrao-trabalho.md`.

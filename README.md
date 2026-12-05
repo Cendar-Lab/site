@@ -42,6 +42,11 @@ The image is built on the KVM 4 from this repository by `harness/site/site.sh co
 by `harness/site/site.sh ligar` in [Cendar-Lab/cendar](https://github.com/Cendar-Lab/cendar). Each pull request gets
 a preview at `*.previa.cendarlab.com`.
 
+## Where the code lives
+
+The source of truth is `git.cendarlab.com` (Forgejo, private). Pull requests are opened and merged there; CI is the
+`ci-kvm4` status. This GitHub repository is a public mirror: Forgejo pushes `main` here after every merge.
+
 ## Structure
 
 - app/ - routes (portfolio, services, solutions, blog, tools, resume) and APIs (`contact`, `events`, `badge/aeo`)
