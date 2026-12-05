@@ -36,7 +36,7 @@ test("real PostgreSQL handles concurrent retries with the insert-only runtime ro
     from portfolio.opportunities o where o.lead_id in (${id}::uuid,${secondId}::uuid)`;
   expect(pipeline).toHaveLength(2);
   expect(pipeline[0].contact_id).toBe(pipeline[1].contact_id);
-  expect(pipeline.every(row => row.activities === 1)).toBe(true);
+  expect(pipeline.every((row: { activities: number }) => row.activities === 1)).toBe(true);
 });
 test("intake role cannot list, edit or delete private leads", async () => {
   for (const query of ["select * from portfolio.leads", "update portfolio.leads set data = '{}' where false", "delete from portfolio.leads where false"]) {
