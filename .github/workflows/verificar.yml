@@ -2,10 +2,9 @@ name: verificar
 
 # Roda o alvo `verify` do Dockerfile (next typegen, typecheck, bun test) e constrói a imagem final,
 # para que um PR que quebre o typecheck, os testes ou o `next build` não chegue na main.
+# Substituído pelo ci-proprio em Bun na KVM 4 (Commit Status API); mantido apenas para disparo manual.
 on:
-  pull_request:
-  push:
-    branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
