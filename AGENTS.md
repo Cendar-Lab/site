@@ -4,10 +4,12 @@ Código de cendarlab.com (Next.js 16, Bun, Postgres). Este repo é a fonte únic
 
 ## Rodar
 `bun install`, `bun run typecheck`, `bun run test` (unitários). Antes do PR, o alvo de verificação do Dockerfile:
-`docker build --target verify .` (na KVM 4, não no PC). E2E e testes com banco: ver README.
+`docker build --target verify --build-arg BUN_VERSION="$(cat .bun-version)" .` (na KVM 4, não no PC); o CI faz o mesmo.
+E2E e testes com banco: ver README. Subir o Bun: `.bun-version` e o `ARG BUN_VERSION` do Dockerfile no mesmo commit.
 
 ## Produção
-A imagem é construída na KVM 4 por `harness/site/site.sh construir` (repo `Cendar-Lab/cendar`), que baixa a `main` daqui.
+A imagem (base `oven/bun`, runtime em Bun) é construída na KVM 4 a partir da `main` daqui e ligada por
+`harness/site/site.sh ligar` (repo `Cendar-Lab/cendar`). Modelo do Dockerfile: `docs/dockerfile-modelo.md`.
 Cada PR tem prévia em `*.previa.cendarlab.com`. Deploy e banco pedem o titular.
 
 ## Não mexer
