@@ -3,7 +3,7 @@
 Código de cendarlab.com (Next.js 16, Bun, Postgres). Este repo é a fonte única do site: a `main` é o que vai ao ar.
 
 ## Rodar
-`bun install`, `bun run typecheck`, `bun run test` (unitários). Antes do PR, o alvo de verificação do Dockerfile:
+`bun install`, `bun run typecheck`, `bun run lint` (oxlint, zero avisos), `bun run test` (unitários). Antes do PR, o alvo de verificação do Dockerfile:
 `docker build --target verify --build-arg BUN_VERSION="$(cat .bun-version)" .` (na KVM 4, não no PC); o CI faz o mesmo.
 E2E e testes com banco: ver README. Subir o Bun: `.bun-version` e o `ARG BUN_VERSION` do Dockerfile no mesmo commit.
 

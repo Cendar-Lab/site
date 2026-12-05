@@ -146,7 +146,6 @@ export function AeoAnalyzer() {
     // 1. Schema.org Entity Graph
     const hasJsonLd = /<script\b[^>]*type=["']application\/ld\+json["'][^>]*>/i.test(customHtml);
     const hasCanonicalAtId = /"@id"\s*:\s*["'][^"']+#(organization|website|company)["']/i.test(customHtml);
-    const hasGraphArray = /"@graph"\s*:\s*\[/i.test(customHtml);
 
     if (hasJsonLd && hasCanonicalAtId) {
       checks.push({
@@ -184,7 +183,6 @@ export function AeoAnalyzer() {
     }
 
     // 2. AI Crawlers in Robots.txt
-    const robotsLower = customRobots.toLowerCase();
     const blocksAll = /user-agent:\s*\*\s*\n\s*disallow:\s*\/\s*($|\n)/i.test(customRobots);
     const blocksGpt = /user-agent:\s*gptbot\s*\n\s*disallow:\s*\/\s*($|\n)/i.test(customRobots);
     const blocksClaude = /user-agent:\s*claudebot\s*\n\s*disallow:\s*\/\s*($|\n)/i.test(customRobots);

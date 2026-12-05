@@ -10,9 +10,9 @@ This repository is the single source of the site: what runs in production is its
 - **Next.js 16** (App Router) + **React 19**
 - **Bun** (version in `.bun-version`) installs dependencies, builds (`bun --bun next build`), runs the unit tests
   (`bun test`) and runs the standalone server in the container
-- **PostgreSQL** via **Drizzle ORM** (leads and analytics events)
+- **PostgreSQL** via `Bun.SQL`, the client built into Bun (leads and analytics events)
 - **Tailwind CSS 4**
-- **Playwright** (e2e) and bun test (unit/integration)
+- **oxlint** (`bun run lint`, zero warnings), **Playwright** (e2e, run with `bunx --bun`) and bun test (unit/integration)
 
 ## Run locally
 
@@ -20,6 +20,7 @@ This repository is the single source of the site: what runs in production is its
 bun install
 bun dev                # http://127.0.0.1:3260; set LOCAL_PREVIEW=true to run without a database
 bun run typecheck
+bun run lint          # oxlint with --deny-warnings (config in .oxlintrc.json)
 bun run test           # unit tests (lib/, app/)
 bun run test:db        # integration tests, need an isolated Postgres
 bun run test:e2e       # Playwright; needs Google Chrome installed and a built standalone server
@@ -46,7 +47,7 @@ a preview at `*.previa.cendarlab.com`.
 - app/ - routes (portfolio, services, solutions, blog, tools, resume) and APIs (`contact`, `events`, `badge/aeo`)
 - components/ - UI components
 - lib/ - content and domain logic (blog data in `blog-content/`, AEO analysis, storage); unit tests sit beside the code
-- db/ - Drizzle schema and SQL migrations (`001` to `004`, already applied in production)
+- db/ - SQL migrations (`001` to `004`, already applied in production)
 - public/ - static files: images, 3D model, resume PDFs, downloads, `ai-catalog.json`
 - scripts/ - `editorial-art.mjs` generates the blog cover images (needs `sharp`)
 - tests/ - Playwright end-to-end specs
