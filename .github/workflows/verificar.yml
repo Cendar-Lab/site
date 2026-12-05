@@ -25,3 +25,8 @@ jobs:
         run: docker build --target verify --build-arg BUN_VERSION="$(cat .bun-version)" .
       - name: Imagem final constrói
         run: docker build --build-arg BUN_VERSION="$(cat .bun-version)" -t site:ci .
+      - name: sharp só na variante musl (sem a cópia glibc duplicada)
+        run: |
+          docker run --rm --entrypoint ls site:ci /app/node_modules/@img | tee variantes.txt
+          grep -q 'linuxmusl' variantes.txt || { echo "faltou a variante musl do sharp"; exit 1; }
+          ! grep -E '^sharp(-libvips)?-linux-' variantes.txt || { echo "variante glibc do sharp entrou na imagem: confira os campos libc do bun.lock"; exit 1; }
