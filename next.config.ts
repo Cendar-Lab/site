@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 const config: NextConfig = {
   output: "standalone",
   outputFileTracingRoot: process.cwd(),
-  outputFileTracingExcludes: { "/*": ["./.env*", "./.local-data/**/*", "./tests/**/*", "./integration/**/*", "./test-results/**/*", "./playwright-report/**/*", "./assets/**/*", "./docs/**/*"] },
+  outputFileTracingExcludes: { "/*": ["./.env*", "./.local-data/**/*", "./tests/**/*", "./integration/**/*", "./test-results/**/*", "./playwright-report/**/*"] },
   turbopack: { root: process.cwd() },
   poweredByHeader: false,
   experimental: {
