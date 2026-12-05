@@ -34,7 +34,7 @@ Environment variables read by the app: `DATABASE_URL`, `LOCAL_PREVIEW`, `LOCAL_D
 Multi-stage `Dockerfile` on `oven/bun:<.bun-version>-alpine`: dependencies are installed with Bun (BuildKit cache
 mount), `bun --bun next build` produces the standalone output, and the final image runs it with Bun as the
 non-root `bun` user. The `verify` stage (typecheck and tests) is **not** part of the image: CI runs it with
-`docker build --target verify` (`.github/workflows/verificar.yml`). The model is explained in
+`docker build --target verify` (see `.ci-kvm4.json`). The model is explained in
 [docs/dockerfile-modelo.md](docs/dockerfile-modelo.md). In production the container runs hardened
 (non-root, `cap_drop ALL`, read-only, memory-limited) behind Caddy with automatic TLS.
 
