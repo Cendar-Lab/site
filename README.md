@@ -20,6 +20,12 @@ bun test
 bun run typecheck
 ```
 
+## AEO checker
+
+At `/tools/aeo-checker`, **Try an example** scores one of three built-in snapshots. **Analyze my HTML** starts with an empty draft and scores pasted markup locally. Switching modes preserves the draft. The reference URL labels the Markdown report; it does not trigger a crawl. Without robots.txt, crawler access is not scored. An example cannot be exported as a site badge.
+
+Regression: `tests/aeo-checker-source.spec.ts` covers both modes, exports, URL-only input, draft preservation, and mobile width.
+
 ## Deployment
 
 Multi-stage Dockerfile: dependencies are installed with Bun, a verify stage runs

@@ -1,3 +1,15 @@
+.aeoModes { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.aeoModes button, .aeoField :is(select, input, textarea) {
+  min-height: 44px; padding: 8px 12px; font: inherit; border-radius: 8px;
+  border: 1px solid var(--node-line); color: var(--color-ink); background: var(--color-surface);
+}
+.aeoModes button { cursor: pointer; }
+.aeoModes button[aria-pressed="true"] { background: var(--panel-ink); color: var(--panel-text); }
+.aeoInputs { padding: 16px; border-radius: 12px; background: var(--paper); margin-bottom: 16px; }
+.aeoField { display: grid; gap: 4px; margin-bottom: 16px; font-size: 14px; font-weight: 600; }
+.aeoField :is(select, input, textarea) { box-sizing: border-box; width: 100%; min-width: 0; font-weight: 400; }
+.aeoField textarea { resize: vertical; font-family: monospace; }
+
 .shell {
   --panel-ink: #243c36;
   --panel-text: #f7f8f4;

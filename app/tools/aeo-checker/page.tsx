@@ -67,14 +67,11 @@ export default function AeoCheckerPage() {
 
         {/* Hero Section */}
         <section style={{ padding: "24px 0 40px", maxWidth: 800 }}>
-          <p className={s.eyebrow}>ENGINEERING AS MARKETING · FREE B2B TOOL</p>
           <h1 style={{ font: "400 clamp(2rem, 4vw, 3.2rem)/1.1 Georgia, serif", letterSpacing: "-0.03em", margin: "16px 0" }}>
             AEO &amp; Agent Readiness <em>Analyzer.</em>
           </h1>
           <p style={{ fontSize: 17, lineHeight: 1.6, color: "var(--color-ink)" }}>
-            Inspect structured data and crawler access signals on your website. Review Schema.org entity markup,
-            robots.txt directives for search crawlers versus training crawlers, optional /llms.txt discovery, and
-            direct-answer structure. These checks do not predict search rankings or AI citations.
+            Paste HTML or explore a sample. This tool does not visit your URL. These checks do not predict search rankings or AI citations.
           </p>
         </section>
 
@@ -106,7 +103,7 @@ export default function AeoCheckerPage() {
             <article className={s.card}>
               <h3>2. Search vs. Training Crawlers</h3>
               <p>
-                Review robots.txt and edge rules for the specific search crawlers you want to reach. Training crawlers
+                Review rules for search crawlers versus training crawlers. Training crawlers
                 serve a different purpose; permitting either type does not guarantee indexing or inclusion in AI answers.
               </p>
             </article>
