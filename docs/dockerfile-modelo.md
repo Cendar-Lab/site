@@ -9,7 +9,7 @@ Modelo para copiar nos apps Next (BI-06). Referências: Bun [Next.js](https://gi
 5. **`runtime` (último estágio, o padrão).** Copia `.next/standalone`, `.next/static` e `public` com `--chown=bun:bun`, `USER bun`, `CMD ["bun", "--bun", "server.js"]`. Sem `node_modules` de desenvolvimento e sem código de teste. O Next exige `output: "standalone"` no `next.config`.
 6. **`HEALTHCHECK`.** `wget --spider` na porta da app (o `wget` vem no Alpine). O compose pode repetir o teste; o de produção já faz.
 7. **Para copiar.** Troque só o que é do app: `ARG`/`ENV` públicos do estágio `build`, `EXPOSE`/`PORT`, e o comando de teste do `verify`. Se o app tiver pasta `public/` e `.next/static` (todos têm), nada mais muda.
-8. **CI.** `.github/workflows/verificar.yml`: confere a versão, constrói `--target verify` e depois a imagem final. Copie o arquivo junto com o Dockerfile.
+8. **CI.** `.ci-kvm4.json` (ci-proprio na KVM 4): confere a versão, constrói `--target verify` e depois a imagem final. Copie o arquivo junto com o Dockerfile.
 9. **Compose/produção.** Usuário `bun` é uid/gid 1000, igual ao `node`; `read_only`, `tmpfs` em `/app/.next/cache` e `cap_drop: ALL` continuam valendo sem mudança.
 10. **Lockfile.** Só `bun.lock`. Sem `package-lock.json`, `pnpm-lock.yaml` ou `yarn.lock` na pasta, ou o app não é candidato.
 11. **Ignorar no build.** `.dockerignore` com `.git`, `node_modules`, `.next`, `.env*`, testes e2e.
