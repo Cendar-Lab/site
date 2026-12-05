@@ -7,7 +7,7 @@ export function generateStaticParams() { return profile.projects.map(p => ({ slu
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const p = profile.projects.find(p => p.id === slug);
+  const p = profile.projects.find(project => project.id === slug);
   const title = p ? `${p.name} — ${p.label.toLowerCase()}` : "Project";
   return {
     title,
@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function CaseStudy({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const p = profile.projects.find(p => p.id === slug);
+  const p = profile.projects.find(project => project.id === slug);
   if (!p) notFound();
 
   const schema = [

@@ -3,29 +3,29 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev --hostname 127.0.0.1 --port 3260",
+    "dev": "bun --bun next dev --hostname 127.0.0.1 --port 3260",
     "build": "bun --bun next build",
-    "start": "HOSTNAME=127.0.0.1 PORT=3260 node .next/standalone/server.js",
+    "start": "HOSTNAME=127.0.0.1 PORT=3260 bun --bun .next/standalone/server.js",
     "typecheck": "tsc --noEmit",
+    "lint": "oxlint --deny-warnings .",
     "test": "bun test lib/ app/",
     "test:db": "bun test integration/",
-    "test:e2e": "playwright test"
+    "test:e2e": "bunx --bun playwright test"
   },
   "dependencies": {
     "@google/model-viewer": "^4.3.1",
-    "drizzle-orm": "^0.45.2",
     "next": "16.5.0",
-    "postgres": "^3.4.7",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "@playwright/test": "^1.63.0",
+    "@playwright/test": "^1.65.2",
     "@tailwindcss/postcss": "^4.3.3",
     "@types/bun": "^1.3",
     "@types/node": "^22",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "oxlint": "1.96.0",
     "sharp": "0.35.6",
     "tailwindcss": "^4.3.3",
     "typescript": "^5.9.3"

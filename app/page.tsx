@@ -109,6 +109,7 @@ export default function Home() {
           <p className={s.caption}>Work directly with the engineer shaping your strategy and building your solution.</p>
         </div>
         <aside className={s.heroNote}>
+          {/* oxlint-disable-next-line next/no-img-element -- arte estática já em webp, no tamanho final; next/image mudaria o markup e o LCP medido */}
           <img className={s.heroNoteArt} src="/brand-elements/cendar-lab/blocos-conectados-3d.webp" alt="" width="640" height="640" fetchPriority="high" />
           <p className={s.eyebrow}>FROM QUESTION TO PROJECT</p>
           <h2>Start with one page or one handoff.</h2>
@@ -139,6 +140,7 @@ export default function Home() {
             <article className={s.serviceCard} key={service.title}>
               <div className={s.serviceHeader}>
                 <span className={s.number} aria-hidden="true">0{i + 1}</span>
+                {/* oxlint-disable-next-line next/no-img-element -- ícone SVG estático de 32 px; o otimizador não reduz SVG */}
                 <img className={s.serviceIcon} src={`/brand-elements/cendar-lab/${serviceIcons[i]}.svg`} alt="" aria-hidden="true" width="32" height="32" />
                 <span className={`${s.badge} ${service.badge.className}`}>{service.badge.text}</span>
               </div>

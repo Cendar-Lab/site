@@ -1,6 +1,6 @@
 import { test, expect, type Page } from "@playwright/test";
 import { readFile } from "node:fs/promises";
-import postgres from "postgres";
+import { SQL } from "bun";
 const landing = "/services/workflow-automation";
 async function fillInquiry(page: Page) {
   await page.getByLabel("Your name", { exact: true }).fill("Synthetic Test Owner");
@@ -14,9 +14,9 @@ async function stored(id: string) {
     const url = new URL(process.env.CENDAR_TEST_DATABASE_URL);
     if (url.hostname !== "127.0.0.1" || url.port !== "5468" || url.pathname !== "/cendar_test") throw new Error("Not a test database");
     url.username = "postgres";
-    const sql = postgres(url.href, { max: 1 });
+    const sql = new SQL({ url: url.href, max: 1 });
     try { const rows = await sql`select data from portfolio.leads where id = ${id}::uuid`; expect(rows).toHaveLength(1); return rows[0].data; }
-    finally { await sql.end(); }
+    finally { await sql.close(); }
   }
   return JSON.parse(await readFile(`.local-data/e2e/leads/${id}.json`, "utf8")).data;
 }

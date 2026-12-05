@@ -65,7 +65,7 @@ test("envio usa a instância configurada e não expõe a chave no corpo",async()
     expect(await notifyLead(lead,now,{...env,EVOLUTION_INSTANCE:"cendar-lab"})).toBe("sent");
     expect(url).toBe("http://evolution.invalid/message/sendText/cendar-lab");
     expect(String(init?.body)).not.toContain("chave-de-teste");
-    expect((init?.headers as Record<string,string>).apikey).toBe("chave-de-teste");
+    expect(((init?.headers ?? {}) as Record<string,string>).apikey).toBe("chave-de-teste");
   }finally{globalThis.fetch=original}
 });
 
