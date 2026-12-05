@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev --hostname 127.0.0.1 --port 3260",
-    "build": "next build",
+    "build": "bun --bun next build",
     "start": "HOSTNAME=127.0.0.1 PORT=3260 node .next/standalone/server.js",
     "typecheck": "tsc --noEmit",
     "test": "bun test lib/ app/",
