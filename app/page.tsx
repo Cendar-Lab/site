@@ -96,7 +96,7 @@ export default function Home() {
       <section className={s.hero}>
         <div>
           <p className={s.eyebrow}>AEO, SEO & AI ENGINEERING FOR B2B</p>
-          <h1>Get found. Earn trust. <em>Win the next conversation.</em></h1>
+          <h1>Be found. Be trusted. <em>Win the next conversation.</em></h1>
           <p className={s.heroDescription}>
             Bring the right buyers closer to your business with AEO, technical SEO and content built around their questions. Connect that demand to email, automation and AI systems that help your team deliver.
           </p>
