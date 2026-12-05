@@ -37,7 +37,7 @@ non-root `bun` user. The `verify` stage (typecheck and tests) is **not** part of
 [docs/dockerfile-modelo.md](docs/dockerfile-modelo.md). In production the container runs hardened
 (non-root, `cap_drop ALL`, read-only, memory-limited) behind Caddy with automatic TLS.
 
-The image is built on the KVM 4 from this repository (commands in the PR that introduced the Bun image) and started
+The image is built on the KVM 4 from this repository by `harness/site/site.sh construir [ref]` and started
 by `harness/site/site.sh ligar` in [Cendar-Lab/cendar](https://github.com/Cendar-Lab/cendar). Each pull request gets
 a preview at `*.previa.cendarlab.com`.
 
