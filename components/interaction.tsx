@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { events, sourceCategory } from "@/lib/intake";
 import { analyticsConsentKey as key, gaMeasurementId, googleEvent, sendGoogleAnalytics, suspendGoogleAnalytics } from "@/lib/google-analytics";
@@ -29,6 +30,7 @@ export function Interaction({ paths }: { paths: readonly string[] }) {
   const trigger = useRef<HTMLElement | null>(null);
   useEffect(() => {
     publicPaths = paths;
+    // oxlint-disable-next-line react/set-state-in-effect -- o efeito sincroniza o aviso com a rota e com o localStorage (sistemas externos), e roda uma vez por navegação
     if (!paths.includes(pathname)) { setShow(false); lastPageView = undefined; suspendGoogleAnalytics(); return; }
     try { if (localStorage.getItem(key) === null) setShow(true); } catch { setShow(true); }
     if (!consent()) suspendGoogleAnalytics();
@@ -65,7 +67,7 @@ export function Interaction({ paths }: { paths: readonly string[] }) {
   }
   if (!show) return null;
   return <aside className="consent-banner" aria-label="Analytics preferences">
-    <p>{gaMeasurementId ? "Allow first-party analytics and Google Analytics to measure visits and project inquiries? Google may use analytics cookies and receive technical browser data. Form details are not sent. Advertising consent remains denied." : "Allow optional interaction counts to help improve Cendar Lab? Contact details are not included."} Your choice does not affect project inquiries. <a href="/privacy">Privacy details</a>.</p>
+    <p>{gaMeasurementId ? "Allow first-party analytics and Google Analytics to measure visits and project inquiries? Google may use analytics cookies and receive technical browser data. Form details are not sent. Advertising consent remains denied." : "Allow optional interaction counts to help improve Cendar Lab? Contact details are not included."} Your choice does not affect project inquiries. <Link href="/privacy">Privacy details</Link>.</p>
     {storageError && <p role="alert">We could not save your preference. Optional collection is off in this tab. Check browser storage settings before returning.</p>}
     <button ref={firstButton} onClick={() => choose("yes")}>Allow analytics</button>
     <button onClick={() => choose("no")}>No thanks</button>

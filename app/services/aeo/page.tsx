@@ -42,7 +42,7 @@ export default function AeoServicePage() {
           <p className={s.eyebrow}>AEO & GEO SERVICES FOR B2B</p>
           <h1 id="aeo-heading">Make your expertise the answer buyers find.</h1>
           <p className={s.heroDescription}>Build a stronger presence in AI search with content that answers buying questions, technical foundations that support discovery and a clear plan for improving your most important pages.</p>
-          <div className={s.actions}><a className="button" href="#project-inquiry" data-track="contact_open">Request an AEO audit <Icon /></a><a className={s.secondary} href="/blog/aeo-readiness-checklist#audit-worksheet">Check your website’s readiness →</a></div>
+          <div className={s.actions}><a className="button" href="#project-inquiry" data-track="contact_open">Request an AEO audit <Icon /></a><Link className={s.secondary} href="/blog/aeo-readiness-checklist#audit-worksheet">Check your website’s readiness →</Link></div>
           <p className={s.caption}>Share your website and goals. We’ll discuss the scope of your audit.</p>
         </div>
         <figure className={s.serviceFigure}><Image src="/images/blog/aeo-readiness.svg" alt="AEO audit map: check access, answer quality, evidence and the next step before prioritizing work." width={1200} height={630} sizes="(max-width: 860px) 90vw, 520px" priority /><figcaption>An audit records the page, observed result and next check. The diagram is illustrative.</figcaption></figure>

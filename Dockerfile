@@ -15,10 +15,10 @@ FROM base AS deps
 COPY package.json bun.lock ./
 RUN --mount=type=cache,target=/root/.bun/install/cache bun install --frozen-lockfile
 
-# Verificação (CI): typecheck e testes. Fica FORA da imagem final; nada daqui é copiado para o runtime.
+# Verificação (CI): typecheck, lint (oxlint) e testes. Fica FORA da imagem final; nada daqui é copiado para o runtime.
 FROM deps AS verify
 COPY . .
-RUN bun x next typegen && bun run typecheck && bun run test
+RUN bun run typecheck && bun run lint && bun run test
 
 FROM deps AS build
 COPY . .

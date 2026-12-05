@@ -4,7 +4,7 @@ Modelo para copiar nos apps Next (BI-06). Referências: Bun [Next.js](https://gi
 
 1. **Uma base só.** `oven/bun:${BUN_VERSION}-alpine` em todos os estágios (build e runtime iguais, então `sharp` e SWC casam). `ARG BUN_VERSION=` no topo tem de ser igual a `.bun-version`; o CI confere e o build passa `--build-arg BUN_VERSION="$(cat .bun-version)"`.
 2. **`deps`.** Copia só `package.json` e `bun.lock` e roda `bun install --frozen-lockfile` com `--mount=type=cache,target=/root/.bun/install/cache`. Código muda, a camada fica; lockfile muda, o cache do Bun evita baixar tudo de novo.
-3. **`verify`.** Typecheck e testes (`next typegen`, `bun run typecheck`, `bun run test`). Não é ancestral do runtime: fica fora da imagem e das camadas dela. O CI roda `docker build --target verify`.
+3. **`verify`.** Typecheck, lint e testes (`bun run typecheck` (que roda `next typegen` antes do `tsc`), `bun run lint`, `bun run test`). Não é ancestral do runtime: fica fora da imagem e das camadas dela. O CI roda `docker build --target verify`.
 4. **`build`.** `bun --bun next build` (o `--bun` faz o CLI do Next rodar no Bun; o bundler, Turbopack, é o mesmo). Cache em `--mount=type=cache,target=/app/.next/cache`. As variáveis públicas entram como `ARG` aqui, não no runtime.
 5. **`runtime` (último estágio, o padrão).** Copia `.next/standalone`, `.next/static` e `public` com `--chown=bun:bun`, `USER bun`, `CMD ["bun", "--bun", "server.js"]`. Sem `node_modules` de desenvolvimento e sem código de teste. O Next exige `output: "standalone"` no `next.config`.
 6. **`HEALTHCHECK`.** `wget --spider` na porta da app (o `wget` vem no Alpine). O compose pode repetir o teste; o de produção já faz.

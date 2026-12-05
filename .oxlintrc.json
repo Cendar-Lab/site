@@ -1,0 +1,15 @@
+{
+  // Lint do site: oxlint (rodado por `bun run lint`, com --deny-warnings). Docs: https://oxc.rs/docs/guide/usage/linter/config.html
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "react", "jsx-a11y", "nextjs"],
+  "categories": { "correctness": "error", "suspicious": "warn" },
+  "rules": {
+    "react/exhaustive-deps": "error",
+    "react/rules-of-hooks": "error",
+    // tsconfig usa "jsx": "react-jsx" (runtime automatico): nao ha `import React`, entao a regra so geraria falso positivo.
+    "react/react-in-jsx-scope": "off",
+    // role="status", "group" e "region" em <div>/<p> são ARIA válido. Trocar por <output>/<fieldset>/<section> muda estilo e DOM do site no ar; não é correção de lint.
+    "jsx-a11y/prefer-tag-over-role": "off"
+  },
+  "ignorePatterns": [".next/**", "node_modules/**", "public/**", ".local-data/**", "test-results/**", "playwright-report/**"]
+}

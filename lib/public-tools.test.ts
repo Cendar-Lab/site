@@ -14,9 +14,9 @@ function source(file: string) {
   return { text, ast: ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX) };
 }
 
-function property(object: ts.ObjectLiteralExpression, key: string): ts.Expression {
-  const member = object.properties.find(item =>
-    ts.isPropertyAssignment(item) && item.name.getText(object.getSourceFile()).replace(/^["']|["']$/g, "") === key,
+function property(node: ts.ObjectLiteralExpression, key: string): ts.Expression {
+  const member = node.properties.find(item =>
+    ts.isPropertyAssignment(item) && item.name.getText(node.getSourceFile()).replace(/^["']|["']$/g, "") === key,
   );
   if (!member || !ts.isPropertyAssignment(member)) throw new Error(`Missing metadata property: ${key}`);
   return member.initializer;

@@ -60,7 +60,7 @@ test("fresh Google consent, no raw URL or PII, one page view per navigation and 
 });
 
 test("confirmed inquiry produces one generate_lead, never form fields or a purchase", async ({ page }) => {
-  await page.addInitScript(key => localStorage.setItem(key, "yes"), key);
+  await page.addInitScript(storageKey => localStorage.setItem(storageKey, "yes"), key);
   await page.goto("/services/seo");
   await expect.poll(async () => (await eventCommands(page)).length).toBe(1);
   await page.getByLabel("Your name", { exact: true }).fill("Synthetic Private Contact");
@@ -78,7 +78,7 @@ test("confirmed inquiry produces one generate_lead, never form fields or a purch
 test("private and nonexistent routes never load Google despite existing consent", async ({ page }) => {
   const calls: string[] = [];
   page.on("request", request => { if (request.url().includes("googletagmanager") || request.url().endsWith("/api/events")) calls.push(request.url()); });
-  await page.addInitScript(key => localStorage.setItem(key, "yes"), key);
+  await page.addInitScript(storageKey => localStorage.setItem(storageKey, "yes"), key);
   expect((await page.goto("/not-an-inventoried-public-page"))?.status()).toBe(404);
   await expect(page.getByRole("complementary", { name: "Analytics preferences" })).toHaveCount(0);
   expect(calls).toEqual([]);

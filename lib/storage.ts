@@ -1,18 +1,17 @@
 import { appendFile, mkdir, readFile, writeFile, link, unlink } from "node:fs/promises";
 import path from "node:path";
-import postgres from "postgres";
-import { drizzle } from "drizzle-orm/postgres-js";
-import { sql as query } from "drizzle-orm";
-import { analytics } from "@/db/schema";
+import { SQL } from "bun";
 import { isSubmissionId, type Lead } from "./intake";
 
-let database: ReturnType<typeof drizzle> | undefined;
+// Bun.SQL (https://bun.sh/docs/runtime/sql): o servidor roda em Bun (Dockerfile: `bun --bun server.js`), então o cliente
+// Postgres é o do próprio runtime. As duas consultas e os papéis do banco (db/003 e db/004) não mudaram.
+let database: SQL | undefined;
 function db() {
   if (!process.env.DATABASE_URL) throw new Error("Storage not configured");
   // Preview must never inherit production database credentials accidentally.
   const url = new URL(process.env.DATABASE_URL);
   if (process.env.LOCAL_PREVIEW === "true" && !["127.0.0.1", "localhost", "[::1]"].includes(url.hostname)) throw new Error("Preview requires a local database");
-  return database ??= drizzle(postgres(process.env.DATABASE_URL, { max: 3, connect_timeout: 5 }));
+  return database ??= new SQL({ url: process.env.DATABASE_URL, max: 3, connectionTimeout: 5 });
 }
 function localDir() {
   if (process.env.LOCAL_PREVIEW !== "true") throw new Error("Storage not configured");
@@ -26,16 +25,16 @@ export async function storeLead(id: string, data: Lead): Promise<{ id: string; c
   if (!isSubmissionId(id)) throw new Error("Invalid submission id");
   if (process.env.DATABASE_URL) {
     try {
-      // Drizzle owns JSON serialization on this connection; never mix sql.json() with it.
-      const rows = await db().execute<{ created: boolean }>(query`select portfolio.submit_lead(${id}::uuid, ${JSON.stringify(data)}::jsonb) as created`);
+      // Um objeto vira jsonb (Bun.SQL); passar JSON.stringify gravaria uma string JSON dentro do jsonb.
+      const rows = await db()`select portfolio.submit_lead(${id}::uuid, ${data}::jsonb) as created`;
       return { id, created: rows[0].created };
     } catch (error) {
-      // Drizzle wraps driver errors. Only inspect a stable code, never log query/parameters.
-      const cause = (error as Error).cause || error;
-      if ((cause as { code?: string; message?: string }).code === "P0001" && (cause as Error).message === "submission_conflict") throw new SubmissionConflict();
-      const code = (cause as { code?: unknown }).code;
-      console.warn("[storage] Database intake unavailable", typeof code === "string" && /^[A-Z0-9_]{2,30}$/.test(code) ? code : "UNCLASSIFIED");
-      throw new Error("Storage unavailable");
+      // Erro do servidor: o SQLSTATE vem em `errno`; `code` é o da Bun (ERR_POSTGRES_*). Nunca logar consulta nem parâmetros.
+      const failure = error as { errno?: unknown; code?: unknown; message?: string };
+      if (failure.errno === "P0001" && failure.message === "submission_conflict") throw new SubmissionConflict();
+      const code = typeof failure.errno === "string" ? failure.errno : failure.code;
+      console.warn("[storage] Database intake unavailable", typeof code === "string" && /^[A-Z0-9_]{2,40}$/.test(code) ? code : "UNCLASSIFIED");
+      throw new Error("Storage unavailable", { cause: error });
     }
   }
   // Preview only. Publish a complete file atomically with a hard link; an exclusive write alone
@@ -56,7 +55,7 @@ export async function storeLead(id: string, data: Lead): Promise<{ id: string; c
   } finally { await unlink(temporary); }
 }
 export async function store(kind: "events", data: object) {
-  if (process.env.DATABASE_URL) { await db().insert(analytics).values({ data }); return; }
+  if (process.env.DATABASE_URL) { await db()`insert into portfolio.events (data) values (${data}::jsonb)`; return; }
   const dir = localDir();
   await mkdir(dir, { recursive: true });
   await appendFile(path.join(dir, `${kind}.jsonl`), JSON.stringify({ id: crypto.randomUUID(), createdAt: new Date().toISOString(), data }) + "\n", { mode: 0o600 });
