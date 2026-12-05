@@ -8,8 +8,8 @@ This repository is the single source of the site: what runs in production is its
 ## Stack
 
 - **Next.js 16** (App Router) + **React 19**
-- **Bun 1.4** installs dependencies and runs the unit tests (`bun test`)
-- **Node 22** builds the app and runs the standalone server in the container
+- **Bun** (version in `.bun-version`) installs dependencies, builds (`bun --bun next build`), runs the unit tests
+  (`bun test`) and runs the standalone server in the container
 - **PostgreSQL** via **Drizzle ORM** (leads and analytics events)
 - **Tailwind CSS 4**
 - **Playwright** (e2e) and bun test (unit/integration)
@@ -30,16 +30,16 @@ Environment variables read by the app: `DATABASE_URL`, `LOCAL_PREVIEW`, `LOCAL_D
 
 ## Deployment
 
-Multi-stage `Dockerfile`: dependencies are installed with Bun, `next build` runs on Node, and the final image
-is the Node standalone server. The `verify` stage (typecheck and tests) is **not** part of the image build:
-run it by hand with `docker build --target verify .`. In production the container runs hardened
+Multi-stage `Dockerfile` on `oven/bun:<.bun-version>-alpine`: dependencies are installed with Bun (BuildKit cache
+mount), `bun --bun next build` produces the standalone output, and the final image runs it with Bun as the
+non-root `bun` user. The `verify` stage (typecheck and tests) is **not** part of the image: CI runs it with
+`docker build --target verify` (`.github/workflows/verificar.yml`). The model is explained in
+[docs/dockerfile-modelo.md](docs/dockerfile-modelo.md). In production the container runs hardened
 (non-root, `cap_drop ALL`, read-only, memory-limited) behind Caddy with automatic TLS.
 
-The image is built on the KVM 4 from this repository by `harness/site/site.sh construir` in
-[Cendar-Lab/cendar](https://github.com/Cendar-Lab/cendar). Each pull request gets a preview at
-`*.previa.cendarlab.com`.
-
-There is no CI workflow in this repository yet.
+The image is built on the KVM 4 from this repository (commands in the PR that introduced the Bun image) and started
+by `harness/site/site.sh ligar` in [Cendar-Lab/cendar](https://github.com/Cendar-Lab/cendar). Each pull request gets
+a preview at `*.previa.cendarlab.com`.
 
 ## Structure
 
