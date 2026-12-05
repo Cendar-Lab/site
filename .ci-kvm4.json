@@ -1,5 +1,5 @@
 {
-  "_": "CI da KVM 4 (Msc-Company-Org/factory, infra/tools/ci-proprio). Espelha .github/workflows/verificar.yml: versao do Bun, alvo verify (typegen, typecheck, bun test), imagem final e sharp so na variante musl.",
+  "_": "CI da KVM 4 (ci-proprio). Passos do CI do site: versao do Bun do Dockerfile, alvo verify (typegen, typecheck, bun test), imagem final e sharp so na variante musl.",
   "passos": [
     {
       "nome": "versao do Bun do Dockerfile = .bun-version",
