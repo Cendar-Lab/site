@@ -20,3 +20,16 @@ playwright-report/
 checkpoints/
 mlruns/
 wandb/
+
+# Base comum (factory/templates/gitignore-base)
+.turbo/
+.vercel/
+dist/
+build/
+out/
+coverage/
+next-env.d.ts
+.data/
+*.log
+.DS_Store
+Thumbs.db
