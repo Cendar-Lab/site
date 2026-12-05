@@ -6,7 +6,7 @@ RUN bun install --frozen-lockfile
 # Falha o build se typecheck ou testes quebrarem; construir com --target verify antes da imagem final.
 FROM dependencies AS verify
 COPY . .
-RUN bun run typecheck && bun run test
+RUN bunx next typegen && bun run typecheck && bun run test
 
 FROM node:22-alpine AS build
 WORKDIR /app
