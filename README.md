@@ -3,11 +3,14 @@
 Source code of [cendarlab.com](https://cendarlab.com), Cendar Lab's public site:
 marketing and engineering portfolio, blog, resume and lead intake.
 
+This repository is the single source of the site: what runs in production is its `main`.
+
 ## Stack
 
 - **Next.js 16** (App Router) + **React 19**
-- **Bun 1.4** for scripts, tests and container builds
-- **PostgreSQL** via **Drizzle ORM** (leads, CRM, analytics)
+- **Bun 1.4** installs dependencies and runs the unit tests (`bun test`)
+- **Node 22** builds the app and runs the standalone server in the container
+- **PostgreSQL** via **Drizzle ORM** (leads and analytics events)
 - **Tailwind CSS 4**
 - **Playwright** (e2e) and bun test (unit/integration)
 
@@ -15,30 +18,37 @@ marketing and engineering portfolio, blog, resume and lead intake.
 
 ```sh
 bun install
-bun dev        # needs DATABASE_URL pointing to a Postgres instance
-bun test
+bun dev                # http://127.0.0.1:3260; set LOCAL_PREVIEW=true to run without a database
 bun run typecheck
+bun run test           # unit tests (lib/, app/)
+bun run test:db        # integration tests, need an isolated Postgres
+bun run test:e2e       # Playwright; needs Google Chrome installed and a built standalone server
 ```
 
-## AEO checker
-
-At `/tools/aeo-checker`, **Try an example** scores one of three built-in snapshots. **Analyze my HTML** starts with an empty draft and scores pasted markup locally. Switching modes preserves the draft. The reference URL labels the Markdown report; it does not trigger a crawl. Without robots.txt, crawler access is not scored. An example cannot be exported as a site badge.
-
-Regression: `tests/aeo-checker-source.spec.ts` covers both modes, exports, URL-only input, draft preservation, and mobile width.
+Environment variables read by the app: `DATABASE_URL`, `LOCAL_PREVIEW`, `LOCAL_DATA_DIR`, `SITE_URL`,
+`NEXT_PUBLIC_GA_ID`, `GOOGLE_SITE_VERIFICATION`.
 
 ## Deployment
 
-Multi-stage Dockerfile: dependencies are installed with Bun, a verify stage runs
-typecheck and tests (build fails if they break), and the final image is a Node
-standalone server. In production it runs hardened on our own infrastructure:
-non-root, cap_drop ALL, memory-limited, behind Caddy with automatic TLS.
+Multi-stage `Dockerfile`: dependencies are installed with Bun, `next build` runs on Node, and the final image
+is the Node standalone server. The `verify` stage (typecheck and tests) is **not** part of the image build:
+run it by hand with `docker build --target verify .`. In production the container runs hardened
+(non-root, `cap_drop ALL`, read-only, memory-limited) behind Caddy with automatic TLS.
+
+The image is built on the KVM 4 from this repository by `harness/site/site.sh construir` in
+[Cendar-Lab/cendar](https://github.com/Cendar-Lab/cendar). Each pull request gets a preview at
+`*.previa.cendarlab.com`.
+
+There is no CI workflow in this repository yet.
 
 ## Structure
 
-- app/ - routes (portfolio, services, blog, solutions, resume, lead intake API)
+- app/ - routes (portfolio, services, solutions, blog, tools, resume) and APIs (`contact`, `events`, `badge/aeo`)
 - components/ - UI components
-- lib/ - content and domain logic (blog data, AEO analysis, storage)
-- db/ - Drizzle schema and SQL migrations
+- lib/ - content and domain logic (blog data in `blog-content/`, AEO analysis, storage); unit tests sit beside the code
+- db/ - Drizzle schema and SQL migrations (`001` to `004`, already applied in production)
+- public/ - static files: images, 3D model, resume PDFs, downloads, `ai-catalog.json`
+- scripts/ - `editorial-art.mjs` generates the blog cover images (needs `sharp`)
 - tests/ - Playwright end-to-end specs
 - integration/ - database integration tests
 
