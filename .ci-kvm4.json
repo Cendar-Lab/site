@@ -13,7 +13,7 @@
     },
     {
       "nome": "alvo verify (typegen, typecheck, lint e bun test)",
-      "cmd": ["bash", "-c", "docker build --target verify --build-arg BUN_VERSION=\"$(cat .bun-version)\" ."],
+      "cmd": ["bash", "-c", "docker build --target verify --output type=cacheonly --build-arg BUN_VERSION=\"$(cat .bun-version)\" ."],
       "timeoutMs": 1200000
     },
     {
