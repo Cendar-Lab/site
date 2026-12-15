@@ -7,6 +7,7 @@ import styles from "./public-site.module.css";
 
 export { styles as publicStyles };
 const orgGithub = "https://github.com/Cendar-Lab";
+const orgLinkedin = "https://www.linkedin.com/company/cendar-lab";
 export function PublicHeader({ inquiry = "#project-inquiry" }: { inquiry?: string }) {
   return <header className={styles.header}>
     <Link className={styles.brand} href="/" aria-label="Cendar Lab home"><span aria-hidden="true" className={styles.mark}>cl<span>.</span></span><span>Cendar Lab<small>Domain agents. Verified datasets.</small></span></Link>
@@ -18,7 +19,7 @@ export function PublicFooter() {
   return <footer className={styles.footer}>
     <div><strong>Cendar Lab<span aria-hidden="true">.</span></strong><p>Remote delivery from Brazil</p></div>
     <div className={styles.footerLinks}>
-      <Link href="/datasets">Datasets</Link><Link href="/agents">Domain agents</Link><Link href="/tools/inference-calculator">Inference Calculator</Link><Link href="/blog">Field notes</Link><a href={orgGithub}>GitHub</a><Link href="/resume">Founder’s background</Link>
+      <Link href="/datasets">Datasets</Link><Link href="/agents">Domain agents</Link><Link href="/tools/inference-calculator">Inference Calculator</Link><Link href="/blog">Field notes</Link><a href={orgGithub}>GitHub</a><a href={orgLinkedin} data-track="linkedin_click">LinkedIn</a><Link href="/resume">Founder’s background</Link>
       <Link href="/privacy">Privacy notice</Link><button type="button" data-privacy-settings>Analytics preferences</button>
     </div>
   </footer>;

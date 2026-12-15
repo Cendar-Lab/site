@@ -2,13 +2,13 @@ import { describe, expect, test } from "bun:test";
 import sitemap from "@/app/sitemap";
 import robots from "@/app/robots";
 import { siteUrl } from "./profile";
-import { blogArticles } from "./blog";
+import { archivedSlugs, listedArticles } from "./blog";
 import { openDatasets } from "./datasets";
 
 describe("technical SEO contracts", () => {
   test("sitemap lists all public canonical routes without duplicates", () => {
     const entries = sitemap();
-    expect(entries.length).toBeGreaterThanOrEqual(25);
+    expect(entries.length).toBeGreaterThanOrEqual(20);
 
     const urls = entries.map(e => e.url);
     expect(new Set(urls).size).toBe(urls.length);
@@ -36,11 +36,15 @@ describe("technical SEO contracts", () => {
     for (const url of urls) expect(url).not.toMatch(/\/(services|solutions)(\/|$)|aeo-checker/);
 
     // Blog articles have lastModified dates
-    for (const article of blogArticles) {
+    for (const article of listedArticles) {
       const entry = entries.find(e => e.url === `${siteUrl}/blog/${article.slug}`);
       expect(entry).toBeDefined();
       expect(entry?.lastModified).toBe(article.updatedAt);
     }
+
+    // Archived AEO guides and the founder's past projects stay online but are not promoted
+    for (const slug of archivedSlugs) expect(urls).not.toContain(`${siteUrl}/blog/${slug}`);
+    for (const url of urls) expect(url).not.toContain("/work/");
   });
 
   test("robots configuration declares sitemap and protects private API surface", () => {

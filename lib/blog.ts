@@ -137,6 +137,16 @@ export const blogArticles: BlogArticle[] = articleContent.map(article => ({
   ...article, title: articleTitles[article.slug] ?? article.title,
 }));
 
+/**
+ * AEO/SEO guides from the September 2026 positioning. Their URLs stay live (external links point to them),
+ * but they leave the blog index, the sitemap and llms.txt: they speak to site owners, not to data or agent buyers.
+ */
+export const archivedSlugs: ReadonlySet<string> = new Set([
+  "what-is-aeo-and-how-it-relates-to-seo", "which-ai-crawlers-should-you-allow", "does-llms-txt-do-anything",
+  "aeo-readiness-checklist", "how-to-measure-ai-citations", "structured-data-for-ai-answers",
+]);
+export const listedArticles: BlogArticle[] = blogArticles.filter(article => !archivedSlugs.has(article.slug));
+
 export function readingMinutes(article: BlogArticle) {
   const words = [article.summary, ...article.takeaways, ...article.sections.flatMap(s => [s.heading, ...s.paragraphs, ...(s.items || []), ...(s.steps || []), s.table?.caption || "", ...(s.table?.headers || []), ...(s.table?.rows.flat() || [])])].join(" ").split(/\s+/).length;
   return Math.max(1, Math.ceil(words / 200));

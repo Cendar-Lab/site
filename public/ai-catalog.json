@@ -2,26 +2,20 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "name": "Cendar Lab",
   "url": "https://cendarlab.com",
-  "tagline": "AEO-focused marketing and AI, cloud and software engineering",
-  "description": "Cendar Lab provides AEO-led marketing, SEO, custom software engineering, and AI workflow automation for B2B enterprises. Remote delivery from Brazil with English operations.",
+  "tagline": "Training data you can verify, and the domain agents that run on it",
+  "description": "Cendar Lab builds training datasets and RL environments where every label is checked by a program (the Lean 4 kernel, a reference calculator or a final-state checker), plus domain AI agents that cite their sources. Brazilian domains, Portuguese and English. Based in Rio de Janeiro.",
   "service_areas": [
     {
-      "name": "AEO & Generative Engine Optimization",
-      "slug": "aeo",
-      "url": "https://cendarlab.com/services/aeo",
-      "description": "Strategy, structured data, entity optimization, and machine-readability to optimize brand presence in LLM answer engines and autonomous agents."
+      "name": "Verified datasets",
+      "slug": "datasets",
+      "url": "https://cendarlab.com/datasets",
+      "description": "Open and custom datasets for pre-training, post-training, RL with verifiable rewards and RAG, delivered as files or by API. Open sets: Brazil's 1988 Constitution, the 2026 general election and olympiad math, formalized in Lean 4."
     },
     {
-      "name": "Workflow Automation & Systems Integration",
-      "slug": "workflow-automation",
-      "url": "https://cendarlab.com/services/workflow-automation",
-      "description": "Connecting operational triggers to verified actions, custom API integrations, and agentic workflows for US/UK/global B2B service firms."
-    },
-    {
-      "name": "Model Context Protocol (MCP) & Agent Readiness",
-      "slug": "mcp-engineering",
-      "url": "https://cendarlab.com/#engineering",
-      "description": "Design, implementation, and deployment of Model Context Protocol (MCP) servers and headless architectures for autonomous agent consumption."
+      "name": "Domain agents",
+      "slug": "agents",
+      "url": "https://cendarlab.com/agents",
+      "description": "Agents built on verified domain data that answer with the source of each claim, evaluated against a measured accuracy target."
     }
   ],
   "agent_endpoints": {
@@ -30,8 +24,7 @@
     "project_inquiry": "https://cendarlab.com/#project-inquiry"
   },
   "procurement": {
-    "engagement_model": "Scoped project work with fixed milestones, deliverables, and transparent contracts. No subscription lock-in or unmeasured promises.",
-    "harness_compatibility": ["Claude", "Gemini", "OpenAI", "Anthropic MCP", "Bun", "Node.js"]
+    "engagement_model": "Free open samples first; licensed packages or scoped projects with fixed milestones after that.",
+    "languages": ["en", "pt-BR"]
   }
 }
-

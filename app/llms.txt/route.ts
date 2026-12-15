@@ -1,4 +1,4 @@
-import { blogArticles } from "@/lib/blog";
+import { listedArticles } from "@/lib/blog";
 import { siteUrl } from "@/lib/profile";
 import { openDatasets, githubUrl } from "@/lib/datasets";
 
@@ -25,7 +25,7 @@ export function GET() {
     `- [Inference calculator](${siteUrl}/tools/inference-calculator): Compare a managed model API with dedicated inference.`,
     "",
     "## Field notes",
-    ...blogArticles.map(article => `- [${article.title}](${siteUrl}/blog/${article.slug}): ${article.summary}`),
+    ...listedArticles.map(article => `- [${article.title}](${siteUrl}/blog/${article.slug}): ${article.summary}`),
     "",
     "## Context and contact",
     `- [Sample request](${siteUrl}/#project-inquiry): Describe the domain, language, training stage and volume. No passwords, API keys, private documents or sensitive personal information.`,

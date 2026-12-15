@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { blogArticles } from "../lib/blog";
+import { listedArticles } from "../lib/blog";
 const landing = "/";
 
 test("home presents datasets and domain agents, with founder and field notes", async ({ page }) => {
@@ -13,7 +13,7 @@ test("home presents datasets and domain agents, with founder and field notes", a
     await expect(page.locator(`#datasets a[href="/datasets/${slug}"]`)).toBeVisible();
   await expect(page.locator("#uses li")).toHaveCount(5);
   await expect(page.locator("#agents")).toContainText("Arandu");
-  await expect(page.getByRole("link", { name: `See all ${blogArticles.length} field notes →` })).toHaveAttribute("href", "/blog");
+  await expect(page.getByRole("link", { name: `See all ${listedArticles.length} field notes →` })).toHaveAttribute("href", "/blog");
   await expect(page.getByLabel("Which data or agent do you need?", { exact: true })).toBeVisible();
   for (const width of [320, 390, 768, 1280]) {
     await page.setViewportSize({ width, height: 900 });

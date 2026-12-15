@@ -1,12 +1,12 @@
 import { expect, test } from "@playwright/test";
-import { blogArticles } from "../lib/blog";
+import { blogArticles, listedArticles } from "../lib/blog";
 
 test("blog discovers reviewed guides with route-specific metadata and no unsupported results", async ({ page, request, baseURL }) => {
   // This inventory visits every article; keep each locator's normal assertion timeout.
   test.setTimeout(90000);
   await page.goto("/blog");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Field notes on models, data and agents.");
-  await expect(page.locator("main article")).toHaveCount(blogArticles.length);
+  await expect(page.locator("main article")).toHaveCount(listedArticles.length);
   for (const article of blogArticles) {
     const url = `/blog/${article.slug}`;
     await page.goto(url);
@@ -75,7 +75,7 @@ test("harness guide exposes cited content, contextual links and consistent machi
   expect(llmsResponse.status()).toBe(200);
   expect(llmsResponse.headers()["content-type"]).toContain("text/plain");
   const llms = await llmsResponse.text();
-  for (const item of blogArticles) {
+  for (const item of listedArticles) {
     expect(sitemap).toContain(`/blog/${item.slug}`);
     expect(llms).toContain(item.title);
     expect(llms).toContain(`/blog/${item.slug}`);

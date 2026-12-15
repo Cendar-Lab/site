@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { PublicHeader, PublicFooter, ProjectInquiry, FounderNote, publicStyles as s } from "@/components/public-site";
-import { blogArticles, readingMinutes } from "@/lib/blog";
+import { listedArticles, readingMinutes } from "@/lib/blog";
 import { siteUrl } from "@/lib/profile";
 import { openDatasets, datasetUses as uses } from "@/lib/datasets";
 
@@ -23,7 +23,7 @@ const tones = { emerald: s.badgeEmerald, indigo: s.badgeIndigo, amber: s.badgeAm
 const featuredSlugs = ["how-to-evaluate-hugging-face-models", "local-vs-cloud-llm-inference-economics", "what-is-an-ai-agent-harness"];
 
 export default function Home() {
-  const featuredNotes = featuredSlugs.flatMap(slug => blogArticles.filter(article => article.slug === slug));
+  const featuredNotes = featuredSlugs.flatMap(slug => listedArticles.filter(article => article.slug === slug));
   return <div className={s.shell}>
     <PublicHeader />
     <main id="main">
@@ -119,7 +119,7 @@ export default function Home() {
             </article>
           ))}
         </div>
-        <Link className={s.secondary} href="/blog">See all {blogArticles.length} field notes →</Link>
+        <Link className={s.secondary} href="/blog">See all {listedArticles.length} field notes →</Link>
       </section>
 
       <ProjectInquiry />

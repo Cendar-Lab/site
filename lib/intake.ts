@@ -49,7 +49,7 @@ export function parseLead(value: unknown): Lead {
   if (!lead.name || lead.name.length > 100) throw new FieldError("name", "Enter your name (up to 100 characters).");
   if (lead.email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email)) throw new FieldError("email", "Enter a valid email address.");
   if (!lead.company || lead.company.length > 140) throw new FieldError("company", "Enter your company name (up to 140 characters).");
-  if (lead.message.length < 10 || lead.message.length > 3000) throw new FieldError("message", "Please describe the process you would like to improve (10–3000 characters).");
+  if (lead.message.length < 10 || lead.message.length > 3000) throw new FieldError("message", "Please describe the data or agent you need (10–3000 characters).");
   for (const [field, max] of [["role", 140], ["tools", 500], ["timeline", 200]] as const)
     if (lead[field].length > max) throw new FieldError(field, `Use no more than ${max} characters.`);
   if (!(budgetRanges as readonly string[]).includes(lead.budgetRange)) throw new FieldError("budgetRange", "Choose a budget option, or leave it blank.");

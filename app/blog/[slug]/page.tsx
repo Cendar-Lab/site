@@ -6,7 +6,6 @@ import { blogArticles, readingMinutes } from "@/lib/blog";
 import { siteUrl, profile } from "@/lib/profile";
 import { breadcrumbs, jsonLd } from "@/lib/schema";
 import { PublicHeader, PublicFooter, ProjectInquiry, publicStyles } from "@/components/public-site";
-import { NewsletterCapture } from "@/components/newsletter-capture";
 import s from "../blog.module.css";
 const brandImage = { src: "/social-card.png", socialSrc: "/social-card.png", width: 1200, height: 630, alt: "Cendar Lab: domain AI agents and verified training datasets", caption: "Cendar Lab social card." };
 type Props = { params: Promise<{ slug: string }> };
@@ -56,7 +55,6 @@ export default async function ArticlePage({ params }: Props) {
       </section>)}</div>
       {article.sources?.length ? <section id="sources" className={s.sources} aria-labelledby="sources-heading"><h2 id="sources-heading">Sources and scope</h2><p>By Cendar Lab. This guide references the documentation below; it does not imply vendor affiliation or a comparative test. Consult the scope note for the distinction between documented facts, recommendations and illustrative examples.</p><ul>{article.sources.map(source => <li id={`source-${source.id}`} key={source.id}><a href={source.url}>{source.title}</a><p>{source.note} Consulted <time dateTime={source.accessedAt}>{source.accessedAt}</time>.</p></li>)}</ul></section> : null}
       <section className={s.related}><h2>Read next</h2>{article.relatedSlugs.map(related => blogArticles.find(a => a.slug === related)).filter(a => a !== undefined).map(a => <Link key={a.slug} href={`/blog/${a.slug}`}>{a.title} →</Link>)}</section>
-      <NewsletterCapture source={`blog-${article.slug}`} />
       {article.serviceLink && <aside className={s.callout}><h2>Need help with implementation?</h2><Link className={publicStyles.secondary} href={article.serviceLink.href}>{article.serviceLink.label} →</Link></aside>}
     </article>
     <ProjectInquiry entryPoint="blog" />
