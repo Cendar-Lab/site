@@ -23,11 +23,5 @@ export const articleTitles: Readonly<Record<string, string>> = {
   "aeo-vs-geo-vs-seo": "AEO vs GEO vs SEO: Where Should Your Business Focus?",
   "how-to-measure-ai-citations": "How to Measure AI Citations and Decide What to Improve Next",
   "aeo-readiness-checklist": "Is Your Website Ready for AI Search? Use This AEO Checklist",
-  "what-is-an-ai-agent-harness": "What Is an AI Agent Harness? The Software That Turns a Model into a Workflow",
-  "how-to-scope-a-crm-integration": "CRM Integration: What to Define Before You Connect Your Tools",
-  "native-connector-vs-custom-integration": "Native Connector vs Custom Integration: Choose the Right Fit for Your Workflow",
-  "client-onboarding-automation-human-review": "Client Onboarding Automation: Move New Customers from Sale to Delivery",
-  "how-dental-clinic-booked-43-appointments-ai-receptionist": "AI Appointment Intake: What to Check Before Automating Bookings",
-  "ai-chatbots-vs-autonomous-agents-small-business-2026": "Chatbot vs Workflow vs AI Agent: What Does Your Business Actually Need?",
-  "15-minute-lead-follow-up-rule-contractors-service-pros": "Lead Follow-Up Automation: Keep the Next Sales Conversation Moving"
+  "what-is-an-ai-agent-harness": "What Is an AI Agent Harness? The Software That Turns a Model into a Workflow"
 };

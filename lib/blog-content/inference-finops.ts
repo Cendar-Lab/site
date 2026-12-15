@@ -23,10 +23,6 @@ export const inferenceFinOpsGuide: BlogArticle = {
     "structured-data-for-ai-answers",
     "aeo-vs-geo-vs-seo"
   ],
-  serviceLink: {
-    href: "/services/workflow-automation",
-    label: "Explore private inference clusters and autonomous agent engineering"
-  },
   sources: [vllmProject, nvidiaTensorRt, openaiPricing, googleAi, schemaOrg],
   takeaways: [
     "Proprietary model APIs present a linear cost trap: token expenditure scales directly with product adoption, eroding gross margins for high-frequency agentic workflows.",

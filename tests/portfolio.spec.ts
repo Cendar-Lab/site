@@ -1,12 +1,12 @@
 import { test, expect, type Page } from "@playwright/test";
 import { readFile } from "node:fs/promises";
 import { SQL } from "bun";
-const landing = "/services/workflow-automation";
+const landing = "/";
 async function fillInquiry(page: Page) {
   await page.getByLabel("Your name", { exact: true }).fill("Synthetic Test Owner");
   await page.getByLabel("Work email", { exact: true }).fill("owner@example.com");
   await page.getByLabel("Company name", { exact: true }).fill("Example Services");
-  await page.getByLabel("What do you copy, chase, or check manually?", { exact: true }).fill("Synthetic local test. We copy CRM records into spreadsheets.");
+  await page.getByLabel("Which data or agent do you need?", { exact: true }).fill("Synthetic local test. We need Portuguese legal data for RL.");
   await page.locator('input[name="consent"]').check();
 }
 async function stored(id: string) {

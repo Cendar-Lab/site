@@ -23,10 +23,6 @@ export const promptCachingFinOpsGuide: BlogArticle = {
     "hybrid-search-pgvector-bm25-reciprocal-rank-fusion",
     "what-is-an-ai-agent-harness"
   ],
-  serviceLink: {
-    href: "/services/workflow-automation",
-    label: "Explore private inference optimization and low-latency agent architectures"
-  },
   sources: [vllmProject, nvidiaTensorRt, openaiPricing, anthropicMcp, googleAi, schemaOrg],
   takeaways: [
     "Long-context windows do not make token transmission free: Time-to-First-Token (TTFT) scales linearly with prompt length, creating 3-to-8-second latency bottlenecks that paralyze real-time multi-turn agent interactions.",
@@ -122,7 +118,7 @@ export const promptCachingFinOpsGuide: BlogArticle = {
         "Before deploying high-frequency agentic systems or large-context applications into production environments, engineering teams must validate their infrastructure against strict context hygiene and FinOps controls.",
         "First, audit prompt serialization order. Verify that dynamic timestamps, random nonces, and user-specific IDs are never injected above static system instructions and tool manifests. Inspect inference telemetry to confirm prefix cache hit rates exceed 70% in multi-turn workflows.",
         "Second, implement strict tool return payload sanitization. Establish middleware filters in your Model Context Protocol (MCP) clients that strip extraneous metadata, paginate large collections, and enforce maximum byte boundaries on tool output before injecting data into the agent's context.",
-        "Third, model your exact token economics and compare managed API tier costs against dedicated GPU cluster hosting. Test your parameters on the Cendar Lab Inference FinOps Calculator (/tools/inference-calculator) and audit your domain's agent accessibility with the AEO Checker (/tools/aeo-checker).",
+        "Third, model your exact token economics and compare managed API tier costs against dedicated GPU cluster hosting. Test your parameters on the Cendar Lab Inference FinOps Calculator (/tools/inference-calculator).",
         "Fourth, establish automated regression alarms on Time-to-First-Token (TTFT). Alert engineering teams whenever p95 TTFT exceeds 1,500 milliseconds, identifying whether context bloat, cold cache misses, or GPU queue congestion is causing operational friction.",
         "By treating context not as a disposable infinite bucket, but as an expensive, high-bandwidth computational memory asset, engineering teams build agent systems that are blisteringly fast, commercially viable, and architecturally resilient.",
       ],

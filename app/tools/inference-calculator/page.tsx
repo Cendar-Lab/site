@@ -54,17 +54,15 @@ export default function InferenceCalculatorPage() {
         dangerouslySetInnerHTML={{
           __html: jsonLd([
             toolSchema,
-            breadcrumbs([["Tools", "/tools/inference-calculator"], ["Inference Calculator", "/tools/inference-calculator"]]),
+            breadcrumbs([["Inference Calculator", "/tools/inference-calculator"]]),
           ]),
         }}
       />
-      <PublicHeader inquiry="/services/ai-workload-infrastructure#project-inquiry" />
+      <PublicHeader inquiry="/#project-inquiry" />
       <main id="main">
         {/* Breadcrumb Visual */}
         <nav aria-label="Breadcrumb" style={{ padding: "16px 0", fontSize: 12, color: "var(--color-muted)" }}>
           <Link href="/" style={{ color: "var(--color-muted)" }}>Home</Link>
-          <span style={{ margin: "0 8px" }}>/</span>
-          <Link href="/tools/aeo-checker" style={{ color: "var(--color-muted)" }}>Tools</Link>
           <span style={{ margin: "0 8px" }}>/</span>
           <span style={{ color: "var(--color-ink)", fontWeight: 600 }}>AI Inference Cost Calculator</span>
         </nav>

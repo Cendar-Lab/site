@@ -10,7 +10,16 @@ const config: NextConfig = {
   },
   async redirects() {
     return [
-      { source: "/tools/agent-readiness", destination: "/tools/aeo-checker", permanent: true },
+      { source: "/tools/agent-readiness", destination: "/blog/aeo-readiness-checklist", permanent: true },
+      { source: "/tools/aeo-checker", destination: "/blog/aeo-readiness-checklist", permanent: true },
+      // Marketing and automation services retired on 2026-12-15: the site now covers datasets and domain agents.
+      { source: "/services/:slug*", destination: "/", permanent: true },
+      { source: "/solutions/:slug*", destination: "/", permanent: true },
+      { source: "/solutions", destination: "/", permanent: true },
+      ...["how-to-scope-a-crm-integration", "native-connector-vs-custom-integration", "client-onboarding-automation-human-review",
+        "how-dental-clinic-booked-43-appointments-ai-receptionist", "ai-chatbots-vs-autonomous-agents-small-business-2026",
+        "15-minute-lead-follow-up-rule-contractors-service-pros",
+      ].map(slug => ({ source: `/blog/${slug}`, destination: "/blog", permanent: true })),
       // Demo removida em 03/12/2026 (métricas simuladas); a URL estava indexada.
       { source: "/prometheus", destination: "/", permanent: true },
     ];

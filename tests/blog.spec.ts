@@ -1,12 +1,11 @@
 import { expect, test } from "@playwright/test";
 import { blogArticles } from "../lib/blog";
-import { cendar } from "../lib/cendar";
 
 test("blog discovers reviewed guides with route-specific metadata and no unsupported results", async ({ page, request, baseURL }) => {
   // This inventory visits every article; keep each locator's normal assertion timeout.
   test.setTimeout(90000);
   await page.goto("/blog");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Find your next growth or automation opportunity.");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Field notes on models, data and agents.");
   await expect(page.locator("main article")).toHaveCount(blogArticles.length);
   for (const article of blogArticles) {
     const url = `/blog/${article.slug}`;
@@ -21,24 +20,13 @@ test("blog discovers reviewed guides with route-specific metadata and no unsuppo
   expect((await request.get("/blog/does-not-exist")).status()).toBe(404);
 });
 
-test("legacy solution routes retain useful content without old price, deadline or performance promises", async ({ page }) => {
-  for (const solution of cendar.solutions) {
-    await page.goto(`/solutions/${solution.id}`);
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText(solution.name);
-    await expect(page).toHaveTitle(`${solution.name} | Cendar Lab`);
-    await expect(page.locator("main")).toContainText("Illustrative example, not a live integration or customer result");
-    await expect(page.locator("main")).not.toContainText(/48 hours|48h|zero hallucinations|99.9%|\$490|Measurable Result|Benchmark:/i);
-    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-  }
-});
-
 test("article form keeps blog context and reply permission without adding marketing consent", async ({ page }) => {
-  await page.goto("/blog/how-to-scope-a-crm-integration");
+  await page.goto("/blog/what-is-an-ai-agent-harness");
   const inquiry = page.locator("#project-inquiry");
   await inquiry.getByLabel("Your name", { exact: true }).fill("Synthetic Blog Reader");
   await inquiry.getByLabel("Work email", { exact: true }).fill("blog-reader@example.com");
   await inquiry.getByLabel("Company name", { exact: true }).fill("Example Blog Services");
-  await inquiry.getByLabel("What would you like to build or improve?", { exact: true }).fill("Synthetic blog test: evaluate tools and infrastructure for an internal AI agent.");
+  await inquiry.getByLabel("Which data or agent do you need?", { exact: true }).fill("Synthetic blog test: evaluate tools and infrastructure for an internal AI agent.");
   await inquiry.locator('[name="consent"]').check();
   const received = page.waitForResponse(r => r.url().endsWith("/api/contact"));
   await inquiry.getByRole("button", { name: "Send my project request", exact: true }).click();

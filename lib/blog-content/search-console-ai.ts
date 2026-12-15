@@ -23,10 +23,6 @@ export const searchConsoleAiGuide: BlogArticle = {
     "how-to-measure-ai-citations",
     "which-ai-crawlers-should-you-allow"
   ],
-  serviceLink: {
-    href: "/services/seo",
-    label: "Discuss technical search reporting, AEO measurement, and log analytics"
-  },
   sources: [googlePerformance, googleAi, googleHelpful, googleRobots, openaiBots, perplexityBots, anthropicBots],
   takeaways: [
     "Google Search Console does not have a dedicated search appearance or filter for AI Overviews. All impressions and clicks from AI Overviews are aggregated into standard Web search metrics.",

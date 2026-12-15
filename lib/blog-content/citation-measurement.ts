@@ -8,7 +8,6 @@ export const citationMeasurement: BlogArticle = {
   disclaimer: "AI-assisted methodological guide grounded in the listed primary sources. The observation protocol is a recommendation, not a completed Cendar benchmark. All sample observations and calculations are explicitly hypothetical.",
   image: { src: "/images/blog/citation-measurement.svg", socialSrc: "/images/blog/citation-measurement.png", width: 1200, height: 630, alt: "Four separate measurement layers: observed mention, cited source, recorded visit and confirmed business outcome.", caption: "Original Cendar Lab measurement diagram. These are different observations, not an automatically connected attribution funnel." },
   relatedSlugs: ["aeo-vs-geo-vs-seo", "what-is-aeo-and-how-it-relates-to-seo", "aeo-readiness-checklist"],
-  serviceLink: { href: "/services/aeo", label: "Discuss an evidence-led AEO measurement project" },
   sources: [googleAi, googlePerformance, googleHelpful, openaiBots],
   takeaways: [
     "State the question you are trying to answer before collecting screenshots or choosing a score.",

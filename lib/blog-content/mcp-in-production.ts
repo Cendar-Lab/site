@@ -23,10 +23,6 @@ export const mcpInProductionGuide: BlogArticle = {
     "which-ai-crawlers-should-you-allow",
     "aeo-vs-geo-vs-seo"
   ],
-  serviceLink: {
-    href: "/services/workflow-automation",
-    label: "Explore enterprise agent fleets and resilient MCP integrations"
-  },
   sources: [mcpSpec, { id: "mcp-transports", title: "MCP specification — Transports (2025-11-25)", url: "https://modelcontextprotocol.io/specification/2025-11-25/basic/transports", accessedAt: "2026-09-27", note: "Current standard stdio and Streamable HTTP transports, security requirements and compatibility with the older HTTP+SSE transport." }, anthropicMcp, mcpGithub, googleAi, schemaOrg],
   takeaways: [
     "The Model Context Protocol replaces custom point-to-point tool APIs with a standardized JSON-RPC 2.0 client-server topology, ending the combinatorial N×M maintenance nightmare.",
@@ -123,7 +119,6 @@ export const mcpInProductionGuide: BlogArticle = {
         "Third, implement deterministic rate limiting and concurrency throttling. Autonomous agent loops can easily spawn hundreds of tool calls within seconds if a model becomes trapped in a reasoning loop. MCP servers must implement token bucket rate limiters per client session and set hard execution timeouts on all tool invocations.",
         "Fourth, establish comprehensive OpenTelemetry instrumentation. Every tool call, resource read, and prompt retrieval must emit structured telemetry containing latency, status codes, token sizes, and caller identity. These traces must flow into centralized monitoring dashboards with real-time alerting for elevated error rates or anomalous execution patterns.",
         "Fifth, mandate human confirmation for irreversible mutations. Any tool that alters database state, transfers funds, publishes public communications, or modifies cloud infrastructure must be gated behind explicit human approval mechanisms. The Model Context Protocol provides the technical rails for reliable, standardized agent computing; maintaining strict architectural discipline is what ensures those systems deliver enduring business value safely.",
-        "To inspect whether your external web properties, API documentation, and JSON-LD schema graphs are structured for discovery by autonomous agent scrapers and protocol clients, run the Cendar Lab AEO Checker (/tools/aeo-checker).",
       ],
       sourceIds: ["mcp-spec", "anthropic-mcp", "google-ai", "schema-org"],
     },

@@ -23,10 +23,6 @@ export const contentConsolidationGuide: BlogArticle = {
     "aeo-vs-geo-vs-seo",
     "which-ai-crawlers-should-you-allow"
   ],
-  serviceLink: {
-    href: "/services/seo",
-    label: "Discuss a technical content audit and consolidation project"
-  },
   sources: [googleHelpful, googleRobots, googlePerformance, googleCanonical, googleAi],
   takeaways: [
     "Keyword cannibalization splits link equity, confuses crawl budgets, and causes volatile ranking fluctuations across multiple URLs targeting identical search queries.",

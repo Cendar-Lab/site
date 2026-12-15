@@ -23,10 +23,6 @@ export const voiceAiLatencyGuide: BlogArticle = {
     "what-is-aeo-and-how-it-relates-to-seo",
     "structured-data-for-ai-answers"
   ],
-  serviceLink: {
-    href: "/services/voice-ai-systems",
-    label: "Explore Voice AI architecture, telephony integration, and custom pipelines"
-  },
   sources: [webrtcSpec, sipSpec, livekitDocs, googleAi, googleHelpful],
   takeaways: [
     "Human conversational turn-taking naturally occurs in a 200ms to 450ms window. Latencies above 800ms feel hesitant, while delays past 1,500ms cause continuous conversational collisions.",

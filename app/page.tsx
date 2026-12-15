@@ -3,186 +3,122 @@ import Link from "next/link";
 import Image from "next/image";
 import { PublicHeader, PublicFooter, ProjectInquiry, FounderNote, publicStyles as s } from "@/components/public-site";
 import { blogArticles, readingMinutes } from "@/lib/blog";
-import { workflow } from "@/lib/workflow";
-import { aeo } from "@/lib/aeo";
-import { siteUrl, profile } from "@/lib/profile";
-import { jsonLd } from "@/lib/schema";
+import { siteUrl } from "@/lib/profile";
+
+const title = "Domain AI Agents & Training Datasets | Cendar Lab";
+const description = "Verified domain datasets for pre-training, post-training, RL and RAG, plus the AI agents built on them. Legal, electoral and math data in Lean 4.";
 
 export const metadata: Metadata = {
-  title: { absolute: "AEO, SEO & AI Automation for B2B | Cendar Lab" },
-  description: "Connect search visibility with business execution. Cendar Lab offers AEO, technical SEO, email marketing and AI automation for B2B teams.",
+  title: { absolute: title },
+  description,
   alternates: { canonical: siteUrl },
-  openGraph: {
-    title: "AEO, SEO & AI Automation for B2B | Cendar Lab",
-    description: "Connect search visibility with business execution. Cendar Lab offers AEO, technical SEO, email marketing and AI automation for B2B teams.",
-    url: siteUrl,
-    siteName: "Cendar Lab",
-    locale: "en_US",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "AEO, SEO & AI Automation for B2B | Cendar Lab",
-    description: "Connect search visibility with business execution. Cendar Lab offers AEO, technical SEO, email marketing and AI automation for B2B teams.",
-  },
+  openGraph: { title, description, url: siteUrl, siteName: "Cendar Lab", locale: "en_US", type: "website" },
+  twitter: { card: "summary_large_image", title, description },
 };
 
-type Service = {
-  title: string;
-  badge: { text: string; className: string };
-  body: string;
-  href: string;
-  label: string;
-  example: string;
-  extra?: [string, string][];
-};
+type OpenDataset = { name: string; badge: { text: string; className: string }; body: string; stats: string; href: string };
 
-const serviceIcons = ["busca", "ia", "nuvem", "codigo"];
+const datasetIcons = ["codigo", "busca", "ia"];
 
-const services: Service[] = [
-  { title: "Show up for the questions that matter.", badge: { text: "Search visibility", className: s.badgeEmerald }, body: "AEO, SEO and content that explain your expertise where buyers research their options.", example: "Start with the pages that shape your next customer’s decision.", href: aeo.path, label: "Explore search visibility services", extra: [["Technical SEO", "/services/seo"]] },
-  { title: "Keep the conversation moving.", badge: { text: "Email marketing", className: s.badgeIndigo }, body: "Email journeys that give interested readers a useful reason to return.", example: "Connect signup, welcome content and the next sales conversation.", href: "/services/email-marketing", label: "Plan your email program" },
-  { title: "Move work across your tools.", badge: { text: "Workflow automation", className: s.badgeSky }, body: "Connect the handoffs between sales, onboarding and delivery.", example: "Put client details and the next task where your team needs them.", href: workflow.path, label: "Explore workflow automation" },
-  { title: "Put AI to work on a defined business task.", badge: { text: "AI engineering", className: s.badgeAmber }, body: "Agents, voice systems and inference infrastructure shaped around your workload.", example: "Start with a useful outcome, then choose the model and systems to support it.", href: "/services/ai-workload-infrastructure", label: "Explore AI engineering", extra: [["Voice AI", "/services/voice-ai-systems"], ["SRE agents", "/services/autonomous-sre-agents"]] },
+// Counts taken from each repository's main branch on 2026-12-15 (theorem and lemma declarations, open `sorry`).
+const openDatasets: OpenDataset[] = [
+  { name: "Brazil’s 1988 Constitution in Lean 4", badge: { text: "Legal · Portuguese", className: s.badgeEmerald }, body: "Definitions and theorems for the Federal Constitution, each proof checked by the Lean kernel.", stats: "383 theorems and lemmas · 40 files · 1 open proof", href: "https://github.com/Cendar-Lab/constituicao-1988-lean" },
+  { name: "Brazil’s 2026 general election in Lean 4", badge: { text: "Electoral · Public data", className: s.badgeIndigo }, body: "President, 27 governors and 54 Senate seats, formalized from the electoral court’s open data.", stats: "128 theorems · 153 files · 0 open proofs", href: "https://github.com/Cendar-Lab/eleicoes-2026-lean" },
+  { name: "OBM-Lean: olympiad problems", badge: { text: "Math reasoning", className: s.badgeAmber }, body: "Brazilian math olympiad and ITA entrance-exam problems, formalized with Mathlib.", stats: "10 problems · 1 partial", href: "https://github.com/Cendar-Lab/obm-lean" },
 ];
 
-export default function Home() {
-  const featuredNotes = blogArticles.slice(0, 3);
-  const schema = [
-    {
-      "@type": "Organization",
-      "@id": `${siteUrl}/#organization`,
-      name: "Cendar Lab",
-      url: siteUrl,
-      description:
-        "AEO and SEO services for B2B websites, plus scoped AI, cloud and workflow engineering.",
-      founder: { "@id": `${siteUrl}/resume#person` },
-      sameAs: ["https://github.com/Cendar-Lab"],
-      knowsAbout: [
-        "Answer Engine Optimization",
-        "Model Context Protocol",
-        "AI Agent Readiness",
-        "Inference FinOps",
-        "Retrieval-Augmented Generation",
-        "Cloud Infrastructure",
-      ],
-    },
-    {
-      "@type": "WebSite",
-      "@id": `${siteUrl}/#website`,
-      url: siteUrl,
-      name: "Cendar Lab",
-      inLanguage: "en-US",
-      publisher: { "@id": `${siteUrl}/#organization` },
-    },
-    {
-      "@type": "Person",
-      "@id": `${siteUrl}/resume#person`,
-      name: profile.name,
-      jobTitle: profile.title,
-      url: `${siteUrl}/resume`,
-      sameAs: [profile.linkedin, profile.github],
-      worksFor: { "@id": `${siteUrl}/#organization` },
-    },
-  ];
+const uses: [string, string][] = [
+  ["Pre-training", "Domain text in Portuguese, with the source of every document."],
+  ["Post-training", "Instruction and answer pairs written and reviewed inside one domain."],
+  ["RL with verifiable rewards", "Tasks a proof checker can grade, so the reward needs no human judge."],
+  ["RAG", "Cleaned, cited corpora and evaluation questions with known answers."],
+  ["API", "The same data served by API, with versions."],
+];
 
+const featuredSlugs = ["how-to-evaluate-hugging-face-models", "local-vs-cloud-llm-inference-economics", "what-is-an-ai-agent-harness"];
+
+export default function Home() {
+  const featuredNotes = featuredSlugs.flatMap(slug => blogArticles.filter(article => article.slug === slug));
   return <div className={s.shell}>
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: jsonLd(schema) }}
-    />
     <PublicHeader />
     <main id="main">
       <section className={s.hero}>
         <div>
-          <p className={s.eyebrow}>AEO, SEO & AI ENGINEERING FOR B2B</p>
-          <h1>Get found. Earn trust. <em>Win the next conversation.</em></h1>
+          <p className={s.eyebrow}>DATASETS AND DOMAIN AGENTS</p>
+          <h1>Training data <em>you can verify.</em></h1>
           <p className={s.heroDescription}>
-            Bring the right buyers closer to your business with AEO, technical SEO and content built around their questions. Connect that demand to email, automation and AI systems that help your team deliver.
+            Domain-specialist datasets for pre-training, post-training, RL and RAG, and the agents that use them. Delivered as files or by API.
           </p>
           <div className={s.actions}>
-            <Link className="button" href={aeo.path}>
-              Explore AEO services <span aria-hidden="true">↗</span>
-            </Link>
-            <Link className={s.secondary} href={workflow.path}>Find your automation opportunity</Link>
+            <a className="button" href="#project-inquiry" data-track="contact_open">
+              Request a sample dataset <span aria-hidden="true">↗</span>
+            </a>
+            <a className={s.secondary} href="#datasets">See the open datasets</a>
           </div>
-          <p className={s.caption}>Work directly with the engineer shaping your strategy and building your solution.</p>
+          <p className={s.caption}>Brazilian domains, Portuguese text, proofs checked by the Lean 4 kernel.</p>
         </div>
         <aside className={s.heroNote}>
           {/* oxlint-disable-next-line next/no-img-element -- arte estática já em webp, no tamanho final; next/image mudaria o markup e o LCP medido */}
           <img className={s.heroNoteArt} src="/brand-elements/cendar-lab/blocos-conectados-3d.webp" alt="" width="640" height="640" fetchPriority="high" />
-          <p className={s.eyebrow}>FROM QUESTION TO PROJECT</p>
-          <h2>Start with one page or one handoff.</h2>
-          <p>Bring the URL, process or decision that is causing friction. We turn it into a reviewable scope.</p>
-          <div style={{ marginBlock: "18px 12px" }}>
-            <Link className={s.ctaBtnPrimary} href="/solutions">
-              See scoping guides →
-            </Link>
-          </div>
+          <p className={s.eyebrow}>WHAT A SAMPLE SHOWS</p>
+          <h2>Inspect the data before you commit.</h2>
           <ul>
-            <li>What is failing or unclear?</li>
-            <li>Which facts and access can we verify?</li>
-            <li>What change can the team review?</li>
+            <li>Where every record came from</li>
+            <li>How each record was checked</li>
+            <li>The license that applies</li>
           </ul>
         </aside>
       </section>
 
-      <section id="services" className={s.section}>
+      <section id="datasets" className={s.section}>
         <div className={s.sectionIntro}>
-          <p className={s.eyebrow}>CHOOSE THE PROBLEM TO SOLVE</p>
-          <h2>Build the path from discovery to delivery.</h2>
-          <p>
-            Start with the question your audience cannot answer or the task your team still handles by hand.
-          </p>
+          <p className={s.eyebrow}>OPEN DATASETS</p>
+          <h2>Start with what is already public.</h2>
+          <p>Three formalizations under the MIT license. Every claim in them compiles, or is marked as open.</p>
         </div>
         <div className={s.serviceGrid}>
-          {services.map((service, i) => (
-            <article className={s.serviceCard} key={service.title}>
+          {openDatasets.map((dataset, i) => (
+            <article className={s.serviceCard} key={dataset.name}>
               <div className={s.serviceHeader}>
                 <span className={s.number} aria-hidden="true">0{i + 1}</span>
                 {/* oxlint-disable-next-line next/no-img-element -- ícone SVG estático de 32 px; o otimizador não reduz SVG */}
-                <img className={s.serviceIcon} src={`/brand-elements/cendar-lab/${serviceIcons[i]}.svg`} alt="" aria-hidden="true" width="32" height="32" />
-                <span className={`${s.badge} ${service.badge.className}`}>{service.badge.text}</span>
+                <img className={s.serviceIcon} src={`/brand-elements/cendar-lab/${datasetIcons[i]}.svg`} alt="" aria-hidden="true" width="32" height="32" />
+                <span className={`${s.badge} ${dataset.badge.className}`}>{dataset.badge.text}</span>
               </div>
-              <h3>{service.title}</h3>
-              <p>{service.body}</p>
-              
-              <p className={s.serviceExample}>{service.example}</p>
-
-              <Link className={s.ctaBtnSecondary} href={service.href}>
-                {service.label} →
-              </Link>
-              
-              {service.extra && (
-                <div className={s.serviceLinks}>
-                  {service.extra.map(([label, href]) => (
-                    <Link key={href} href={href}>{label}</Link>
-                  ))}
-                </div>
-              )}
+              <h3>{dataset.name}</h3>
+              <p>{dataset.body}</p>
+              <p className={s.serviceExample}>{dataset.stats}</p>
+              <a className={s.ctaBtnSecondary} href={dataset.href}>View on GitHub →</a>
             </article>
           ))}
         </div>
       </section>
 
-      <section className={s.section} aria-labelledby="approach-heading">
-        <div className={s.sectionIntro}><p className={s.eyebrow}>3 STEPS TO YOUR NEXT PROJECT</p><h2 id="approach-heading">From your business challenge to a working solution.</h2></div>
-        <ol className={s.process}>{[
-          ["Find the opportunity", "Identify where buyers lose the thread or your team loses time. Define the outcome and scope."],
-          ["Build the solution", "Turn the agreed priorities into content, integrations or AI systems your team can use."],
-          ["Measure what changes", "Verify the implementation and review the business signals that matter to your project."],
-        ].map(([title, body], i) => <li key={title}><span className={s.processNumber}>0{i + 1}</span><div><h3>{title}</h3><p>{body}</p></div></li>)}</ol>
+      <section id="uses" className={s.section} aria-labelledby="uses-heading">
+        <div className={s.sectionIntro}><p className={s.eyebrow}>WHAT THE DATA IS FOR</p><h2 id="uses-heading">One domain, five ways to use it.</h2></div>
+        <ol className={s.process}>{uses.map(([name, body], i) => <li key={name}><span className={s.processNumber}>0{i + 1}</span><div><h3>{name}</h3><p>{body}</p></div></li>)}</ol>
       </section>
+
+      <section id="agents" className={s.section} aria-labelledby="agents-heading">
+        <div className={s.sectionIntro}>
+          <p className={s.eyebrow}>DOMAIN AGENTS</p>
+          <h2 id="agents-heading">Agents that stay inside one domain.</h2>
+          <p>We build agents on the same data. They read, cite and check their answers within a defined field, and hand off to a person outside it.</p>
+          <p>Our research agent, Arandu, turns Portuguese legal text into Lean 4 statements that the kernel audits.</p>
+          <a className={s.secondary} href="#project-inquiry" data-track="contact_open">Describe the agent you need →</a>
+        </div>
+      </section>
+
       <FounderNote />
 
       <section id="notes" className={s.section} aria-labelledby="notes-heading">
         <div className={s.splitHeading}>
           <div>
             <p className={s.eyebrow}>FIELD NOTES</p>
-            <h2 id="notes-heading">Read the method <em>behind</em> the work.</h2>
+            <h2 id="notes-heading">How we evaluate <em>models and data.</em></h2>
           </div>
           <p>
-            These guides explain product choices, technical boundaries and what needs testing before use.
+            Guides on model evaluation, retrieval and agent engineering, with their sources.
           </p>
         </div>
         <div className={s.noteGrid}>
@@ -201,7 +137,7 @@ export default function Home() {
         <Link className={s.secondary} href="/blog">See all {blogArticles.length} field notes →</Link>
       </section>
 
-      <ProjectInquiry headline="What is slowing your next stage of growth?" intro="Tell us where buyers lose the thread or your team loses time. We’ll help define the next project." />
+      <ProjectInquiry />
     </main>
     <PublicFooter />
   </div>;

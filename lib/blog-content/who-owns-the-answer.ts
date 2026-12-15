@@ -23,10 +23,6 @@ export const whoOwnsTheAnswerGuide: BlogArticle = {
     "search-console-and-ai-traffic",
     "aeo-vs-geo-vs-seo"
   ],
-  serviceLink: {
-    href: "/services/aeo",
-    label: "Discuss an entity architecture and cross-platform AEO audit"
-  },
   sources: [googleHelpful, googleAi, googleSchema, geoPaper, schemaOrg],
   takeaways: [
     "AI answer engines do not attribute content based on string bylines; they resolve entity identity through knowledge graphs and evaluate cross-document factual consensus.",

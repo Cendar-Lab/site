@@ -8,7 +8,7 @@ import { Icon } from "./icon";
 
 export function NewsletterCapture({
   title = "Get the Cendar Field Notes by Email",
-  subtitle = "Direct engineering field notes on AEO, MCP in production, inference economics and autonomous agent architectures. Unfiltered findings, primary sources, zero fluff.",
+  subtitle = "Field notes on model evaluation, training data, retrieval and agent engineering. Primary sources, no filler.",
   source = "field-notes-dispatch",
 }: {
   title?: string;
@@ -39,7 +39,7 @@ export function NewsletterCapture({
       name,
       email,
       company,
-      message: `Newsletter Dispatch subscription via ${source}. Reader requested technical field notes on AEO, MCP and AI engineering.`,
+      message: `Newsletter Dispatch subscription via ${source}. Reader requested technical field notes on AI data and agents.`,
       consent,
       entryPoint: "blog" as const,
       source: "direct",

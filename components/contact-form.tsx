@@ -3,12 +3,11 @@
 import { useId, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { FieldError, isSubmissionId, parseLead } from "@/lib/intake";
-import { getInquiryCopy, type InquiryEntryPoint } from "@/lib/inquiry-copy";
+import { inquiryCopy as copy, type InquiryEntryPoint } from "@/lib/inquiry-copy";
 import { track } from "./interaction";
 import { Icon } from "./icon";
 
-export function ContactForm({ entryPoint = "home", serviceSlug }: { entryPoint?: InquiryEntryPoint; serviceSlug?: string }) {
-  const copy = getInquiryCopy(entryPoint, serviceSlug);
+export function ContactForm({ entryPoint = "home" }: { entryPoint?: InquiryEntryPoint }) {
   const prefix = useId();
   const [state, setState] = useState<"idle" | "sending" | "sent" | "uncertain" | "error">("idle");
   const [message, setMessage] = useState("");

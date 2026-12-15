@@ -1,9 +1,5 @@
 import { blogArticles } from "@/lib/blog";
-import { cendar } from "@/lib/cendar";
 import { siteUrl } from "@/lib/profile";
-import { workflow } from "@/lib/workflow";
-import { aeo } from "@/lib/aeo";
-import { marketingServices } from "@/lib/marketing-services";
 
 export const dynamic = "force-static";
 
@@ -12,29 +8,26 @@ export function GET() {
   const text = [
     "# Cendar Lab",
     "",
-    "> AEO-focused marketing, SEO and email strategy alongside AI, cloud and software engineering.",
+    "> Cendar Lab builds domain-specialist AI agents and the verified datasets behind them, for pre-training, post-training, RL, RAG and API delivery.",
     "",
-    "Cendar Lab provides remote delivery from Brazil. Work is scoped per project, not a standard agent subscription, managed GPU offer or guaranteed result.",
-    "Field notes explain models, harnesses, tools and engineering decisions. Documentation-based explanations and illustrative examples are not measured customer outcomes.",
+    "Cendar Lab provides remote delivery from Brazil. Its open datasets are formalizations in Lean 4: every proof is checked by the Lean kernel, and open proofs are marked as such.",
+    "Field notes explain models, retrieval and agent engineering. Documentation-based explanations and illustrative examples are not measured customer outcomes.",
+    "",
+    "## Open datasets",
+    "- [Brazil’s 1988 Constitution in Lean 4](https://github.com/Cendar-Lab/constituicao-1988-lean): Definitions and theorems for the Federal Constitution, MIT license.",
+    "- [Brazil’s 2026 general election in Lean 4](https://github.com/Cendar-Lab/eleicoes-2026-lean): President, governors and senators formalized from the electoral court’s open data, MIT license.",
+    "- [OBM-Lean](https://github.com/Cendar-Lab/obm-lean): Brazilian math olympiad and ITA problems formalized with Mathlib, MIT license.",
     "",
     "## Start here",
-    `- [${aeo.name}](${siteUrl}${aeo.path}): ${aeo.description}`,
-    ...marketingServices.map(service => `- [${service.name}](${siteUrl}/services/${service.slug}): ${service.description}`),
-    `- [Cendar Lab](${siteUrl}/): Engineering scope and project inquiries.`,
+    `- [Cendar Lab](${siteUrl}/): Datasets, domain agents and sample requests.`,
     `- [Field notes](${siteUrl}/blog): Educational guides and their sources.`,
-    `- [Scoping guides](${siteUrl}/solutions): Questions to resolve before a build.`,
-    `- [Workflow automation](${siteUrl}${workflow.path}): A specific service for operational handoffs and integrations.`,
+    `- [Inference calculator](${siteUrl}/tools/inference-calculator): Compare a managed model API with dedicated inference.`,
     "",
     "## Field notes",
     ...blogArticles.map(article => `- [${article.title}](${siteUrl}/blog/${article.slug}): ${article.summary}`),
     "",
-    "## Scoping guides",
-    ...cendar.solutions.map(solution => `- [${solution.name}](${siteUrl}/solutions/${solution.id}): ${solution.description}`),
-    "## Machine-readable catalogs",
-    `- [AI Catalog](${siteUrl}/ai-catalog.json): Structured manifest of services, AEO capabilities and procurement model for AI agents.`,
-    "",
     "## Context and contact",
-    `- [Project inquiry](${siteUrl}/#project-inquiry): Describe your goal, environment and constraints. No passwords, API keys, private documents or sensitive personal information.`,
+    `- [Sample request](${siteUrl}/#project-inquiry): Describe the domain, language, training stage and volume. No passwords, API keys, private documents or sensitive personal information.`,
     `- [Founder’s background](${siteUrl}/resume): Professional experience is not a Cendar client endorsement.`,
     `- [Privacy notice](${siteUrl}/privacy): Reply permission is separate from optional analytics. The form does not subscribe visitors to a newsletter.`,
     "Receipt of an inquiry is not an appointment, a qualified opportunity, a signed contract or a payment.",

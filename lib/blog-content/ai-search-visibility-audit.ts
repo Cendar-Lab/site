@@ -18,7 +18,6 @@ export const aiSearchVisibilityAudit: BlogArticle = {
     caption: "An observation belongs to one evidence layer. A successful fetch does not establish indexing, citation or a visit.",
   },
   relatedSlugs: ["aeo-readiness-checklist", "which-ai-crawlers-should-you-allow", "what-is-aeo-and-how-it-relates-to-seo"],
-  serviceLink: { href: "/services/aeo", label: "Discuss an AEO audit and implementation scope" },
   sources: [
     { id: "google-ai-guide", title: "Google — Optimizing for generative AI features", url: "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide", accessedAt, note: "Current technical and editorial guidance; no special AI file or schema is required." },
     { id: "google-ai-report", title: "Google — Generative AI performance report (Search)", url: "https://support.google.com/webmasters/answer/16984139", accessedAt, note: "Impressions, report dimensions, aggregation and export limitations. Read the current help page alongside the property UI." },

@@ -8,25 +8,25 @@ import { PublicHeader, PublicFooter, publicStyles } from "@/components/public-si
 import s from "./blog.module.css";
 
 export const metadata: Metadata = {
-  title: "AEO, SEO & AI Automation Guides",
-  description: "Explore practical AEO, SEO, AI agent and automation guides. Get checklists, architecture insights and ideas for your next business project.",
+  title: "Field Notes on AI Models, Data and Agents",
+  description: "Guides on model evaluation, retrieval, agent engineering and AI search, each with its primary sources.",
   alternates: { canonical: "/blog" },
-  openGraph: { title: "AEO, SEO & AI Automation Guides | Cendar Lab", description: "Explore practical AEO, SEO, AI agent and automation guides. Get checklists, architecture insights and ideas for your next business project.", url: "/blog" },
-  twitter: { card: "summary_large_image", title: "AEO, SEO & AI Automation Guides | Cendar Lab", description: "Explore practical AEO, SEO, AI agent and automation guides. Get checklists, architecture insights and ideas for your next business project." },
+  openGraph: { title: "Field Notes on AI Models, Data and Agents | Cendar Lab", description: "Guides on model evaluation, retrieval, agent engineering and AI search, each with its primary sources.", url: "/blog" },
+  twitter: { card: "summary_large_image", title: "Field Notes on AI Models, Data and Agents | Cendar Lab", description: "Guides on model evaluation, retrieval, agent engineering and AI search, each with its primary sources." },
 };
 
 /** Editorial clusters. Each one names the question it answers, not a keyword. */
 const clusters = [
-  { title: "AEO and search", body: "Make a useful page findable, readable and measurable.", links: [["What is AEO?", "/blog/what-is-aeo-and-how-it-relates-to-seo"], ["AEO, GEO or SEO?", "/blog/aeo-vs-geo-vs-seo"], ["Website readiness checklist", "/blog/aeo-readiness-checklist"]] },
-  { title: "Model decisions", body: "Check the task, evidence and limits before choosing a model.", links: [["September model updates", "/blog/ai-model-updates-september-2026"], ["Jev by TypeSafe AI", "/blog/jev-typesafe-system-one-decision-model"], ["Evaluate Hugging Face models", "/blog/how-to-evaluate-hugging-face-models"]] },
-  { title: "Coding agents", body: "Understand the software around the model and how to compare it.", links: [["What is a harness?", "/blog/what-is-an-ai-agent-harness"], ["Codex, Claude Code and Pi", "/blog/codex-claude-code-pi-coding-harnesses"], ["Sandbox or microVM?", "/blog/sandbox-vs-microvm-for-ai-agents"]] },
-  { title: "Tools and orchestration", body: "Give each action an owner, permission boundary and recovery path.", links: [["MCP in production", "/blog/model-context-protocol-in-production"], ["Agent orchestration", "/blog/agent-orchestration-mcp-tools"], ["Scope a CRM integration", "/blog/how-to-scope-a-crm-integration"]] },
+  { title: "Model decisions", body: "Check the task, evidence and limits before choosing a model.", links: [["Evaluate Hugging Face models", "/blog/how-to-evaluate-hugging-face-models"], ["September model updates", "/blog/ai-model-updates-september-2026"], ["Local vs cloud inference", "/blog/local-vs-cloud-llm-inference-economics"]] },
+  { title: "Retrieval and context", body: "Give a model the right evidence at a cost you can sustain.", links: [["Hybrid search for RAG", "/blog/hybrid-search-pgvector-bm25-reciprocal-rank-fusion"], ["Prompt caching", "/blog/prompt-caching-context-compaction-llm-economics"], ["MCP in production", "/blog/model-context-protocol-in-production"]] },
+  { title: "Agent engineering", body: "Understand the software around the model and how to compare it.", links: [["What is a harness?", "/blog/what-is-an-ai-agent-harness"], ["Agent orchestration", "/blog/agent-orchestration-mcp-tools"], ["Sandbox or microVM?", "/blog/sandbox-vs-microvm-for-ai-agents"]] },
+  { title: "AI search", body: "Make a useful page findable, readable and measurable.", links: [["What is AEO?", "/blog/what-is-aeo-and-how-it-relates-to-seo"], ["Which AI crawlers to allow", "/blog/which-ai-crawlers-should-you-allow"], ["Structured data for AI", "/blog/structured-data-for-ai-answers"]] },
 ] as const;
 
 export default function BlogIndexPage() {
   const schema = [
     { "@type": "Blog", "@id": `${siteUrl}/blog#blog`, name: "Cendar Lab — Field notes", url: `${siteUrl}/blog`,
-      description: "Evidence-led guides on AEO, SEO and applied AI engineering.", inLanguage: "en",
+      description: "Evidence-led guides on model evaluation, retrieval, agent engineering and AI search.", inLanguage: "en",
       publisher: { "@id": `${siteUrl}/#organization` } },
     { "@type": "ItemList", "@id": `${siteUrl}/blog#list`, itemListOrder: "https://schema.org/ItemListUnordered",
       numberOfItems: blogArticles.length,
@@ -39,8 +39,8 @@ export default function BlogIndexPage() {
     <main id="main">
       <header className={s.hero}>
         <p className={s.eyebrow}>CENDAR FIELD NOTES</p>
-        <h1>Find your next growth <em>or automation opportunity.</em></h1>
-        <p className={s.lede}>Practical guides to AI search, smarter workflows and the systems behind them. Find an idea you can apply to your website, your team or your next project.</p>
+        <h1>Field notes on models, <em>data and agents.</em></h1>
+        <p className={s.lede}>How we evaluate models, build retrieval and run agents, with the sources behind each claim.</p>
         <p className={s.byline}>Written and edited at Cendar Lab by <Link href="/resume">Moisés Costa</Link> · {blogArticles.length} guides · Updated September 2026</p>
       </header>
 

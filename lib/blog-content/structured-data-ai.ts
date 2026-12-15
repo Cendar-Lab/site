@@ -23,10 +23,6 @@ export const structuredDataAiGuide: BlogArticle = {
     "which-ai-crawlers-should-you-allow",
     "aeo-vs-geo-vs-seo"
   ],
-  serviceLink: {
-    href: "/services/aeo",
-    label: "Discuss an evidence-led AEO and structured data strategy"
-  },
   sources: [googleAi, googleSchema, googleHelpful, schemaOrg, openaiBots, anthropicBots],
   takeaways: [
     "Google states directly that there is no special schema.org structured data needed to appear in AI features like AI Overviews or AI Mode.",

@@ -5,8 +5,7 @@ import * as ts from "typescript";
 
 const brand = "Cendar Lab";
 const tools = [
-  { route: "aeo-checker", inquiry: "/services/aeo#project-inquiry", cta: "/services/aeo" },
-  { route: "inference-calculator", inquiry: "/services/ai-workload-infrastructure#project-inquiry", cta: "/blog/local-vs-cloud-llm-inference-economics" },
+  { route: "inference-calculator", inquiry: "/#project-inquiry", cta: "/blog/local-vs-cloud-llm-inference-economics" },
 ] as const;
 
 function source(file: string) {
@@ -68,16 +67,6 @@ describe("public tool page contracts", () => {
     }
   });
 
-  test("AEO copy distinguishes search from training, with optional llms.txt and no guaranteed results", () => {
-    const page = source("app/tools/aeo-checker/page.tsx").text;
-    expect(page).toMatch(/search crawlers versus training crawlers/u);
-    expect(page).toMatch(/Training crawlers[\s\S]*?different purpose/u);
-    expect(page).toMatch(/\/llms\.txt[\s\S]*?It is optional, not a proven ranking factor or a guarantee of AI citations/u);
-    expect(page).toMatch(/do not predict search rankings or AI citations/u);
-    expect(page).not.toMatch(/silently removes your business|explicit crawl permissions|indexed table of contents|severe search penalties/iu);
-    expect(page).toContain('source="tool-aeo-checker"');
-  });
-
   test("calculator copy frames crossover as a simulation, not measured savings or automatic compliance", () => {
     const page = source("app/tools/inference-calculator/page.tsx").text;
     expect(page).toMatch(/simulated[\s\S]*?utilization/u);
@@ -91,7 +80,7 @@ describe("public tool page contracts", () => {
       const page = source(`app/tools/${tool.route}/page.tsx`).text;
       expect(page).toContain(`inquiry="${tool.inquiry}"`);
       expect(page).toContain(`href="${tool.cta}"`);
-      expect(page).toContain(`<${tool.route === "aeo-checker" ? "AeoAnalyzer" : "InferenceCalculator"} />`);
+      expect(page).toContain("<InferenceCalculator />");
       expect(page).toContain(`const url = \`\${siteUrl}/tools/${tool.route}\``);
     }
   });

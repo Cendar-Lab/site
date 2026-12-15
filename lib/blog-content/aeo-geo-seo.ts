@@ -8,7 +8,6 @@ export const aeoGeoSeo: BlogArticle = {
   disclaimer: "An editorial comparison of published definitions and platform guidance, consulted on the dates listed under Sources. Terminology in this field is contested and used inconsistently by vendors; this article describes documented origins rather than declaring an industry standard.",
   image: { src: "/images/blog/aeo-geo-seo.svg", socialSrc: "/images/blog/aeo-geo-seo.png", width: 1200, height: 630, alt: "Three overlapping labels resting on one shared foundation of reachable, understandable and trustworthy content, with the genuinely new work shown at the edge.", caption: "Original Cendar Lab diagram. The acronyms overlap far more than the proposals that sell them suggest." },
   relatedSlugs: ["what-is-aeo-and-how-it-relates-to-seo", "how-to-measure-ai-citations", "which-ai-crawlers-should-you-allow"],
-  serviceLink: { href: "/services/aeo", label: "Discuss an AEO strategy and implementation project" },
   sources: [geoPaper, googleAi, googleHelpful, googleSchema],
   takeaways: [
     "GEO is a term from a 2024 peer-reviewed paper describing an optimization method, not a service category invented by agencies.",

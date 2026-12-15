@@ -8,7 +8,6 @@ export const aiCrawlers: BlogArticle = {
   disclaimer: "An editorial guide based on the crawler documentation published by each vendor and consulted on the dates listed under Sources. User agents, behavior and policies change without notice. This is not legal advice, a licensing opinion or a guarantee that any system will honor a directive.",
   image: { src: "/images/blog/ai-crawlers.svg", socialSrc: "/images/blog/ai-crawlers.png", width: 1200, height: 630, alt: "One robots.txt file splitting into three separate decisions: model training, search indexing and a fetch requested by a person using an assistant.", caption: "Original Cendar Lab diagram of the three decisions behind one file. Allowing a crawler does not guarantee that a system will cite you." },
   relatedSlugs: ["does-llms-txt-do-anything", "aeo-readiness-checklist", "what-is-aeo-and-how-it-relates-to-seo"],
-  serviceLink: { href: "/services/seo", label: "Discuss a technical SEO and crawler access review" },
   sources: [openaiBots, anthropicBots, perplexityBots, googleRobots, googleAi],
   takeaways: [
     "Separate three decisions: may your content train a model, may it be indexed for an assistant's search, and may a page be fetched because a person asked for it.",

@@ -8,7 +8,7 @@ import { breadcrumbs, jsonLd } from "@/lib/schema";
 import { PublicHeader, PublicFooter, ProjectInquiry, publicStyles } from "@/components/public-site";
 import { NewsletterCapture } from "@/components/newsletter-capture";
 import s from "../blog.module.css";
-const brandImage = { src: "/social-card.png", socialSrc: "/social-card.png", width: 1200, height: 630, alt: "Cendar Lab — marketing and engineering", caption: "Cendar Lab — marketing and engineering." };
+const brandImage = { src: "/social-card.png", socialSrc: "/social-card.png", width: 1200, height: 630, alt: "Cendar Lab: domain AI agents and verified training datasets", caption: "Cendar Lab social card." };
 type Props = { params: Promise<{ slug: string }> };
 export function generateStaticParams() { return blogArticles.map(a => ({ slug: a.slug })); }
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

@@ -10,18 +10,6 @@ test.beforeEach(async ({ page, baseURL }) => {
   });
 });
 
-test("AEO offer names its audience and connects the audit to an internal implementation example", async ({ page }, info) => {
-  await page.goto("/services/aeo");
-  await page.screenshot({ path: info.outputPath("aeo-offer.png"), fullPage: true });
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Make your expertise the answer buyers find.");
-  await expect(page.getByRole("heading", { name: "Your next customer may start with an AI answer." })).toBeVisible();
-  await page.getByRole("link", { name: "See our internal implementation example", exact: true }).click();
-  await expect(page).toHaveURL(`${checklist}#implementation-example`);
-  await expect(page.locator("#implementation-example")).toBeInViewport();
-  await expect(page.locator("#implementation-example")).toContainText("not a client result");
-  await expect(page.locator("#implementation-example")).toContainText("No ranking, citation or conversion improvement was measured");
-});
-
 test("audit worksheet is served as accessible HTML, usable with a keyboard and downloadable without a form", async ({ page, request, baseURL }, info) => {
   const response = await request.get(checklist);
   expect(response.status()).toBe(200);
@@ -56,14 +44,6 @@ test("audit worksheet is served as accessible HTML, usable with a keyboard and d
   expect(lines[0].split(",")).toEqual(["URL", "Finding", "Evidence", "Impact / priority", "Owner", "Proposed fix", "Acceptance check"]);
   expect(lines[1]).toBe(",,,,,,");
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `${baseURL}${checklist}`);
-  // Preserve the pre-existing permission-section deep link used by the email service.
+  // Preserve the pre-existing permission-section deep link (already linked from outside).
   await expect(page.locator("#section-10 h2")).toContainText("newsletter permission");
-});
-
-test("SEO service offers audit and implementation without creating another competing landing", async ({ page }) => {
-  await page.goto("/services/seo");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Turn more searches into qualified conversations.");
-  await page.getByRole("link", { name: "Use the audit worksheet →", exact: true }).click();
-  await expect(page).toHaveURL(`${checklist}#audit-worksheet`);
-  await expect(page.locator("#audit-worksheet")).toBeInViewport();
 });

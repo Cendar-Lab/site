@@ -8,7 +8,6 @@ export const llmsTxtGuide: BlogArticle = {
   disclaimer: "An editorial analysis of a public proposal and published platform guidance, consulted on the dates listed under Sources. Adoption by any AI system is outside a publisher's control, and neither publishing nor omitting this file is presented here as a guaranteed outcome.",
   image: { src: "/images/blog/llms-txt.svg", socialSrc: "/images/blog/llms-txt.png", width: 1200, height: 630, alt: "A comparison of three files at a site root: robots.txt as a crawl instruction, sitemap.xml as a discovery list, and llms.txt as an on-demand summary for agents.", caption: "Original Cendar Lab diagram. Three files, three jobs. None of them is a ranking signal." },
   relatedSlugs: ["which-ai-crawlers-should-you-allow", "what-is-aeo-and-how-it-relates-to-seo", "aeo-readiness-checklist"],
-  serviceLink: { href: "/services/aeo", label: "Discuss an AEO strategy and implementation project" },
   sources: [llmsTxt, googleAi, googleRobots, openaiBots],
   takeaways: [
     "Google's guidance for AI features states that you do not need to create new machine readable files, AI text files or markup to appear in them.",

@@ -16,8 +16,8 @@ export const hybridSearchRrfGuide: BlogArticle = {
     socialSrc: "/social-card.png",
     width: 1200,
     height: 630,
-    alt: "Moisés Costa — Senior Python & AI Engineer, personal portfolio",
-    caption: "Moisés Costa — Cendar Lab founder and article editor.",
+    alt: "Cendar Lab: domain AI agents and verified training datasets",
+    caption: "Cendar Lab social card.",
   },
   relatedSlugs: [
     "model-context-protocol-in-production",

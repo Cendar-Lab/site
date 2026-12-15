@@ -2,14 +2,12 @@ import { describe, expect, test } from "bun:test";
 import sitemap from "@/app/sitemap";
 import robots from "@/app/robots";
 import { siteUrl } from "./profile";
-import { cendar } from "./cendar";
 import { blogArticles } from "./blog";
-import { marketingServices } from "./marketing-services";
 
 describe("technical SEO contracts", () => {
   test("sitemap lists all public canonical routes without duplicates", () => {
     const entries = sitemap();
-    expect(entries.length).toBeGreaterThanOrEqual(30);
+    expect(entries.length).toBeGreaterThanOrEqual(25);
 
     const urls = entries.map(e => e.url);
     expect(new Set(urls).size).toBe(urls.length);
@@ -20,24 +18,15 @@ describe("technical SEO contracts", () => {
       expect(entry.url).not.toContain("//blog//");
     }
 
-    // Key hubs and landings
+    // Key hubs
     expect(urls).toContain(`${siteUrl}`);
-    expect(urls).toContain(`${siteUrl}/services/aeo`);
-    expect(urls).toContain(`${siteUrl}/services/workflow-automation`);
-    expect(urls).toContain(`${siteUrl}/solutions`);
     expect(urls).toContain(`${siteUrl}/blog`);
     expect(urls).toContain(`${siteUrl}/resume`);
     expect(urls).toContain(`${siteUrl}/privacy`);
+    expect(urls).toContain(`${siteUrl}/tools/inference-calculator`);
 
-    // Marketing services
-    for (const service of marketingServices) {
-      expect(urls).toContain(`${siteUrl}/services/${service.slug}`);
-    }
-
-    // Solutions
-    for (const solution of cendar.solutions) {
-      expect(urls).toContain(`${siteUrl}/solutions/${solution.id}`);
-    }
+    // Retired on 2026-12-15 and redirected in next.config.ts
+    for (const url of urls) expect(url).not.toMatch(/\/(services|solutions)(\/|$)|aeo-checker/);
 
     // Blog articles have lastModified dates
     for (const article of blogArticles) {
