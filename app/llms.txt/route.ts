@@ -30,7 +30,7 @@ export function GET() {
     "",
     "## Context and contact",
     `- [Sample request](${siteUrl}/#project-inquiry): Describe the domain, language, training stage and volume. No passwords, API keys, private documents or sensitive personal information.`,
-    `- [Founder’s background](${siteUrl}/resume): Professional experience is not a Cendar client endorsement.`,
+    `- [Marketing director’s background](${siteUrl}/resume): Professional experience is not a Cendar client endorsement.`,
     `- [Privacy notice](${siteUrl}/privacy): Reply permission is separate from optional analytics. The form does not subscribe visitors to a newsletter.`,
     "Receipt of an inquiry is not an appointment, a qualified opportunity, a signed contract or a payment.",
     "",

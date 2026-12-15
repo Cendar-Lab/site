@@ -19,7 +19,7 @@ export function PublicFooter() {
   return <footer className={styles.footer}>
     <div><strong>Cendar Lab<span aria-hidden="true">.</span></strong><p>Remote delivery from Brazil</p></div>
     <div className={styles.footerLinks}>
-      <Link href="/datasets">Datasets</Link><Link href="/agents">Domain agents</Link><Link href="/tools/inference-calculator">Inference Calculator</Link><Link href="/blog">Field notes</Link><a href={orgGithub}>GitHub</a><a href={orgLinkedin} data-track="linkedin_click">LinkedIn</a><Link href="/resume">Founder’s background</Link>
+      <Link href="/datasets">Datasets</Link><Link href="/agents">Domain agents</Link><Link href="/tools/inference-calculator">Inference Calculator</Link><Link href="/blog">Field notes</Link><a href={orgGithub}>GitHub</a><a href={orgLinkedin} data-track="linkedin_click">LinkedIn</a><Link href="/resume">Marketing director’s background</Link>
       <Link href="/privacy">Privacy notice</Link><button type="button" data-privacy-settings>Analytics preferences</button>
     </div>
   </footer>;
@@ -33,15 +33,15 @@ export function FounderNote() {
   return <section id="work" className={`${styles.section} ${styles.founder}`} aria-labelledby="founder-heading">
     <div className={styles.founderIntro}>
       <p className={styles.eyebrow}>WHO YOU ARE ACTUALLY TALKING TO</p>
-      <h2 id="founder-heading">Work with the person<br />building it.</h2>
-      <p>Cendar Lab is a small lab in Rio de Janeiro. You talk directly to the engineer who builds the data and the agents.</p>
+      <h2 id="founder-heading">A small lab,<br />a direct answer.</h2>
+      <p>Cendar Lab is a small lab in Rio de Janeiro. Your message reaches someone who knows how the data and the agents are built.</p>
     </div>
     <div className={styles.founderBody}>
-      <p>{profile.name} builds Python backends, RAG systems and LLM agents, and leads the formal-verification work behind our datasets.</p>
+      <p>{profile.name} is Cendar Lab’s marketing director. He also builds Python backends, RAG systems and LLM agents, and works on the formal verification behind our datasets.</p>
       <p>Every dataset ships with its sources, its license and how it was checked. Institutional work is professional experience, not a Cendar client endorsement.</p>
       <p className={styles.signature}>
         <span>{profile.name}</span>
-        <small>{profile.title} · {profile.location} · {profile.timezone}</small>
+        <small>Marketing Director, Cendar Lab · {profile.location} · {profile.timezone}</small>
       </p>
       <Link className={styles.secondary} href="/resume">Read the full background →</Link>
     </div>

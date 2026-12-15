@@ -46,7 +46,7 @@ test("fresh Google consent, no raw URL or PII, one page view per navigation and 
   expect((await eventCommands(page)).filter(item => item[1] === "page_view")).toHaveLength(1);
   await page.locator("footer").getByRole("link", { name: "Field notes", exact: true }).click();
   await expect.poll(async () => (await eventCommands(page)).filter(item => item[1] === "page_view").length).toBe(2);
-  await page.locator("footer").getByRole("link", { name: "Founder’s background", exact: true }).click();
+  await page.locator("footer").getByRole("link", { name: "Marketing director’s background", exact: true }).click();
   await expect.poll(async () => (await eventCommands(page)).filter(item => item[1] === "page_view").length).toBe(3);
   await page.getByRole("button", { name: "Analytics preferences", exact: true }).click();
   await page.getByRole("button", { name: "No thanks", exact: true }).click();

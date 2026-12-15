@@ -23,10 +23,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       // Verifiable public profiles only. No review count, award, headcount or founding date is claimed.
       sameAs: ["https://github.com/Cendar-Lab", "https://www.linkedin.com/company/cendar-lab"],
       knowsAbout: ["Brazilian law", "Legal AI", "Training datasets", "Post-training data", "Reinforcement learning with verifiable rewards", "Retrieval-augmented generation", "Lean 4", "Formal verification", "AI agents"],
-      founder: { "@id": `${siteUrl}/resume#person` },
+      employee: { "@id": `${siteUrl}/resume#person` },
       knowsLanguage: ["en", "pt-BR"] },
     { "@type": "Person", "@id": `${siteUrl}/resume#person`, name: profile.name, url: `${siteUrl}/resume`,
-      jobTitle: profile.title, sameAs: [profile.linkedin, profile.github], worksFor: { "@id": `${siteUrl}/#organization` } },
+      jobTitle: "Marketing Director", sameAs: [profile.linkedin, profile.github], worksFor: { "@id": `${siteUrl}/#organization` } },
     { "@type": "WebSite", "@id": `${siteUrl}/#website`, url: siteUrl, name: "Cendar Lab", inLanguage: "en",
       publisher: { "@id": `${siteUrl}/#organization` } },
   ] };
