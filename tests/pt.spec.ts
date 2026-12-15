@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 const pages = [
-  { path: "/pt", h1: "Dado que se confere, agente que cita a fonte." },
+  { path: "/pt", h1: "Dado jurídico que se confere, agente que cita a fonte." },
   { path: "/pt/agentes/juridico", h1: "Agente de IA que cita a fonte em cada resposta." },
   { path: "/pt/agentes/setor-publico", h1: "Análise de edital com cada exigência ligada ao item." },
 ];

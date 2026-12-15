@@ -6,8 +6,8 @@ import { siteUrl } from "@/lib/profile";
 import { breadcrumbs, jsonLd } from "@/lib/schema";
 import d from "../datasets/datasets.module.css";
 
-const title = "Agentes de IA que Citam a Fonte";
-const description = "A Cendar Lab constrói agentes de IA para escritórios de advocacia e licitações que respondem com a fonte de cada informação, e dados de treino conferidos por computador.";
+const title = "Dados Jurídicos e Agentes de IA que Citam a Fonte";
+const description = "A Cendar Lab transforma Constituição, precedentes e decisões dos tribunais em dados que se conferem, e constrói agentes de IA jurídicos que respondem com a fonte de cada informação.";
 
 export const metadata: Metadata = {
   title, description,
@@ -38,9 +38,9 @@ export default function PtHome() {
     <PtHeader />
     <main id="main">
       <header className={d.page}>
-        <p className={s.eyebrow}>CENDAR LAB · RIO DE JANEIRO</p>
-        <h1>Dado que se confere, agente que cita a fonte.</h1>
-        <p className={d.lede}>Construímos agentes de IA que respondem com o artigo, a cláusula ou o item de onde tiraram a resposta. E dizem quando não sabem.</p>
+        <p className={s.eyebrow}>DIREITO BRASILEIRO · RIO DE JANEIRO</p>
+        <h1>Dado jurídico que se confere, agente que cita a fonte.</h1>
+        <p className={d.lede}>Transformamos Constituição, precedentes e decisões dos tribunais em dados com resposta conferível. Sobre eles, construímos agentes de IA que respondem com o artigo, a tese ou o julgado de onde tiraram a resposta, e dizem quando não sabem.</p>
         <div className={s.actions}>
           <a className="button" href="#project-inquiry" data-track="contact_open">Pedir um diagnóstico <span aria-hidden="true">↗</span></a>
         </div>

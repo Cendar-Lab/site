@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "name": "Cendar Lab",
   "url": "https://cendarlab.com",
-  "tagline": "Training data you can verify, and the domain agents that run on it",
+  "tagline": "Brazilian legal data you can verify, and the legal agents that run on it",
   "description": "Cendar Lab builds training datasets and RL environments where every label is checked by a program (the Lean 4 kernel, a reference calculator or a final-state checker), plus domain AI agents that cite their sources. Brazilian domains, Portuguese and English. Based in Rio de Janeiro.",
   "service_areas": [
     {

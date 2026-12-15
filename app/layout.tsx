@@ -8,8 +8,8 @@ import "./inquiry.css";
 const index = process.env.LOCAL_PREVIEW !== "true" && siteUrl.startsWith("https://");
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: "Domain AI Agents & Training Datasets | Cendar Lab", template: "%s | Cendar Lab" },
-  description: "Verified domain datasets for pre-training, post-training, RL and RAG, plus the AI agents built on them. Legal, electoral and math data in Lean 4.",
+  title: { default: "Brazilian Legal Training Data & AI Agents | Cendar Lab", template: "%s | Cendar Lab" },
+  description: "Brazilian legal datasets you can verify, for pre-training, post-training, RL and RAG, plus the legal AI agents built on them. Constitution, precedents and court decisions.",
   // Pages with their own artwork override these; this is the fallback card for every other route.
   openGraph: { type: "website", locale: "en_US", siteName: "Cendar Lab", images: [{ url: "/social-card.png", width: 1200, height: 630, alt: "Cendar Lab: domain AI agents and verified training datasets." }] },
   twitter: { card: "summary_large_image", images: ["/social-card.png"] },
@@ -22,7 +22,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       description: "Cendar Lab builds domain-specialist AI agents and the verified datasets behind them, for pre-training, post-training, RL, RAG and API delivery.",
       // Verifiable public profiles only. No review count, award, headcount or founding date is claimed.
       sameAs: ["https://github.com/Cendar-Lab", "https://www.linkedin.com/company/cendar-lab"],
-      knowsAbout: ["Training datasets", "Post-training data", "Reinforcement learning with verifiable rewards", "Retrieval-augmented generation", "Lean 4", "Formal verification", "AI agents"],
+      knowsAbout: ["Brazilian law", "Legal AI", "Training datasets", "Post-training data", "Reinforcement learning with verifiable rewards", "Retrieval-augmented generation", "Lean 4", "Formal verification", "AI agents"],
       founder: { "@id": `${siteUrl}/resume#person` },
       knowsLanguage: ["en", "pt-BR"] },
     { "@type": "Person", "@id": `${siteUrl}/resume#person`, name: profile.name, url: `${siteUrl}/resume`,

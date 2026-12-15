@@ -6,8 +6,8 @@ import { listedArticles, readingMinutes } from "@/lib/blog";
 import { siteUrl } from "@/lib/profile";
 import { openDatasets, datasetUses as uses } from "@/lib/datasets";
 
-const title = "Domain AI Agents & Training Datasets | Cendar Lab";
-const description = "Verified domain datasets for pre-training, post-training, RL and RAG, plus the AI agents built on them. Legal, electoral and math data in Lean 4.";
+const title = "Brazilian Legal Training Data & AI Agents | Cendar Lab";
+const description = "Brazilian legal datasets you can verify: the 1988 Constitution in Lean 4, binding precedents and court decisions, each answer tied to its source. For pre-training, post-training, RL, RAG and legal agents.";
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -29,10 +29,10 @@ export default function Home() {
     <main id="main">
       <section className={s.hero}>
         <div>
-          <p className={s.eyebrow}>DATASETS AND DOMAIN AGENTS</p>
-          <h1>Training data <em>you can verify.</em></h1>
+          <p className={s.eyebrow}>BRAZILIAN LEGAL DATA AND AGENTS</p>
+          <h1>Brazilian law, <em>as data you can verify.</em></h1>
           <p className={s.heroDescription}>
-            Domain-specialist datasets for pre-training, post-training, RL and RAG, and the agents that use them. Delivered as files or by API.
+            Datasets built from Brazil’s Constitution, binding precedents and court decisions, with every answer tied to the article, thesis or ruling it came from. For pre-training, post-training, RL and RAG, and for the legal agents that use them.
           </p>
           <div className={s.actions}>
             <a className="button" href="#project-inquiry" data-track="contact_open">
@@ -40,7 +40,7 @@ export default function Home() {
             </a>
             <a className={s.secondary} href="#datasets">See the open datasets</a>
           </div>
-          <p className={s.caption}>Brazilian domains, Portuguese text, proofs checked by the Lean 4 kernel.</p>
+          <p className={s.caption}>Open today: the 1988 Constitution in Lean 4, 390 theorems checked by the kernel.</p>
         </div>
         <aside className={s.heroNote}>
           {/* oxlint-disable-next-line next/no-img-element -- arte estática já em webp, no tamanho final; next/image mudaria o markup e o LCP medido */}

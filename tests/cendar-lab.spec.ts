@@ -6,8 +6,8 @@ test("home presents datasets and domain agents, with founder and field notes", a
   const errors: string[] = [];
   page.on("pageerror", error => errors.push(error.message));
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Training data you can verify.");
-  await expect(page).toHaveTitle("Domain AI Agents & Training Datasets | Cendar Lab");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Brazilian law, as data you can verify.");
+  await expect(page).toHaveTitle("Brazilian Legal Training Data & AI Agents | Cendar Lab");
   await expect(page.locator("#datasets article")).toHaveCount(3);
   for (const slug of ["brazil-constitution-1988-lean", "brazil-election-2026-lean", "obm-lean"])
     await expect(page.locator(`#datasets a[href="/datasets/${slug}"]`)).toBeVisible();
@@ -35,7 +35,7 @@ test("home is readable at 320, 390, 768 and 1280px", async ({ page }, info) => {
   for (const width of [320, 390, 768, 1280]) {
     await page.setViewportSize({ width, height: 900 });
     await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Training data you can verify.");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Brazilian law, as data you can verify.");
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     for (const name of ["Your name", "Work email", "Company name"]) {
       const input = page.getByLabel(name, { exact: true });
