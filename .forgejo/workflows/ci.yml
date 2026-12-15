@@ -1,0 +1,26 @@
+# CI na Forja (runner da KVM 4). Verde em "testes" e "segredos": a Forja mescla (auto-merge agendado pelo msc-pr criar).
+name: ci
+on:
+  pull_request:
+
+jobs:
+  testes:
+    runs-on: kvm4
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build --target verify --output type=cacheonly --build-arg BUN_VERSION="$(cat .bun-version)" .
+      - run: docker build --build-arg BUN_VERSION="$(cat .bun-version)" -t site:ci .
+      - name: sharp só na variante musl
+        run: |
+          set -o pipefail
+          v=$(docker run --rm --entrypoint ls site:ci /app/node_modules/@img); echo "$v"
+          echo "$v" | grep -q linuxmusl || { echo 'faltou a variante musl do sharp'; exit 1; }
+          if echo "$v" | grep -E '^sharp(-libvips)?-linux-'; then echo 'variante glibc do sharp entrou na imagem: confira os campos libc do bun.lock'; exit 1; fi
+
+  segredos:
+    runs-on: kvm4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: conferir-segredos "${{ github.base_ref }}"
