@@ -10,7 +10,7 @@ const orgGithub = "https://github.com/Cendar-Lab";
 export function PublicHeader({ inquiry = "#project-inquiry" }: { inquiry?: string }) {
   return <header className={styles.header}>
     <Link className={styles.brand} href="/" aria-label="Cendar Lab home"><span aria-hidden="true" className={styles.mark}>cl<span>.</span></span><span>Cendar Lab<small>Domain agents. Verified datasets.</small></span></Link>
-    <nav className={styles.sectionNav} aria-label="Site navigation"><Link href="/#datasets">Datasets</Link><Link href="/#agents">Agents</Link><Link href="/blog">Field notes</Link><a href={orgGithub}>GitHub</a></nav>
+    <nav className={styles.sectionNav} aria-label="Site navigation"><Link href="/datasets">Datasets</Link><Link href="/agents">Agents</Link><Link href="/blog">Field notes</Link><a href={orgGithub}>GitHub</a></nav>
     <a className={styles.headerCta} href={inquiry} data-track="contact_open">Request a sample<Icon /></a>
   </header>;
 }
@@ -18,7 +18,7 @@ export function PublicFooter() {
   return <footer className={styles.footer}>
     <div><strong>Cendar Lab<span aria-hidden="true">.</span></strong><p>Remote delivery from Brazil</p></div>
     <div className={styles.footerLinks}>
-      <Link href="/#datasets">Datasets</Link><Link href="/#agents">Domain agents</Link><Link href="/tools/inference-calculator">Inference Calculator</Link><Link href="/blog">Field notes</Link><a href={orgGithub}>GitHub</a><Link href="/resume">Founder’s background</Link>
+      <Link href="/datasets">Datasets</Link><Link href="/agents">Domain agents</Link><Link href="/tools/inference-calculator">Inference Calculator</Link><Link href="/blog">Field notes</Link><a href={orgGithub}>GitHub</a><Link href="/resume">Founder’s background</Link>
       <Link href="/privacy">Privacy notice</Link><button type="button" data-privacy-settings>Analytics preferences</button>
     </div>
   </footer>;

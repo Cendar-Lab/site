@@ -1,5 +1,6 @@
 import { blogArticles } from "@/lib/blog";
 import { siteUrl } from "@/lib/profile";
+import { openDatasets, githubUrl } from "@/lib/datasets";
 
 export const dynamic = "force-static";
 
@@ -14,12 +15,12 @@ export function GET() {
     "Field notes explain models, retrieval and agent engineering. Documentation-based explanations and illustrative examples are not measured customer outcomes.",
     "",
     "## Open datasets",
-    "- [Brazil’s 1988 Constitution in Lean 4](https://github.com/Cendar-Lab/constituicao-1988-lean): Definitions and theorems for the Federal Constitution, MIT license.",
-    "- [Brazil’s 2026 general election in Lean 4](https://github.com/Cendar-Lab/eleicoes-2026-lean): President, governors and senators formalized from the electoral court’s open data, MIT license.",
-    "- [OBM-Lean](https://github.com/Cendar-Lab/obm-lean): Brazilian math olympiad and ITA problems formalized with Mathlib, MIT license.",
+    ...openDatasets.map(dataset => `- [${dataset.name}](${siteUrl}/datasets/${dataset.slug}): ${dataset.summary} ${dataset.headline}. MIT license; source at ${githubUrl(dataset)}.`),
     "",
     "## Start here",
     `- [Cendar Lab](${siteUrl}/): Datasets, domain agents and sample requests.`,
+    `- [Datasets](${siteUrl}/datasets): Open datasets and custom data for pre-training, post-training, RL, RAG and API delivery.`,
+    `- [Domain agents](${siteUrl}/agents): How we build agents that stay inside one domain.`,
     `- [Field notes](${siteUrl}/blog): Educational guides and their sources.`,
     `- [Inference calculator](${siteUrl}/tools/inference-calculator): Compare a managed model API with dedicated inference.`,
     "",

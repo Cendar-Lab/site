@@ -4,6 +4,7 @@ import Image from "next/image";
 import { PublicHeader, PublicFooter, ProjectInquiry, FounderNote, publicStyles as s } from "@/components/public-site";
 import { blogArticles, readingMinutes } from "@/lib/blog";
 import { siteUrl } from "@/lib/profile";
+import { openDatasets, datasetUses as uses } from "@/lib/datasets";
 
 const title = "Domain AI Agents & Training Datasets | Cendar Lab";
 const description = "Verified domain datasets for pre-training, post-training, RL and RAG, plus the AI agents built on them. Legal, electoral and math data in Lean 4.";
@@ -16,24 +17,8 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title, description },
 };
 
-type OpenDataset = { name: string; badge: { text: string; className: string }; body: string; stats: string; href: string };
-
 const datasetIcons = ["codigo", "busca", "ia"];
-
-// Counts taken from each repository's main branch on 2026-12-15 (theorem and lemma declarations, open `sorry`).
-const openDatasets: OpenDataset[] = [
-  { name: "Brazil’s 1988 Constitution in Lean 4", badge: { text: "Legal · Portuguese", className: s.badgeEmerald }, body: "Definitions and theorems for the Federal Constitution, each proof checked by the Lean kernel.", stats: "383 theorems and lemmas · 40 files · 1 open proof", href: "https://github.com/Cendar-Lab/constituicao-1988-lean" },
-  { name: "Brazil’s 2026 general election in Lean 4", badge: { text: "Electoral · Public data", className: s.badgeIndigo }, body: "President, 27 governors and 54 Senate seats, formalized from the electoral court’s open data.", stats: "128 theorems · 153 files · 0 open proofs", href: "https://github.com/Cendar-Lab/eleicoes-2026-lean" },
-  { name: "OBM-Lean: olympiad problems", badge: { text: "Math reasoning", className: s.badgeAmber }, body: "Brazilian math olympiad and ITA entrance-exam problems, formalized with Mathlib.", stats: "10 problems · 1 partial", href: "https://github.com/Cendar-Lab/obm-lean" },
-];
-
-const uses: [string, string][] = [
-  ["Pre-training", "Domain text in Portuguese, with the source of every document."],
-  ["Post-training", "Instruction and answer pairs written and reviewed inside one domain."],
-  ["RL with verifiable rewards", "Tasks a proof checker can grade, so the reward needs no human judge."],
-  ["RAG", "Cleaned, cited corpora and evaluation questions with known answers."],
-  ["API", "The same data served by API, with versions."],
-];
+const tones = { emerald: s.badgeEmerald, indigo: s.badgeIndigo, amber: s.badgeAmber };
 
 const featuredSlugs = ["how-to-evaluate-hugging-face-models", "local-vs-cloud-llm-inference-economics", "what-is-an-ai-agent-harness"];
 
@@ -74,21 +59,21 @@ export default function Home() {
         <div className={s.sectionIntro}>
           <p className={s.eyebrow}>OPEN DATASETS</p>
           <h2>Start with what is already public.</h2>
-          <p>Three formalizations under the MIT license. Every claim in them compiles, or is marked as open.</p>
+          <p>Three formalizations under the MIT license. Every proof in them is checked by the Lean kernel.</p>
         </div>
         <div className={s.serviceGrid}>
           {openDatasets.map((dataset, i) => (
-            <article className={s.serviceCard} key={dataset.name}>
+            <article className={s.serviceCard} key={dataset.slug}>
               <div className={s.serviceHeader}>
                 <span className={s.number} aria-hidden="true">0{i + 1}</span>
                 {/* oxlint-disable-next-line next/no-img-element -- ícone SVG estático de 32 px; o otimizador não reduz SVG */}
                 <img className={s.serviceIcon} src={`/brand-elements/cendar-lab/${datasetIcons[i]}.svg`} alt="" aria-hidden="true" width="32" height="32" />
-                <span className={`${s.badge} ${dataset.badge.className}`}>{dataset.badge.text}</span>
+                <span className={`${s.badge} ${tones[dataset.tone]}`}>{dataset.badge}</span>
               </div>
               <h3>{dataset.name}</h3>
-              <p>{dataset.body}</p>
-              <p className={s.serviceExample}>{dataset.stats}</p>
-              <a className={s.ctaBtnSecondary} href={dataset.href}>View on GitHub →</a>
+              <p>{dataset.summary}</p>
+              <p className={s.serviceExample}>{dataset.headline}</p>
+              <Link className={s.ctaBtnSecondary} href={`/datasets/${dataset.slug}`}>See the dataset →</Link>
             </article>
           ))}
         </div>
@@ -105,7 +90,7 @@ export default function Home() {
           <h2 id="agents-heading">Agents that stay inside one domain.</h2>
           <p>We build agents on the same data. They read, cite and check their answers within a defined field, and hand off to a person outside it.</p>
           <p>Our research agent, Arandu, turns Portuguese legal text into Lean 4 statements that the kernel audits.</p>
-          <a className={s.secondary} href="#project-inquiry" data-track="contact_open">Describe the agent you need →</a>
+          <Link className={s.secondary} href="/agents">How we build domain agents →</Link>
         </div>
       </section>
 

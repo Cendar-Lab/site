@@ -3,6 +3,7 @@ import sitemap from "@/app/sitemap";
 import robots from "@/app/robots";
 import { siteUrl } from "./profile";
 import { blogArticles } from "./blog";
+import { openDatasets } from "./datasets";
 
 describe("technical SEO contracts", () => {
   test("sitemap lists all public canonical routes without duplicates", () => {
@@ -24,6 +25,12 @@ describe("technical SEO contracts", () => {
     expect(urls).toContain(`${siteUrl}/resume`);
     expect(urls).toContain(`${siteUrl}/privacy`);
     expect(urls).toContain(`${siteUrl}/tools/inference-calculator`);
+    expect(urls).toContain(`${siteUrl}/datasets`);
+    expect(urls).toContain(`${siteUrl}/agents`);
+    for (const dataset of openDatasets) {
+      const entry = entries.find(e => e.url === `${siteUrl}/datasets/${dataset.slug}`);
+      expect(entry?.lastModified).toBe(dataset.measuredAt);
+    }
 
     // Retired on 2026-12-15 and redirected in next.config.ts
     for (const url of urls) expect(url).not.toMatch(/\/(services|solutions)(\/|$)|aeo-checker/);

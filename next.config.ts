@@ -13,9 +13,11 @@ const config: NextConfig = {
       { source: "/tools/agent-readiness", destination: "/blog/aeo-readiness-checklist", permanent: true },
       { source: "/tools/aeo-checker", destination: "/blog/aeo-readiness-checklist", permanent: true },
       // Marketing and automation services retired on 2026-12-15: the site now covers datasets and domain agents.
+      ...["workflow-automation", "voice-ai-systems", "ai-workload-infrastructure", "autonomous-sre-agents"]
+        .map(slug => ({ source: `/services/${slug}`, destination: "/agents", permanent: true })),
       { source: "/services/:slug*", destination: "/", permanent: true },
-      { source: "/solutions/:slug*", destination: "/", permanent: true },
-      { source: "/solutions", destination: "/", permanent: true },
+      { source: "/solutions/:slug*", destination: "/agents", permanent: true },
+      { source: "/solutions", destination: "/agents", permanent: true },
       ...["how-to-scope-a-crm-integration", "native-connector-vs-custom-integration", "client-onboarding-automation-human-review",
         "how-dental-clinic-booked-43-appointments-ai-receptionist", "ai-chatbots-vs-autonomous-agents-small-business-2026",
         "15-minute-lead-follow-up-rule-contractors-service-pros",

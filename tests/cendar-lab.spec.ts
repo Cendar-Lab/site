@@ -9,8 +9,8 @@ test("home presents datasets and domain agents, with founder and field notes", a
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Training data you can verify.");
   await expect(page).toHaveTitle("Domain AI Agents & Training Datasets | Cendar Lab");
   await expect(page.locator("#datasets article")).toHaveCount(3);
-  for (const repo of ["constituicao-1988-lean", "eleicoes-2026-lean", "obm-lean"])
-    await expect(page.locator(`#datasets a[href="https://github.com/Cendar-Lab/${repo}"]`)).toBeVisible();
+  for (const slug of ["brazil-constitution-1988-lean", "brazil-election-2026-lean", "obm-lean"])
+    await expect(page.locator(`#datasets a[href="/datasets/${slug}"]`)).toBeVisible();
   await expect(page.locator("#uses li")).toHaveCount(5);
   await expect(page.locator("#agents")).toContainText("Arandu");
   await expect(page.getByRole("link", { name: `See all ${blogArticles.length} field notes →` })).toHaveAttribute("href", "/blog");
@@ -73,7 +73,7 @@ test("metadata and machine-readable content describe datasets and agents", async
 
 test("retired marketing URLs redirect permanently", async ({ request }) => {
   const moves: [string, string][] = [
-    ["/services/aeo", "/"], ["/services/workflow-automation", "/"], ["/services/seo", "/"], ["/solutions", "/"], ["/solutions/ai-receptionist", "/"],
+    ["/services/aeo", "/"], ["/services/workflow-automation", "/agents"], ["/services/autonomous-sre-agents", "/agents"], ["/services/seo", "/"], ["/solutions", "/agents"], ["/solutions/ai-receptionist", "/agents"],
     ["/tools/aeo-checker", "/blog/aeo-readiness-checklist"], ["/tools/agent-readiness", "/blog/aeo-readiness-checklist"],
     ["/blog/how-dental-clinic-booked-43-appointments-ai-receptionist", "/blog"], ["/blog/how-to-scope-a-crm-integration", "/blog"],
   ];
@@ -142,7 +142,7 @@ test("home CTAs lead to the real inquiry and section links resolve on mobile", a
   }));
   await page.goto(landing);
   const ctas = page.locator('a[href="#project-inquiry"][data-track="contact_open"]');
-  await expect(ctas).toHaveCount(3);
+  await expect(ctas).toHaveCount(2);
   for (const link of await ctas.all()) {
     await link.click();
     await expect(page.getByLabel("Your name", { exact: true })).toBeInViewport();
