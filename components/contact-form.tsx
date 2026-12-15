@@ -3,11 +3,13 @@
 import { useId, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { FieldError, isSubmissionId, parseLead } from "@/lib/intake";
-import { inquiryCopy as copy, type InquiryEntryPoint } from "@/lib/inquiry-copy";
+import { formCopy, inquiryCopy, inquiryCopyPt, type InquiryEntryPoint, type Locale } from "@/lib/inquiry-copy";
 import { track } from "./interaction";
 import { Icon } from "./icon";
 
-export function ContactForm({ entryPoint = "home" }: { entryPoint?: InquiryEntryPoint }) {
+export function ContactForm({ entryPoint = "home", locale = "en" }: { entryPoint?: InquiryEntryPoint; locale?: Locale }) {
+  const t = formCopy[locale];
+  const copy = locale === "pt" ? inquiryCopyPt : inquiryCopy;
   const prefix = useId();
   const [state, setState] = useState<"idle" | "sending" | "sent" | "uncertain" | "error">("idle");
   const [message, setMessage] = useState("");
@@ -26,8 +28,8 @@ export function ContactForm({ entryPoint = "home" }: { entryPoint?: InquiryEntry
     field?.focus();
   };
   function invalid(field: string, text: string) {
-    setErrors({ [field]: text }); setState("error");
-    setMessage("Please check the highlighted field.");
+    setErrors({ [field]: t.errors[field] ?? text }); setState("error");
+    setMessage(t.checkField);
     // Wait until the error description is rendered before moving focus.
     requestAnimationFrame(() => focusField(field));
   }
@@ -41,7 +43,7 @@ export function ContactForm({ entryPoint = "home" }: { entryPoint?: InquiryEntry
       try { parseLead(payload); }
       catch (error) {
         if (error instanceof FieldError) invalid(error.field, error.message);
-        else { setState("error"); setMessage("Unable to accept this submission. Please check the form."); }
+        else { setState("error"); setMessage(t.invalid); }
         return;
       }
       const submissionId = crypto.randomUUID();
@@ -59,33 +61,34 @@ export function ContactForm({ entryPoint = "home" }: { entryPoint?: InquiryEntry
       }
       if (![200, 201].includes(response.status) || result?.ok !== true || result?.status !== "received" || !isSubmissionId(result?.receiptId) || result.receiptId !== pending.current.submissionId) throw new Error("unconfirmed");
       setState("sent");
-      setMessage("Thanks — your project inquiry has been received. We will review it and contact you using the details you provided.");
+      setMessage(t.sent);
       pending.current = null;
       track("lead_sent");
     } catch {
       setState("uncertain");
-      setMessage("We could not confirm receipt. Your message is still here. Retry to confirm the same inquiry without creating a second submission. Keep this page open while we confirm receipt.");
+      setMessage(t.uncertain);
     } finally { busy.current = false; }
   }
   const fields = [
-    { name: "name", label: "Your name", max: 100, autoComplete: "name", type: "text" },
-    { name: "email", label: "Work email", max: 254, autoComplete: "email", type: "email" },
-    { name: "company", label: "Company name", max: 140, autoComplete: "organization", type: "text" },
+    { name: "name", label: t.name, max: 100, autoComplete: "name", type: "text" },
+    { name: "email", label: t.email, max: 254, autoComplete: "email", type: "email" },
+    { name: "company", label: t.company, max: 140, autoComplete: "organization", type: "text" },
   ];
+  const budgetValues = ["", "under-3000", "3000-10000", "over-10000", "not-sure"];
   return (
     <form ref={formRef} className="contact-form inquiry-form" onSubmit={submit} noValidate aria-busy={state === "sending"}
       onChange={() => { if (!started.current) { track("form_start"); started.current = true; } }}>
       {Object.keys(errors).length > 0 && <div ref={summaryRef} className="error-summary" role="alert" tabIndex={-1}>
-        <p>Please check the following:</p>
+        <p>{t.checkList}</p>
         {Object.entries(errors).map(([field, text]) => <button key={field} type="button" onClick={() => focusField(field)}>{text}</button>)}
       </div>}
       <fieldset disabled={state === "sending" || state === "uncertain" || state === "sent"}>
-        <legend className="sr-only">Your project inquiry</legend>
+        <legend className="sr-only">{t.legend}</legend>
         {fields.map(field => <div key={field.name}>
           <label htmlFor={fieldId(field.name)}>{field.label}</label>
           <input id={fieldId(field.name)} name={field.name} type={field.type} required maxLength={field.max} autoComplete={field.autoComplete}
             aria-invalid={!!errors[field.name]} aria-describedby={describedBy(field.name)} />
-          <span id={`${fieldId(field.name)}-help`} className="sr-only">Required</span>
+          <span id={`${fieldId(field.name)}-help`} className="sr-only">{t.required}</span>
           <span id={`${fieldId(field.name)}-error`} className="field-error">{errors[field.name]}</span>
         </div>)}
         <div>
@@ -96,36 +99,35 @@ export function ContactForm({ entryPoint = "home" }: { entryPoint?: InquiryEntry
           <span id={`${fieldId("message")}-error`} className="field-error">{errors.message}</span>
         </div>
         <details className="project-details">
-          <summary>Add project details (optional)</summary>
-          {[{ name: "companyWebsite", label: "Company website", max: 500 }, { name: "tools", label: "Tools you use today", max: 500 }, { name: "timeline", label: "Timing or deadline", max: 200 }].map(field => <div key={field.name}>
+          <summary>{t.details}</summary>
+          {[{ name: "companyWebsite", label: t.website, max: 500 }, { name: "tools", label: t.tools, max: 500 }, { name: "timeline", label: t.timeline, max: 200 }].map(field => <div key={field.name}>
             <label htmlFor={fieldId(field.name)}>{field.label}</label>
             <input id={fieldId(field.name)} name={field.name} maxLength={field.max} aria-invalid={!!errors[field.name]} aria-describedby={describedBy(field.name)} />
-            <span id={`${fieldId(field.name)}-help`} className="sr-only">Optional</span>
+            <span id={`${fieldId(field.name)}-help`} className="sr-only">{t.optional}</span>
             <span id={`${fieldId(field.name)}-error`} className="field-error">{errors[field.name]}</span>
           </div>)}
-          <label htmlFor={fieldId("budgetRange")}>Budget range (USD, optional)</label>
+          <label htmlFor={fieldId("budgetRange")}>{t.budget}</label>
           <select id={fieldId("budgetRange")} name="budgetRange" defaultValue="" aria-invalid={!!errors.budgetRange} aria-describedby={`${fieldId("budgetRange")}-error`}>
-            <option value="">Select an option</option><option value="under-3000">Under $3,000</option>
-            <option value="3000-10000">$3,000–$10,000</option><option value="over-10000">Over $10,000</option><option value="not-sure">Not sure yet</option>
+            {budgetValues.map((value, i) => <option key={value} value={value}>{t.budgetOptions[i]}</option>)}
           </select>
           <span id={`${fieldId("budgetRange")}-error`} className="field-error">{errors.budgetRange}</span>
         </details>
         <div hidden aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
-        <p className="field-help">Please do not send passwords, API keys, confidential documents, or sensitive personal information.</p>
+        <p className="field-help">{t.noSecrets}</p>
         <label className="consent" htmlFor={fieldId("consent")}>
           <input id={fieldId("consent")} name="consent" type="checkbox" required aria-invalid={!!errors.consent} aria-describedby={`${fieldId("consent")}-error`} />
-          <span>You may use these details to respond to my project inquiry. <Link href="/privacy">Privacy notice</Link>.</span>
+          <span>{t.consent} <Link href="/privacy">{t.privacy}</Link>.</span>
         </label>
         <span id={`${fieldId("consent")}-error`} className="field-error">{errors.consent}</span>
       </fieldset>
       {state !== "sent" && <button className="button" type="submit" disabled={state === "sending"}>
-        {state === "sending" ? "Sending..." : state === "uncertain" ? "Retry this inquiry" : "Send my project request"}<Icon />
+        {state === "sending" ? t.sending : state === "uncertain" ? t.retry : t.submit}<Icon />
       </button>}
       <p role="status" aria-live="polite" className={`form-status ${state === "error" || state === "uncertain" ? "form-error" : "form-success"}`}>{message}</p>
       {state === "sent" && <button className="text-link" type="button" onClick={() => {
         formRef.current?.reset(); setState("idle"); setMessage(""); started.current = false;
         requestAnimationFrame(() => focusField("name"));
-      }}>Discuss another project</button>}
+      }}>{t.another}</button>}
     </form>
   );
 }

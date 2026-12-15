@@ -11,7 +11,7 @@ const orgLinkedin = "https://www.linkedin.com/company/cendar-lab";
 export function PublicHeader({ inquiry = "#project-inquiry" }: { inquiry?: string }) {
   return <header className={styles.header}>
     <Link className={styles.brand} href="/" aria-label="Cendar Lab home"><span aria-hidden="true" className={styles.mark}>cl<span>.</span></span><span>Cendar Lab<small>Domain agents. Verified datasets.</small></span></Link>
-    <nav className={styles.sectionNav} aria-label="Site navigation"><Link href="/datasets">Datasets</Link><Link href="/agents">Agents</Link><Link href="/blog">Field notes</Link><a href={orgGithub}>GitHub</a></nav>
+    <nav className={styles.sectionNav} aria-label="Site navigation"><Link href="/datasets">Datasets</Link><Link href="/agents">Agents</Link><Link href="/blog">Field notes</Link><a href={orgGithub}>GitHub</a><Link href="/pt" hrefLang="pt-BR" lang="pt-BR">Português</Link></nav>
     <a className={styles.headerCta} href={inquiry} data-track="contact_open">Request a sample<Icon /></a>
   </header>;
 }

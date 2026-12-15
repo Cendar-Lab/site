@@ -14,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...openDatasets.map(dataset => ({ path: `/datasets/${dataset.slug}`, lastModified: dataset.measuredAt })),
     { path: "/blog" }, { path: "/resume" }, { path: "/privacy" },
     { path: "/tools/inference-calculator" },
+    { path: "/pt" }, { path: "/pt/agentes/juridico" }, { path: "/pt/agentes/setor-publico" },
     ...listedArticles.map(article => ({ path: `/blog/${article.slug}`, lastModified: article.updatedAt })),
   ];
   return entries.map(({ path, lastModified }) => ({

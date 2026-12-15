@@ -66,6 +66,12 @@ export function Interaction({ paths }: { paths: readonly string[] }) {
     trigger.current?.focus();
   }
   if (!show) return null;
+  if (pathname === "/pt" || pathname.startsWith("/pt/")) return <aside className="consent-banner" aria-label="Preferências de medição" lang="pt-BR">
+    <p>{gaMeasurementId ? "Permitir medição própria e Google Analytics para contar visitas e pedidos? O Google pode usar cookies de medição e receber dados técnicos do navegador. O conteúdo do formulário não é enviado. Publicidade continua negada." : "Permitir contagem opcional de interações para melhorar o site? Dados de contato não entram."} Sua escolha não afeta o envio de pedidos. <Link href="/privacy">Detalhes (em inglês)</Link>.</p>
+    {storageError && <p role="alert">Não foi possível salvar sua escolha. A medição opcional fica desligada nesta aba.</p>}
+    <button ref={firstButton} onClick={() => choose("yes")}>Permitir medição</button>
+    <button onClick={() => choose("no")}>Não, obrigado</button>
+  </aside>;
   return <aside className="consent-banner" aria-label="Analytics preferences">
     <p>{gaMeasurementId ? "Allow first-party analytics and Google Analytics to measure visits and project inquiries? Google may use analytics cookies and receive technical browser data. Form details are not sent. Advertising consent remains denied." : "Allow optional interaction counts to help improve Cendar Lab? Contact details are not included."} Your choice does not affect project inquiries. <Link href="/privacy">Privacy details</Link>.</p>
     {storageError && <p role="alert">We could not save your preference. Optional collection is off in this tab. Check browser storage settings before returning.</p>}

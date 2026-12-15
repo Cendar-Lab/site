@@ -12,7 +12,7 @@ const description = "Verified domain datasets for pre-training, post-training, R
 export const metadata: Metadata = {
   title: { absolute: title },
   description,
-  alternates: { canonical: siteUrl },
+  alternates: { canonical: siteUrl, languages: { en: "/", "pt-BR": "/pt", "x-default": "/" } },
   openGraph: { title, description, url: siteUrl, siteName: "Cendar Lab", locale: "en_US", type: "website" },
   twitter: { card: "summary_large_image", title, description },
 };

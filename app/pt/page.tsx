@@ -1,0 +1,66 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { publicStyles as s } from "@/components/public-site";
+import { PtHeader, PtFooter, PtInquiry } from "@/components/public-site-pt";
+import { siteUrl } from "@/lib/profile";
+import { breadcrumbs, jsonLd } from "@/lib/schema";
+import d from "../datasets/datasets.module.css";
+
+const title = "Agentes de IA que Citam a Fonte";
+const description = "A Cendar Lab constrói agentes de IA para escritórios de advocacia e licitações que respondem com a fonte de cada informação, e dados de treino conferidos por computador.";
+
+export const metadata: Metadata = {
+  title, description,
+  alternates: { canonical: "/pt", languages: { en: "/", "pt-BR": "/pt", "x-default": "/" } },
+  openGraph: { title: `${title} | Cendar Lab`, description, url: "/pt", locale: "pt_BR" },
+  twitter: { card: "summary_large_image", title: `${title} | Cendar Lab`, description },
+};
+
+const offers: { href: string; name: string; body: string; lang?: string }[] = [
+  { href: "/pt/agentes/juridico", name: "Escritórios de advocacia", body: "Agente que responde sobre os documentos do escritório com o trecho citado e confere citações de lei." },
+  { href: "/pt/agentes/setor-publico", name: "Licitações", body: "Análise de edital com cada exigência, prazo e documento ligado ao item de onde saiu." },
+  { href: "/datasets", name: "Dados de treino (em inglês)", body: "Datasets em português conferidos pelo Lean 4, para laboratórios que treinam modelos.", lang: "en" },
+];
+
+const proof: [string, string][] = [
+  ["Constituição de 1988", "390 teoremas conferidos pelo computador, ligados ao texto oficial"],
+  ["Eleição de 2026", "128 teoremas sobre a apuração em 27 estados, com dados abertos do TSE"],
+];
+
+export default function PtHome() {
+  const schema = [
+    { "@type": "WebPage", "@id": `${siteUrl}/pt#webpage`, url: `${siteUrl}/pt`, name: title, description, inLanguage: "pt-BR",
+      isPartOf: { "@id": `${siteUrl}/#website` }, about: { "@id": `${siteUrl}/#organization` } },
+    breadcrumbs([["Português", "/pt"]]),
+  ];
+  return <div className={s.shell}>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(schema) }} />
+    <PtHeader />
+    <main id="main">
+      <header className={d.page}>
+        <p className={s.eyebrow}>CENDAR LAB · RIO DE JANEIRO</p>
+        <h1>Dado que se confere, agente que cita a fonte.</h1>
+        <p className={d.lede}>Construímos agentes de IA que respondem com o artigo, a cláusula ou o item de onde tiraram a resposta. E dizem quando não sabem.</p>
+        <div className={s.actions}>
+          <a className="button" href="#project-inquiry" data-track="contact_open">Pedir um diagnóstico <span aria-hidden="true">↗</span></a>
+        </div>
+      </header>
+
+      <section id="ofertas" className={s.section} aria-labelledby="ofertas-heading">
+        <div className={s.sectionIntro}><p className={s.eyebrow}>PARA QUEM</p><h2 id="ofertas-heading">Onde o agente trabalha.</h2>
+          <ul className={d.list}>{offers.map(o => <li key={o.href}><Link className={d.inline} href={o.href} hrefLang={o.lang ?? "pt-BR"}>{o.name}</Link>: {o.body}</li>)}</ul>
+        </div>
+      </section>
+
+      <section id="prova" className={s.section} aria-labelledby="prova-heading">
+        <div className={s.sectionIntro}><p className={s.eyebrow}>O QUE JÁ FIZEMOS</p><h2 id="prova-heading">Lei brasileira em código conferido.</h2>
+          <ul className={d.list}>{proof.map(([name, body]) => <li key={name}><strong>{name}:</strong> {body}</li>)}</ul>
+          <p>Os dois conjuntos são abertos, com licença MIT, no <a className={d.inline} href="https://github.com/Cendar-Lab">GitHub da Cendar Lab</a>.</p>
+        </div>
+      </section>
+
+      <PtInquiry headline="O que o agente faria por você?" intro="Conte a tarefa, o volume por mês e onde estão os documentos. Respondemos com perguntas e uma proposta de diagnóstico." />
+    </main>
+    <PtFooter />
+  </div>;
+}
