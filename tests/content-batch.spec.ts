@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import { blogArticles } from "../lib/blog";
 
 for (const slug of ["what-is-aeo-and-how-it-relates-to-seo", "how-to-measure-ai-citations", "aeo-readiness-checklist",
-  "which-ai-crawlers-should-you-allow", "does-llms-txt-do-anything", "aeo-vs-geo-vs-seo"]) {
+  "which-ai-crawlers-should-you-allow", "does-llms-txt-do-anything"]) {
   test(`${slug}: long-form article, images and metadata`, async ({ page, request, baseURL }, info) => {
     const article = blogArticles.find(item => item.slug === slug)!;
     const response = await page.goto(`/blog/${slug}`);

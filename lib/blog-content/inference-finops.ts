@@ -21,7 +21,7 @@ export const inferenceFinOpsGuide: BlogArticle = {
     "model-context-protocol-in-production",
     "what-is-an-ai-agent-harness",
     "structured-data-for-ai-answers",
-    "aeo-vs-geo-vs-seo"
+    "prompt-caching-context-compaction-llm-economics"
   ],
   sources: [vllmProject, nvidiaTensorRt, openaiPricing, googleAi, schemaOrg],
   takeaways: [

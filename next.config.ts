@@ -22,6 +22,16 @@ const config: NextConfig = {
         "how-dental-clinic-booked-43-appointments-ai-receptionist", "ai-chatbots-vs-autonomous-agents-small-business-2026",
         "15-minute-lead-follow-up-rule-contractors-service-pros",
       ].map(slug => ({ source: `/blog/${slug}`, destination: "/blog", permanent: true })),
+      // Onda 5 (15/12/2026): artigos fora de foco, cada um para o mais próximo que ficou.
+      ...Object.entries({
+        "aeo-vs-geo-vs-seo": "what-is-aeo-and-how-it-relates-to-seo",
+        "overlapping-content-consolidation": "what-is-aeo-and-how-it-relates-to-seo",
+        "ai-search-visibility-audit": "aeo-readiness-checklist",
+        "search-console-and-ai-traffic": "how-to-measure-ai-citations",
+        "who-owns-the-answer": "structured-data-for-ai-answers",
+        "ai-model-updates-september-2026": "how-to-evaluate-hugging-face-models",
+        "jev-typesafe-system-one-decision-model": "how-to-evaluate-hugging-face-models",
+      }).map(([from, to]) => ({ source: `/blog/${from}`, destination: `/blog/${to}`, permanent: true })),
       // Demo removida em 03/12/2026 (métricas simuladas); a URL estava indexada.
       { source: "/prometheus", destination: "/", permanent: true },
     ];

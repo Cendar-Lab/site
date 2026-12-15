@@ -6,11 +6,14 @@ export type OpenDataset = {
   stats: [string, string][]; headline: string;
   covers: string[]; limits: string[]; uses: string[];
   run: string[]; source: string; keywords: string[]; temporalCoverage?: string;
+  /** Field note that explains the dataset in prose. */
+  article?: { slug: string; title: string };
 };
 
 export const openDatasets: OpenDataset[] = [
   {
     slug: "brazil-constitution-1988-lean", repo: "constituicao-1988-lean", tone: "emerald",
+    article: { slug: "brazil-constitution-1988-lean-dataset", title: "Inside a formal legal dataset" },
     name: "Brazil’s 1988 Constitution in Lean 4", badge: "Legal · Portuguese",
     summary: "Definitions and theorems for the Federal Constitution, each proof checked by the Lean kernel.",
     description: "A Lean 4 formalization of Brazil’s 1988 Federal Constitution, current to Constitutional Amendment 142 of 3 December 2026. Definitions, theorems and conjectures are anchored to official texts locked by SHA-256 and checked by the Lean kernel.",
@@ -45,6 +48,7 @@ export const openDatasets: OpenDataset[] = [
   },
   {
     slug: "brazil-election-2026-lean", repo: "eleicoes-2026-lean", tone: "indigo",
+    article: { slug: "brazil-election-2026-lean-dataset", title: "Checking an official count" },
     name: "Brazil’s 2026 general election in Lean 4", badge: "Electoral · Public data",
     summary: "President, 27 governors and 54 Senate seats, formalized from the electoral court’s open data.",
     description: "The count of Brazil’s 2026 general election for president, 27 governors and 54 Senate seats, formalized in Lean 4 from the open data of the Superior Electoral Court (TSE). Source files are locked by SHA-256; winners and totals are checked by the Lean kernel.",
@@ -78,6 +82,7 @@ export const openDatasets: OpenDataset[] = [
   },
   {
     slug: "obm-lean", repo: "obm-lean", tone: "amber",
+    article: { slug: "verifiable-rewards-lean-proofs", title: "Verifiable rewards from Lean proofs" },
     name: "OBM-Lean: olympiad problems in Lean 4", badge: "Math reasoning",
     summary: "Brazilian math olympiad and ITA entrance-exam problems, formalized with Mathlib.",
     description: "Problems from the Brazilian Mathematical Olympiad (OBM), the Elon Lages Lima competition and ITA entrance exams, formalized and proved in Lean 4 with Mathlib. Each file cites the official exam PDF.",

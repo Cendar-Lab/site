@@ -8,7 +8,7 @@ export const aeoAndSeo: BlogArticle = {
   category: "AEO & marketing", publishedAt: "2026-09-16", updatedAt: "2026-09-16",
   disclaimer: "AI-assisted editorial synthesis of the primary sources listed below. Recommendations and business examples are illustrative, not measured client results. Platform documentation can change; no method guarantees a citation or ranking.",
   image: { src: "/images/blog/aeo-and-seo.svg", socialSrc: "/images/blog/aeo-and-seo.png", width: 1200, height: 630, alt: "Diagram connecting search discovery, clear answers and supporting evidence, with SEO and AEO sharing the same foundation.", caption: "Original Cendar Lab conceptual diagram. Discovery, understanding and evidence overlap; this is not a representation of a proprietary ranking algorithm." },
-  relatedSlugs: ["aeo-vs-geo-vs-seo", "which-ai-crawlers-should-you-allow", "how-to-measure-ai-citations", "aeo-readiness-checklist"],
+  relatedSlugs: ["structured-data-for-ai-answers", "which-ai-crawlers-should-you-allow", "how-to-measure-ai-citations", "aeo-readiness-checklist"],
   sources: [googleAi, googleHelpful, googleSchema, googleRobots, openaiBots],
   takeaways: [
     "AEO is a useful description of editorial and technical work, not a separate eligibility program that a search platform certifies.",

@@ -54,3 +54,15 @@ test("agents page explains the process and is discoverable", async ({ page, requ
 test("unknown dataset is a 404", async ({ request }) => {
   expect((await request.get("/datasets/not-a-dataset")).status()).toBe(404);
 });
+
+test("each dataset links to its field note, and removed articles redirect", async ({ page, request }) => {
+  for (const dataset of openDatasets.filter(item => item.article)) {
+    await page.goto(`/datasets/${dataset.slug}`);
+    await page.getByRole("link", { name: dataset.article!.title }).click();
+    await expect(page).toHaveURL(new RegExp(`/blog/${dataset.article!.slug}$`));
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  }
+  const moved = await request.get("/blog/aeo-vs-geo-vs-seo", { maxRedirects: 0 });
+  expect(moved.status()).toBe(308);
+  expect(moved.headers().location).toBe("/blog/what-is-aeo-and-how-it-relates-to-seo");
+});

@@ -1,21 +1,17 @@
 import { articleTitles } from "./commercial-copy";
 import { aeoAndSeo } from "./blog-content/aeo-and-seo";
-import { aiSearchVisibilityAudit } from "./blog-content/ai-search-visibility-audit";
 import { citationMeasurement } from "./blog-content/citation-measurement";
 import { aeoReadiness } from "./blog-content/aeo-readiness";
 import { aiCrawlers } from "./blog-content/ai-crawlers";
 import { llmsTxtGuide } from "./blog-content/llms-txt";
-import { aeoGeoSeo } from "./blog-content/aeo-geo-seo";
 import { structuredDataAiGuide } from "./blog-content/structured-data-ai";
-import { contentConsolidationGuide } from "./blog-content/content-consolidation";
-import { searchConsoleAiGuide } from "./blog-content/search-console-ai";
-import { whoOwnsTheAnswerGuide } from "./blog-content/who-owns-the-answer";
 import { voiceAiLatencyGuide } from "./blog-content/voice-ai-latency";
 import { mcpInProductionGuide } from "./blog-content/mcp-in-production";
 import { inferenceFinOpsGuide } from "./blog-content/inference-finops";
 import { hybridSearchRrfGuide } from "./blog-content/hybrid-search-rrf";
 import { promptCachingFinOpsGuide } from "./blog-content/prompt-caching-finops";
-import { septemberModelUpdates, jevDecisionModel, codingHarnessComparison, sandboxMicrovmGuide, huggingFaceModelGuide, agentOrchestrationGuide } from "./blog-content/agent-systems";
+import { verifiableRewardsGuide, constitutionDatasetGuide, electionDatasetGuide } from "./blog-content/verified-data";
+import { codingHarnessComparison, sandboxMicrovmGuide, huggingFaceModelGuide, agentOrchestrationGuide } from "./blog-content/agent-systems";
 
 export interface BlogArticle {
   slug: string; title: string; summary: string; category: string; updatedAt: string; publishedAt?: string;
@@ -31,9 +27,9 @@ export interface BlogArticle {
   }[];
 }
 const articleContent: BlogArticle[] = [
-  aiSearchVisibilityAudit,
-  septemberModelUpdates, jevDecisionModel, codingHarnessComparison, sandboxMicrovmGuide, huggingFaceModelGuide, agentOrchestrationGuide,
-  promptCachingFinOpsGuide, hybridSearchRrfGuide, aeoAndSeo, aiCrawlers, llmsTxtGuide, structuredDataAiGuide, contentConsolidationGuide, searchConsoleAiGuide, whoOwnsTheAnswerGuide, voiceAiLatencyGuide, mcpInProductionGuide, inferenceFinOpsGuide, aeoGeoSeo, citationMeasurement, aeoReadiness,
+  verifiableRewardsGuide, constitutionDatasetGuide, electionDatasetGuide,
+  codingHarnessComparison, sandboxMicrovmGuide, huggingFaceModelGuide, agentOrchestrationGuide,
+  promptCachingFinOpsGuide, hybridSearchRrfGuide, aeoAndSeo, aiCrawlers, llmsTxtGuide, structuredDataAiGuide, voiceAiLatencyGuide, mcpInProductionGuide, inferenceFinOpsGuide, citationMeasurement, aeoReadiness,
   {
     slug: "what-is-an-ai-agent-harness", title: "What Is an AI Agent Harness?", category: "Agent engineering", publishedAt: "2026-09-16", updatedAt: "2026-09-16",
     summary: "An AI agent harness is the software around a model that manages context, tool execution, and the loop between actions and results.",

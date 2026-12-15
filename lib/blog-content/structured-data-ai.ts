@@ -21,7 +21,7 @@ export const structuredDataAiGuide: BlogArticle = {
     "what-is-aeo-and-how-it-relates-to-seo",
     "does-llms-txt-do-anything",
     "which-ai-crawlers-should-you-allow",
-    "aeo-vs-geo-vs-seo"
+    "how-to-measure-ai-citations"
   ],
   sources: [googleAi, googleSchema, googleHelpful, schemaOrg, openaiBots, anthropicBots],
   takeaways: [

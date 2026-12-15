@@ -69,6 +69,7 @@ export default async function DatasetPage({ params }: { params: Promise<{ slug: 
 
         <h2>Source and license</h2>
         <p>{dataset.source} Code and proofs are under the MIT license.</p>
+        {dataset.article && <p>Field note: <a className={d.inline} href={`/blog/${dataset.article.slug}`}>{dataset.article.title}</a>.</p>}
       </article>
       <ProjectInquiry headline="Need more data like this?" intro="Tell us the domain, the training stage and the volume. We reply with questions and a sample." />
     </main>

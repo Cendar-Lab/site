@@ -7,7 +7,7 @@ export const aeoReadiness: BlogArticle = {
   category: "Technical SEO & AEO", publishedAt: "2026-09-16", updatedAt: "2026-09-16",
   disclaimer: "AI-assisted editorial checklist based on official documentation and clearly labeled implementation recommendations. This is not a completed audit of your website, a legal opinion or a certification of AEO readiness. The worksheet example is fictional; the internal implementation record describes a local change to this Cendar page, not a client result.",
   image: { src: "/images/blog/aeo-readiness.svg", socialSrc: "/images/blog/aeo-readiness.png", width: 1200, height: 630, alt: "Four review areas for a public B2B page: access, answer quality, evidence and the next step, each connected to verification.", caption: "Original Cendar Lab review map. Passing an implementation check does not guarantee indexing, ranking or an AI citation." },
-  relatedSlugs: ["ai-search-visibility-audit", "which-ai-crawlers-should-you-allow", "what-is-aeo-and-how-it-relates-to-seo", "how-to-measure-ai-citations"],
+  relatedSlugs: ["structured-data-for-ai-answers", "which-ai-crawlers-should-you-allow", "what-is-aeo-and-how-it-relates-to-seo", "how-to-measure-ai-citations"],
   sources: [googleAi, googleHelpful, googleSchema, googleRobots, openaiBots],
   takeaways: [
     "Inventory URLs and decide what each page is for before creating new pages or deleting old ones.",

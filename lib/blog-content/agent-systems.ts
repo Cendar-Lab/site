@@ -6,81 +6,6 @@ const art = (slug: string, alt: string, caption: string) => ({
   width: 1200, height: 630, alt, caption,
 });
 
-export const septemberModelUpdates: BlogArticle = {
-  slug: "ai-model-updates-september-2026",
-  title: "September 2026 AI Model Updates: Jev, GPT-6 Sol and Claude 5.1",
-  summary: "A sourced briefing on Jev, GPT-6 Sol and Luna, and Claude Fable and Mythos 5.1, with practical checks before adopting a model.",
-  category: "Model release notes", publishedAt: accessedAt, updatedAt: accessedAt,
-  disclaimer: "Briefing based on provider announcements consulted September 27, 2026. Availability and prices may change. Cendar Lab has not run a head-to-head benchmark; provider performance claims are not independent results.",
-  image: art("september-model-updates", "Three model release cards point to a common evaluation checklist for task fit, access, cost and observed quality.", "Original Cendar Lab illustration. Evaluate each release on your own task and deployment conditions."),
-  relatedSlugs: ["jev-typesafe-system-one-decision-model", "codex-claude-code-pi-coding-harnesses", "how-to-evaluate-hugging-face-models"],
-  sources: [
-    { id: "typesafe", title: "TypeSafe AI — Introducing System One Models & Jev", url: "https://typesafe.ai/blog/introducing-system-one-models-and-jev", accessedAt, note: "Provider announcement dated September 15, 2026." },
-    { id: "openai", title: "OpenAI — ChatGPT & Codex changelog", url: "https://learn.chatgpt.com/docs/changelog", accessedAt, note: "September 22, 2026 rollout entry for GPT-6 Sol and Luna in Codex and ChatGPT Work." },
-    { id: "anthropic", title: "Anthropic — Introducing Claude Fable 5.1 and Claude Mythos 5.1", url: "https://www.anthropic.com/claude-fable-and-mythos-5-1", accessedAt, note: "Provider release announcement; availability and benchmark claims are reported as Anthropic's claims." },
-  ],
-  takeaways: [
-    "Jev targets bounded decisions; the GPT-6 and Claude releases target broader assistant and agent tasks.",
-    "A release announcement establishes what a provider offers, not how that model will perform in your workflow.",
-    "Record the exact model, access tier, harness and evaluation set before comparing results.",
-  ],
-  sections: [
-    { heading: "Jev: a narrower decision interface", paragraphs: [
-      "TypeSafe AI announced Jev on September 15 as a System One model for questions about application state. The documented interface asks for typed Choice, Score or Noul answers instead of an open-ended document. That makes Jev a candidate for classification, routing or review decisions with known answer sets.",
-      "The release includes provider claims about speed, calibration and price. Teams should check those claims on their own inputs and deployment route. A typed answer can simplify parsing, but a human-reviewed evaluation set and application-owned policy are still needed before an automatic action."
-    ], sourceIds: ["typesafe"] },
-    { heading: "GPT-6 Sol and Luna: new Codex choices", paragraphs: [
-      "OpenAI's September 22 changelog says GPT-6 Sol and GPT-6 Luna are rolling out to Codex and ChatGPT Work. It positions Sol for complex coding and agentic workflows, and Luna for focused, high-volume tasks. Access depends on the user's plan, rollout and workspace settings.",
-      "A useful comparison holds the repository, task, tools, permission settings and acceptance test constant. Track completed tasks, review effort, elapsed time and total cost. If a task needs a different harness or tool policy, document that change rather than attributing the whole result to the model."
-    ], sourceIds: ["openai"] },
-    { heading: "Claude Fable and Mythos 5.1: access and safeguards matter", paragraphs: [
-      "Anthropic introduced Claude Fable 5.1 and Claude Mythos 5.1 as variants of the same underlying model with different safeguards and access. The announcement presents Fable for general availability and Mythos through a more restricted access route. Its performance charts and customer examples are provider evidence, not a Cendar Lab benchmark.",
-      "For a coding workflow, compare the model with the actual Claude Code configuration used by your team. Include tool permissions, context, test execution, review and any time spent correcting a plausible but wrong change. Confirm the specific model and access path before planning a migration."
-    ], sourceIds: ["anthropic"] },
-    { heading: "A release checklist that survives the next announcement", paragraphs: [
-      "Start with one production-like task set and a baseline. Write down the acceptance criteria before running candidates. For structured decisions, measure errors by class and confidence calibration. For coding agents, review the final diff and tests. For both, record latency, failed calls, retries, cost and the exact release identifier.",
-      "Revisit the provider's release and pricing pages when a decision is made. Model availability can vary by plan and region, and names alone do not guarantee a stable configuration. Publish an update to this briefing when a source changes materially, with the review date visible to readers."
-    ], sourceIds: ["typesafe", "openai", "anthropic"] },
-  ],
-};
-
-export const jevDecisionModel: BlogArticle = {
-  slug: "jev-typesafe-system-one-decision-model",
-  title: "Jev by TypeSafe AI: Where a Typed Decision Model Fits",
-  summary: "TypeSafe AI introduced Jev on September 15, 2026. Here is what its Choice, Score and Noul outputs can do, and what still needs evaluation before automation.",
-  category: "Model release notes", publishedAt: accessedAt, updatedAt: accessedAt,
-  disclaimer: "Release briefing based on TypeSafe AI's own announcement and documentation, consulted September 27, 2026. Cendar Lab has not benchmarked Jev or verified the vendor's latency, calibration or price claims independently.",
-  image: art("jev-decision-model", "Diagram: application state flows to three typed Jev questions, then to a code-owned decision gate.", "Original Cendar Lab diagram. Typed answers inform a decision; application code still owns the action."),
-  relatedSlugs: ["what-is-an-ai-agent-harness", "agent-orchestration-mcp-tools", "model-context-protocol-in-production"],
-  sources: [
-    { id: "jev-launch", title: "TypeSafe AI — Introducing System One Models & Jev", url: "https://typesafe.ai/blog/introducing-system-one-models-and-jev", accessedAt, note: "First-party launch announcement dated September 15, 2026; performance and price figures are vendor claims." },
-    { id: "jev-docs", title: "TypeSafe AI — Jev introduction and question types", url: "https://docs.typesafe.ai/introduction", accessedAt, note: "Official definition of Choice, Score and Noul, parallel questions and intended decision interface." },
-  ],
-  takeaways: [
-    "Jev returns bounded decisions and probabilities, not generated prose or code.",
-    "A valid output type does not prove that the judgment is correct or calibrated for your data.",
-    "Use the model for a narrow question, then keep thresholds, permissions and actions in application code.",
-  ],
-  sections: [
-    { heading: "What TypeSafe announced", paragraphs: [
-      "On September 15, 2026, TypeSafe AI announced early access to Jev, its first System One model. The company describes a model that receives an application state and a set of typed questions, then returns structured judgments. This is a different interface from a chatbot that writes an open-ended answer.",
-      "The launch post reports low latency, low input-token pricing and calibrated probabilities. Those numbers come from the vendor's own demonstrations and evaluations. They are useful claims to test, not a measured Cendar Lab result or a promise for every workload and region."
-    ], sourceIds: ["jev-launch", "jev-docs"] },
-    { heading: "Choice, Score and Noul", paragraphs: [
-      "Choice selects one option from a list supplied by the caller. Score evaluates a state against a rubric. Noul answers a true-or-false style question with a value from zero to one. The application defines the possible answers before sending the request and can ask several independent questions about the same state in one call.",
-      "Imagine support intake. One Choice question routes a request to billing, product support or human review. A separate Score question estimates completeness. The program can require a completeness threshold before routing; Jev does not decide who has account access or send a reply by itself."
-    ], sourceIds: ["jev-docs"] },
-    { heading: "Where it belongs in an agent or workflow", paragraphs: [
-      "A narrow decision can sit inside a larger workflow: classify an incoming record, choose a specialist tool, or score whether an answer needs human review. The harness or application still manages context, tool calls, retries and the final action. A typed model can replace a brittle text-parsing step, but it does not replace the policy surrounding that step.",
-      "Start with decisions that already have a known answer set and labeled examples. If ordinary code can answer exactly, use ordinary code. If the task requires a long explanation, open-ended code generation or extended reasoning, Jev's documented output interface is not a fit."
-    ], sourceIds: ["jev-docs"] },
-    { heading: "A practical evaluation before production", paragraphs: [
-      "Build a representative set of cases from your own process, including ambiguous and rare cases. Freeze the question wording, options and threshold before evaluating. Compare the model's answer with a human-reviewed label, then inspect errors by class rather than reporting one aggregate accuracy number.",
-      "Check calibration as well as accuracy: when a result says 0.8, does that confidence align with observed correctness in that group? Measure end-to-end time from your deployment region, not only model time. Record input size, retries, provider failures and price at the date tested. Keep an abstain or review path for uncertain and high-impact decisions."
-    ], sourceIds: ["jev-launch", "jev-docs"] },
-  ],
-};
-
 export const codingHarnessComparison: BlogArticle = {
   slug: "codex-claude-code-pi-coding-harnesses",
   title: "Codex, Claude Code and Pi: Compare the Coding Harness, Not Just the Model",
@@ -165,7 +90,7 @@ export const huggingFaceModelGuide: BlogArticle = {
   category: "Model selection", publishedAt: accessedAt, updatedAt: accessedAt,
   disclaimer: "Evaluation method based on Hugging Face documentation. Model availability, licenses, files and benchmark results can change; inspect the exact repository revision before use.",
   image: art("hugging-face-models", "Model candidates pass through license, task, hardware and evaluation checks before a deployment choice.", "Original Cendar Lab diagram. A public leaderboard is a starting filter, not a workload evaluation."),
-  relatedSlugs: ["local-vs-cloud-llm-inference-economics", "jev-typesafe-system-one-decision-model", "hybrid-search-pgvector-bm25-reciprocal-rank-fusion"],
+  relatedSlugs: ["local-vs-cloud-llm-inference-economics", "codex-claude-code-pi-coding-harnesses", "hybrid-search-pgvector-bm25-reciprocal-rank-fusion"],
   sources: [
     { id: "hf-models", title: "Hugging Face — Models on the Hub", url: "https://huggingface.co/docs/hub/models", accessedAt, note: "Official model repository and discovery documentation." },
     { id: "hf-cards", title: "Hugging Face — Model Cards", url: "https://huggingface.co/docs/hub/model-cards", accessedAt, note: "Official guidance on intended uses, limitations, license, training and evaluation metadata." },
