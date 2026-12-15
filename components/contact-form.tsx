@@ -3,13 +3,14 @@
 import { useId, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { FieldError, isSubmissionId, parseLead } from "@/lib/intake";
-import { formCopy, inquiryCopy, inquiryCopyPt, type InquiryEntryPoint, type Locale } from "@/lib/inquiry-copy";
+import { formCopy, inquiryCopy, inquiryCopyPt, legalInquiryCopy, type InquiryEntryPoint, type Locale } from "@/lib/inquiry-copy";
 import { track } from "./interaction";
 import { Icon } from "./icon";
 
 export function ContactForm({ entryPoint = "home", locale = "en" }: { entryPoint?: InquiryEntryPoint; locale?: Locale }) {
   const t = formCopy[locale];
-  const copy = locale === "pt" ? inquiryCopyPt : inquiryCopy;
+  const legal = entryPoint === "legal" ? legalInquiryCopy[locale] : undefined;
+  const copy = legal ?? (locale === "pt" ? inquiryCopyPt : inquiryCopy);
   const prefix = useId();
   const [state, setState] = useState<"idle" | "sending" | "sent" | "uncertain" | "error">("idle");
   const [message, setMessage] = useState("");
@@ -28,7 +29,7 @@ export function ContactForm({ entryPoint = "home", locale = "en" }: { entryPoint
     field?.focus();
   };
   function invalid(field: string, text: string) {
-    setErrors({ [field]: t.errors[field] ?? text }); setState("error");
+    setErrors({ [field]: (field === "message" && legal?.messageError) || (t.errors[field] ?? text) }); setState("error");
     setMessage(t.checkField);
     // Wait until the error description is rendered before moving focus.
     requestAnimationFrame(() => focusField(field));
@@ -121,7 +122,7 @@ export function ContactForm({ entryPoint = "home", locale = "en" }: { entryPoint
         <span id={`${fieldId("consent")}-error`} className="field-error">{errors.consent}</span>
       </fieldset>
       {state !== "sent" && <button className="button" type="submit" disabled={state === "sending"}>
-        {state === "sending" ? t.sending : state === "uncertain" ? t.retry : t.submit}<Icon />
+        {state === "sending" ? t.sending : state === "uncertain" ? t.retry : legal?.submit ?? t.submit}<Icon />
       </button>}
       <p role="status" aria-live="polite" className={`form-status ${state === "error" || state === "uncertain" ? "form-error" : "form-success"}`}>{message}</p>
       {state === "sent" && <button className="text-link" type="button" onClick={() => {

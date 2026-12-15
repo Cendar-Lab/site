@@ -6,6 +6,7 @@ test("consent, email and meaningful introduction are required",()=>{for(const ch
 test("entry point is allowlisted and legacy payloads keep their original shape",()=>{
   expect(parseLead({...valid,entryPoint:"blog"}).entryPoint).toBe("blog");
   expect(parseLead({...valid,entryPoint:"pt"}).entryPoint).toBe("pt");
+  expect(parseLead({...valid,entryPoint:"legal"}).entryPoint).toBe("legal");
   expect(parseLead(valid)).not.toHaveProperty("entryPoint");
   expect(()=>parseLead({...valid,entryPoint:"person@example.com"})).toThrow();
 });

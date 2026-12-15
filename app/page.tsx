@@ -38,7 +38,7 @@ export default function Home() {
             <a className="button" href="#project-inquiry" data-track="contact_open">
               Request a sample dataset <span aria-hidden="true">↗</span>
             </a>
-            <a className={s.secondary} href="#datasets">See the open datasets</a>
+            <Link className={s.secondary} href="/datasets/brazilian-legal-data">See the legal dataset</Link>
           </div>
           <p className={s.caption}>Open today: the 1988 Constitution in Lean 4, 390 theorems checked by the kernel.</p>
         </div>

@@ -149,8 +149,8 @@ test("home CTAs lead to the real inquiry and section links resolve on mobile", a
     await settleScroll();
     await expect(page.getByLabel("Your name", { exact: true })).toBeInViewport();
   }
-  await page.getByRole("link", { name: "See the open datasets" }).click();
-  await expect(page.getByRole("heading", { name: "Start with what is already public." })).toBeInViewport();
+  await page.getByRole("link", { name: "See the legal dataset" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Brazilian law, with an answer you can check.");
 });
 
 test("key text and CTAs meet AA contrast on their rendered solid backgrounds", async ({ page }) => {

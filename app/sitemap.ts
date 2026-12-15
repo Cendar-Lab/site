@@ -10,11 +10,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // only articles carry a recorded editorial date, so only they declare one.
   // /work/* (founder's past projects) and archived AEO guides stay online but are not promoted here.
   const entries: Entry[] = [
-    { path: "" }, { path: "/datasets" }, { path: "/agents" },
+    { path: "" }, { path: "/datasets" }, { path: "/datasets/brazilian-legal-data" }, { path: "/agents" },
     ...openDatasets.map(dataset => ({ path: `/datasets/${dataset.slug}`, lastModified: dataset.measuredAt })),
     { path: "/blog" }, { path: "/resume" }, { path: "/privacy" },
     { path: "/tools/inference-calculator" },
-    { path: "/pt" }, { path: "/pt/agentes/juridico" }, { path: "/pt/agentes/setor-publico" },
+    { path: "/pt" }, { path: "/pt/dados-juridicos" }, { path: "/pt/agentes/juridico" }, { path: "/pt/agentes/setor-publico" },
     ...listedArticles.map(article => ({ path: `/blog/${article.slug}`, lastModified: article.updatedAt })),
   ];
   return entries.map(({ path, lastModified }) => ({

@@ -1,5 +1,5 @@
 // Presentation copy only.
-export type InquiryEntryPoint = "home" | "blog" | "pt";
+export type InquiryEntryPoint = "home" | "blog" | "pt" | "legal";
 export type Locale = "en" | "pt";
 export type InquiryCopy = { label: string; help: string; example: string };
 
@@ -50,3 +50,20 @@ export const formCopy = {
     } as Record<string, string>,
   },
 } as const;
+
+/** Dataset jurídico: a pergunta e o botão mudam; o resto do formulário é o mesmo. */
+export const legalInquiryCopy: Record<Locale, InquiryCopy & { submit: string; messageError?: string }> = {
+  en: {
+    label: "Which legal task are you training or evaluating?",
+    help: "Share the layer (Constitution, precedents or decisions), the task, the training stage and the rough volume. Do not send credentials or private data.",
+    example: "“We are evaluating a Portuguese legal model on STJ precedents. Can you share the sample, the schema and the license terms?”",
+    submit: "Request the sample",
+  },
+  pt: {
+    label: "Que tarefa jurídica você vai treinar ou avaliar?",
+    help: "Conte a camada (Constituição, precedentes ou decisões), a tarefa e o volume. Não envie senhas nem dados de clientes.",
+    example: "“Vamos avaliar um modelo jurídico em português com os temas do STJ. Podem mandar a amostra, o esquema e a licença?”",
+    submit: "Pedir a amostra",
+    messageError: "Descreva a tarefa jurídica (10 a 3.000 caracteres).",
+  },
+};

@@ -8,7 +8,7 @@ export function sourceCategory(value: unknown) {
 export type Lead = {
   name: string; email: string; phone: string; company: string; role: string; message: string;
   companyWebsite: string; tools: string; timeline: string; budgetRange: string;
-  source: string; consent: true; consentVersion: string; entryPoint?: "home" | "workflow" | "blog" | "pt";
+  source: string; consent: true; consentVersion: string; entryPoint?: "home" | "workflow" | "blog" | "pt" | "legal";
 };
 export class FieldError extends Error {
   constructor(public field: string, message: string) { super(message); }
@@ -43,7 +43,7 @@ export function parseLead(value: unknown): Lead {
     source: sourceCategory(v.source), consent: true, consentVersion,
   };
   if (v.entryPoint !== undefined) {
-    if (!["home", "workflow", "blog", "pt"].includes(String(v.entryPoint))) throw new Error("Invalid entry point");
+    if (!["home", "workflow", "blog", "pt", "legal"].includes(String(v.entryPoint))) throw new Error("Invalid entry point");
     lead.entryPoint = v.entryPoint as Lead["entryPoint"];
   }
   if (!lead.name || lead.name.length > 100) throw new FieldError("name", "Enter your name (up to 100 characters).");
