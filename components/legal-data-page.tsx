@@ -11,9 +11,9 @@ export const legalDataPaths = { en: "/datasets/brazilian-legal-data", pt: "/pt/d
 const text = {
   en: {
     eyebrow: "BRAZILIAN LEGAL DATASET", h1: "Brazilian law, with an answer you can check.",
-    lede: "Three layers built together: the 1988 Constitution amendment by amendment, binding precedents from the STF and STJ, and STJ decisions. Every record carries its official source and an answer a script can check.",
+    lede: "Three layers built together: the 1988 Constitution amendment by amendment, STJ binding precedents (CC BY) and STJ decisions in v1, with STF general repercussion planned for v1.1. Every record carries its official source and an answer a script can check.",
     cta: "Request the sample", secondary: "See the open Constitution layer",
-    status: "Open today: the Constitution layer in Lean 4, 390 theorems, MIT license. The precedent and decision layers are being built from official open data.",
+    status: "Open today: the Constitution layer in Lean 4, 390 theorems, MIT license. Version 1 covers the 1988 Constitution plus STJ precedents and decisions (CC BY); STF general repercussion enters in v1.1.",
     layersEyebrow: "THREE LAYERS", layersH2: "One schema, three kinds of answer.",
     fieldsEyebrow: "EVERY RECORD", fieldsH2: "The answer comes with its source.",
     sourcesEyebrow: "SOURCES AND LICENSE", sourcesH2: "Licensed for commercial training.",
@@ -26,9 +26,9 @@ const text = {
   },
   pt: {
     eyebrow: "DATASET JURÍDICO BRASILEIRO", h1: "Direito brasileiro em dados, com resposta que se confere.",
-    lede: "Três camadas construídas juntas: a Constituição de 1988 emenda por emenda, os precedentes do STF e do STJ, e decisões do STJ. Cada registro traz a fonte oficial e uma resposta que um programa confere.",
+    lede: "Três camadas construídas juntas: a Constituição de 1988 emenda por emenda, precedentes do STJ (CC BY) e decisões do STJ na v1, com repercussão geral do STF prevista para a v1.1. Cada registro traz a fonte oficial e uma resposta que um programa confere.",
     cta: "Pedir a amostra", secondary: "Ver a camada aberta da Constituição",
-    status: "Aberta hoje: a camada da Constituição em Lean 4, 390 teoremas, licença MIT. As camadas de precedentes e decisões estão sendo construídas a partir de dados abertos oficiais.",
+    status: "Aberta hoje: a camada da Constituição em Lean 4, 390 teoremas, licença MIT. A versão 1 reúne Constituição e dados abertos do STJ (CC BY); a repercussão geral do STF entra na v1.1.",
     layersEyebrow: "TRÊS CAMADAS", layersH2: "Um esquema, três tipos de resposta.",
     fieldsEyebrow: "CADA REGISTRO", fieldsH2: "A resposta vem com a fonte.",
     sourcesEyebrow: "FONTES E LICENÇA", sourcesH2: "Liberado para treino comercial.",

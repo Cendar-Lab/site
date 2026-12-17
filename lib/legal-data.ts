@@ -14,7 +14,7 @@ type Copy = {
 export const legalDataEn: Copy = {
   layers: [
     { name: "Constitution", body: "The official text of each provision of the 1988 Constitution, versioned by amendment and linked to our Lean 4 formalization where it exists. Tasks: find the article, give the text in force on a date, formalize it." },
-    { name: "Binding precedents", body: `STJ repetitive-appeal themes and STF general-repercussion themes: number, question, thesis, status and the article the thesis applies. The STJ publishes ${stjThemeRecords} theme records, ${stjThemesWithThesis} with a settled thesis, and only ${stjThemesWithLegislation} with a structured reference to the law. That link is what we add.` },
+    { name: "Binding precedents", body: `STJ repetitive-appeal themes in v1 (STF general-repercussion themes planned for v1.1): number, question, thesis, status and the article the thesis applies. The STJ publishes ${stjThemeRecords} theme records, ${stjThemesWithThesis} with a settled thesis, and only ${stjThemesWithLegislation} with a structured reference to the law. That link is what we add.` },
     { name: "Decisions", body: "STJ decisions labelled with the outcome and the precedent applied, so a model can be graded on the result, not only on the text." },
   ],
   fields: [
@@ -44,7 +44,7 @@ export const legalDataEn: Copy = {
   faq: [
     ["How is this different from existing Brazilian legal corpora?", "Large raw corpora already exist, mostly text without labels. This set adds the answer and its source, so you can train and grade against it."],
     ["Can I train a commercial model on it?", "Yes. The full set ships with a commercial license, and its sources are official acts, court decisions and STJ open data under CC BY."],
-    ["When is the sample ready?", "The Constitution layer is open now. Send the form and we send the precedent and decision sample when the first release is out."],
+    ["When is the sample ready?", "The Constitution layer is open now. The v0.1 sample (1988 Constitution plus STJ precedents and decisions under CC BY) is ready for sample requests via the form."],
     ["What language is it in?", "The legal text is Brazilian Portuguese. Field names and documentation are in English."],
   ],
 };
@@ -52,7 +52,7 @@ export const legalDataEn: Copy = {
 export const legalDataPt: Copy = {
   layers: [
     { name: "Constituição", body: "O texto oficial de cada dispositivo da Constituição de 1988, por emenda, ligado à nossa formalização em Lean 4 onde ela existe. Tarefas: achar o artigo, dar o texto vigente numa data, formalizar." },
-    { name: "Precedentes", body: `Temas repetitivos do STJ e de repercussão geral do STF: número, questão, tese, situação e o artigo a que a tese se aplica. O STJ publica ${stjThemeRecords.replace(",", ".")} registros de tema, ${stjThemesWithThesis.replace(",", ".")} com tese firmada, e só ${stjThemesWithLegislation} com a referência à lei estruturada. Essa ligação é o que acrescentamos.` },
+    { name: "Precedentes", body: `Temas repetitivos do STJ na v1 (repercussão geral do STF prevista para a v1.1): número, questão, tese, situação e o artigo a que a tese se aplica. O STJ publica ${stjThemeRecords.replace(",", ".")} registros de tema, ${stjThemesWithThesis.replace(",", ".")} com tese firmada, e só ${stjThemesWithLegislation} com a referência à lei estruturada. Essa ligação é o que acrescentamos.` },
     { name: "Decisões", body: "Decisões do STJ com o resultado e o precedente aplicado como rótulo, para avaliar o modelo pelo resultado, não só pelo texto." },
   ],
   fields: [
@@ -82,7 +82,7 @@ export const legalDataPt: Copy = {
   faq: [
     ["O que muda em relação aos corpora jurídicos que já existem?", "Já existem corpora grandes de texto, quase sempre sem rótulo. Esta base traz a resposta e a fonte dela, para treinar e avaliar contra elas."],
     ["Posso treinar um modelo comercial com ela?", "Sim. A base completa vem com licença comercial, e as fontes são atos oficiais, decisões judiciais e dados abertos do STJ com licença CC BY."],
-    ["Quando sai a amostra?", "A camada da Constituição já está aberta. Mande o formulário e enviamos a amostra de precedentes e decisões quando a primeira versão sair."],
+    ["Quando sai a amostra?", "A camada da Constituição já está aberta. A amostra v0.1 (Constituição de 1988 mais precedentes e decisões do STJ sob licença CC BY) é enviada mediante pedido no formulário."],
     ["Em que língua está?", "O texto jurídico está em português do Brasil. Os nomes de campo e a documentação, em inglês."],
   ],
 };
