@@ -44,7 +44,7 @@ export const legalBenchmarkGuide: BlogArticle = {
   updatedAt: date,
   disclaimer: "Benchmark measured by Cendar Lab on December 17, 2026 over sample v0.1 (240 items, 0 network errors, $1.8904 total API spend). Covers Brazil's 1988 Constitution up to Amendment 142 and STJ CC BY open data; excludes STF (HTTP 403) and awaits second-pass counsel review on a 24-item stratified audit checklist. Not legal advice.",
   relatedSlugs: [
-    "brazilian-legal-data-benchmark",
+    "brazilian-legal-data-official-sources",
     "brazil-constitution-1988-lean-dataset",
     "verifiable-rewards-lean-proofs",
   ],
