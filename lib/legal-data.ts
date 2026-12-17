@@ -42,7 +42,7 @@ export const legalDataEn: Copy = {
     ["Custom slice", "A legal area, court or task you need, built from the same sources and schema."],
   ],
   faq: [
-    ["How is this different from existing Brazilian legal corpora?", "Large raw corpora already exist, mostly text without labels. This set adds the answer and its source, so you can train and grade against it."],
+    ["How is this different from existing Brazilian legal corpora?", "Large raw corpora already exist, mostly text without labels. This set adds the answer and its source, so you can train and grade against it. In our v0.1 benchmark of 240 verifiable checks across CF/88 and STJ CC BY data, four frontier models scored between 32.1% and 64.6% overall accuracy and missed up to 93.3% of active or cancelled STJ precedent status checks."],
     ["Can I train a commercial model on it?", "Yes. The full set ships with a commercial license, and its sources are official acts, court decisions and STJ open data under CC BY."],
     ["When is the sample ready?", "The Constitution layer is open now. The v0.1 sample (1988 Constitution plus STJ precedents and decisions under CC BY) is ready for sample requests via the form."],
     ["What language is it in?", "The legal text is Brazilian Portuguese. Field names and documentation are in English."],
@@ -80,7 +80,7 @@ export const legalDataPt: Copy = {
     ["Recorte sob medida", "A área, o tribunal ou a tarefa que você precisa, com as mesmas fontes e o mesmo esquema."],
   ],
   faq: [
-    ["O que muda em relação aos corpora jurídicos que já existem?", "Já existem corpora grandes de texto, quase sempre sem rótulo. Esta base traz a resposta e a fonte dela, para treinar e avaliar contra elas."],
+    ["O que muda em relação aos corpora jurídicos que já existem?", "Já existem corpora grandes de texto, quase sempre sem rótulo. Esta base traz a resposta e a fonte dela, para treinar e avaliar contra elas. No benchmark v0.1 com 240 checagens verificáveis na CF/88 e no STJ (CC BY), quatro modelos de fronteira acertaram entre 32,1% e 64,6% no geral e erraram até 93,3% na situação vigente ou cancelada de temas do STJ."],
     ["Posso treinar um modelo comercial com ela?", "Sim. A base completa vem com licença comercial, e as fontes são atos oficiais, decisões judiciais e dados abertos do STJ com licença CC BY."],
     ["Quando sai a amostra?", "A camada da Constituição já está aberta. A amostra v0.1 (Constituição de 1988 mais precedentes e decisões do STJ sob licença CC BY) é enviada mediante pedido no formulário."],
     ["Em que língua está?", "O texto jurídico está em português do Brasil. Os nomes de campo e a documentação, em inglês."],

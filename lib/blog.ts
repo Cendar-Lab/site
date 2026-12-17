@@ -12,6 +12,7 @@ import { hybridSearchRrfGuide } from "./blog-content/hybrid-search-rrf";
 import { promptCachingFinOpsGuide } from "./blog-content/prompt-caching-finops";
 import { verifiableRewardsGuide, constitutionDatasetGuide, electionDatasetGuide } from "./blog-content/verified-data";
 import { brazilianLegalDataGuide } from "./blog-content/legal-data";
+import { legalBenchmarkGuide } from "./blog-content/legal-benchmark";
 import { codingHarnessComparison, sandboxMicrovmGuide, huggingFaceModelGuide, agentOrchestrationGuide } from "./blog-content/agent-systems";
 
 export interface BlogArticle {
@@ -28,7 +29,7 @@ export interface BlogArticle {
   }[];
 }
 const articleContent: BlogArticle[] = [
-  brazilianLegalDataGuide, verifiableRewardsGuide, constitutionDatasetGuide, electionDatasetGuide,
+  legalBenchmarkGuide, brazilianLegalDataGuide, verifiableRewardsGuide, constitutionDatasetGuide, electionDatasetGuide,
   codingHarnessComparison, sandboxMicrovmGuide, huggingFaceModelGuide, agentOrchestrationGuide,
   promptCachingFinOpsGuide, hybridSearchRrfGuide, aeoAndSeo, aiCrawlers, llmsTxtGuide, structuredDataAiGuide, voiceAiLatencyGuide, mcpInProductionGuide, inferenceFinOpsGuide, citationMeasurement, aeoReadiness,
   {

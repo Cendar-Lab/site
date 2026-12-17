@@ -19,7 +19,7 @@ export const brazilianLegalDataGuide: BlogArticle = {
   summary: "Where Brazil's Constitution, binding precedents and court decisions are published, which licences allow commercial training, what the STJ precedent file actually contains, and what existing corpora leave out.",
   category: "Training data", publishedAt: date, updatedAt: date,
   disclaimer: "Written by Cendar Lab, which is building a Brazilian legal dataset from these sources. Counts were measured on December 15, 2026 from the STJ file and change when the court updates it. This is a data-sourcing note, not legal advice.",
-  relatedSlugs: ["brazil-constitution-1988-lean-dataset", "verifiable-rewards-lean-proofs"],
+  relatedSlugs: ["measuring-legal-citation-hallucination-portuguese", "brazil-constitution-1988-lean-dataset", "verifiable-rewards-lean-proofs"],
   serviceLink: { href: "/datasets/brazilian-legal-data", label: "See the Brazilian legal dataset" },
   sources: [stjPrecedents, copyrightLaw, datajudTerms, datajudAbout, stjRobots, openDataRobots, repojus, cf88],
   takeaways: [
