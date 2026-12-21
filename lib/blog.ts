@@ -18,6 +18,8 @@ import { codingHarnessComparison, sandboxMicrovmGuide, huggingFaceModelGuide, ag
 export interface BlogArticle {
   slug: string; title: string; summary: string; category: string; updatedAt: string; publishedAt?: string;
   takeaways: string[]; disclaimer?: string;
+  /** Replaces the default "Sources and scope" text (editorial guides); needed when the article is itself a comparative test. */
+  sourcesNote?: string;
   relatedSlugs: string[];
   image?: { src: string; socialSrc: string; width: number; height: number; alt: string; caption: string };
   serviceLink?: { href: string; label: string };

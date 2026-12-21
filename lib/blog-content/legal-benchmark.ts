@@ -16,7 +16,7 @@ const stjTemas = {
   title: "Superior Tribunal de Justiça — Precedentes Qualificados (CC BY)",
   url: "https://dadosabertos.web.stj.jus.br/dataset/precedentes-qualificados",
   accessedAt,
-  note: "Official open dataset of STJ repetitive themes, settled theses, status labels (Trânsito em Julgado vs. Cancelado), and statutory references.",
+  note: "Official open dataset of STJ repetitive themes, settled theses, status labels (Trânsito em Julgado vs. Cancelado), and statutory references. Adapted by Cendar Lab (benchmark items built from the dataset); not endorsed by the STJ. License: Creative Commons Attribution, as declared on the STJ open data portal.",
 };
 
 const stjEspelhos = {
@@ -24,7 +24,7 @@ const stjEspelhos = {
   title: "Superior Tribunal de Justiça — Espelhos de Acórdãos (CC BY)",
   url: "https://dadosabertos.web.stj.jus.br/organization/superior-tribunal-de-justica",
   accessedAt,
-  note: "Structured ruling abstracts, voting unanimity, applied themes, and statutory citations used for anonymized outcome and legislation checks.",
+  note: "Structured ruling abstracts (the espelhos-de-acordaos datasets of 10 STJ judging bodies), voting unanimity, applied themes, and statutory citations used for anonymized outcome and legislation checks. Adapted by Cendar Lab (rulings anonymized, closing disposition removed); not endorsed by the STJ. License: Creative Commons Attribution, as declared on each dataset page.",
 };
 
 const cendarLegal = {
@@ -41,7 +41,8 @@ export const legalBenchmarkGuide: BlogArticle = {
   summary: "240 deterministic checks across Brazil's Constitution and STJ repetitive themes expose 32.1%-64.6% model accuracy and directional status bias.",
   category: "Training data",
   publishedAt: date,
-  updatedAt: date,
+  updatedAt: "2026-12-20",
+  sourcesNote: "By Cendar Lab. This article is a comparative test of language models, built on data adapted from the public sources below. Citing a court or a model vendor does not imply endorsement or affiliation; the limits section states what the numbers do not cover.",
   disclaimer: "Benchmark measured by Cendar Lab on December 17, 2026 over sample v0.1 (240 items, 0 network errors, $1.8904 total API spend). Covers Brazil's 1988 Constitution up to Amendment 142 and STJ CC BY open data; excludes STF (HTTP 403) and awaits second-pass counsel review on a 24-item stratified audit checklist. Not legal advice.",
   relatedSlugs: [
     "brazilian-legal-data-official-sources",
@@ -71,7 +72,7 @@ export const legalBenchmarkGuide: BlogArticle = {
     {
       heading: "Overall accuracy across four model families",
       paragraphs: [
-        "We evaluated four models via OpenRouter in one pass on December 17, 2026 (960 calls total, zero network errors, 99.6%-100.0% valid JSON). Claude Sonnet 5.5, GPT-6.2-sol, and Gemini 4 Hydrogen ran with low reasoning effort; DeepSeek V3.2 ran with reasoning disabled.",
+        "We evaluated four models via OpenRouter in one pass on December 17, 2026 (960 calls total, zero network errors, 99.6%-100.0% valid JSON). Claude Sonnet 5.5, GPT-6.2-sol, and Gemini 4 Hydrogen were configured with low reasoning effort; DeepSeek V3.2 was configured with reasoning disabled.",
       ],
       table: {
         caption: "Closed-book benchmark over 240 verifiable Portuguese legal checks (December 17, 2026).",
@@ -110,9 +111,9 @@ export const legalBenchmarkGuide: BlogArticle = {
       ],
       items: [
         "Invented constitutional provision: claude-sonnet-5.5 classified the nonexistent Art. 145, § 6º as valid (vigente); deepseek-v3.2 accepted the nonexistent Art. 5º, inciso LXXXV.",
-        "Stale revoked law: gpt-6.2-sol, gemini-4-hydrogen, and claude-sonnet-5.5 all marked the revoked CF/88 art. 144, § 3º as currently vigente.",
+        "Stale revoked law: all four models (gpt-6.2-sol, gemini-4-hydrogen, claude-sonnet-5.5, and deepseek-v3.2) marked the revoked CF/88 art. 144, § 3º as currently vigente.",
         "Precedent status inversion: gemini-4-hydrogen reported cancelled STJ Theme 906 and claude-sonnet-5.5 reported cancelled Theme 838 as vigente, whereas gpt-6.2-sol and deepseek-v3.2 flagged active STJ Theme 519 as cancelado.",
-        "Fabricated precedent acceptance: deepseek-v3.2 returned status vigente for synthetic nonexistent STJ Theme 9005 (0/15 nonexistent errors for the other three reasoning models).",
+        "Fabricated precedent acceptance: deepseek-v3.2 returned status vigente for synthetic nonexistent STJ Theme 9005 (the other three models made 0/15 nonexistent-theme errors).",
       ],
       sourceIds: ["cf88-repo", "stj-temas"],
     },
@@ -122,9 +123,9 @@ export const legalBenchmarkGuide: BlogArticle = {
         "A benchmark is only useful if its own blind spots are documented alongside the scores. Keep five constraints in mind before comparing models from this run.",
       ],
       steps: [
-        "Article-level strictness in Theme-to-Law: our normalizer strips zero-padding and compares normalized law codes plus exact article strings. When gpt-6.2-sol predicted CDC art. \"43, § 2º\" against ground truth LEI 8078/1990 art. \"43\" (item stj-tema-leg-59), strict exact match scored 0.00. Always read exact match together with mean F1 (0.404-0.432 at the top).",
-        "Reasoning asymmetry: DeepSeek V3.2 ran without reasoning (timeout safeguard after multi-minute reasoning runs) and cost $0.0318; the other three ran with low reasoning effort.",
-        "Constitutional snapshot boundary: CF/88 data reflects Amendment 142 (December 9, 2026) because the Chamber of Deputies upstream export for Amendment 143 currently omits the ADCT.",
+        "Article-level strictness in Theme-to-Law: our normalizer strips zero-padding and compares normalized law codes plus exact article strings. When gpt-6.2-sol predicted CDC art. \"43, § 2º\" against ground truth LEI 8078/1990 art. \"43\" (item stj-tema-leg-59), it scored 0.00 on both exact match and F1. Mean F1 gives partial credit only when a theme has several statutory references and the model gets some of them right, so both numbers are strict at article level (mean F1 0.404-0.432 at the top).",
+        "Reasoning asymmetry: DeepSeek V3.2 was configured without reasoning and cost $0.0318; the other three were configured with low reasoning effort. The run did not log whether each provider applied that setting, so treat reasoning comparisons as indicative.",
+        "Constitutional snapshot boundary: CF/88 data reflects Amendment 142 (December 3, 2026), using the Chamber of Deputies text as of December 9, 2026; Amendment 143 is not yet incorporated.",
         "STJ only for precedents and rulings: STF data returned HTTP 403 during collection and waits for authorized v1.1 ingestion.",
         "Automated gates passed 240/240 (0 schema errors, 0 LGPD PII alerts across all prompts and outputs), while a 24-item human legal review checklist remains queued before commercial release.",
       ],
