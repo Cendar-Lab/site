@@ -3,6 +3,8 @@
 // legal-benchmark-pt.test.ts falha se os dois divergirem.
 export const aiTestPath = "/pt/teste-ia-juridica";
 export const aiTestQuestions = 119;
+// Estudo em PDF, gerado por estudo/gerar.ts no juridico-dataset. Mudou o placar: gerar e trocar os dois arquivos.
+export const aiTestStudy = { pt: "/downloads/cendar-lab-teste-ia-juridica.pdf", en: "/downloads/cendar-lab-brazilian-legal-ai-test.pdf" };
 
 export const aiTestResults = [
   { id: "openai/gpt-6.2-sol", name: "GPT-6.2 Sol", correct: 103, overall: "86,6%", constitution: "98,3%", precedents: "75,0%" },

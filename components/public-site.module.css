@@ -22,7 +22,7 @@
 .header { display: flex; justify-content: space-between; align-items: center; gap: 24px; min-height: 100px; border-bottom: 1px solid var(--line); }
 .brand { display: inline-flex; align-items: center; gap: 14px; font-size: 18px; font-weight: 600; min-height: 44px; }
 .brand small { display: block; font-weight: 400; font-size: 12px; color: var(--color-muted); margin-top: 5px; }
-.mark { font: 600 44px Georgia, serif; letter-spacing: -5px; padding-right: 6px; }
+.mark { font: 600 44px Georgia, serif; letter-spacing: -1px; }
 .mark span { color: #AB5C35; }
 .headerCta { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; font-size: 14px; font-weight: 600; border-bottom: 1px solid var(--color-ink); white-space: nowrap; }
 .headerCta svg { width: 17px; height: 17px; }
@@ -246,7 +246,7 @@
 @media (max-width: 600px) {
   .shell { width: calc(100% - 40px); }
   .brand small { display: none; }
-  .mark { font-size: 34px; letter-spacing: -4px; }
+  .mark { font-size: 34px; }
   .brand { font-size: 15px; gap: 10px; }
   .headerCta { font-size: 12px; gap: 8px; }
   .headerCta svg { width: 15px; height: 15px; }

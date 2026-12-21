@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Icon } from "@/components/icon";
 import { publicStyles as s } from "@/components/public-site";
 import { PtHeader, PtFooter, PtInquiry } from "@/components/public-site-pt";
-import { aiTestPath as path, aiTestQuestions, aiTestResults } from "@/lib/legal-benchmark-pt";
+import { aiTestPath as path, aiTestQuestions, aiTestResults, aiTestStudy } from "@/lib/legal-benchmark-pt";
 import { siteUrl } from "@/lib/profile";
 import { breadcrumbs, faqPage, jsonLd } from "@/lib/schema";
 import b from "../../(en)/blog/blog.module.css";
@@ -85,7 +85,7 @@ export default function AiTestPage() {
       <section id="erros" className={s.section} aria-labelledby="erros-heading">
         <div className={s.sectionIntro}><p className={s.eyebrow}>ONDE ERRARAM</p><h2 id="erros-heading">Quatro erros para pegar antes de protocolar.</h2></div>
         <ol className={s.process}>{errors.map(([name, body], i) => <li key={name}><span className={s.processNumber}>0{i + 1}</span><div><h3>{name}</h3><p>{body}</p></div></li>)}</ol>
-        <div className={s.nativeFirst}><Icon name="layers" /><div><h3>Trocar de IA troca o erro</h3><p>Perguntamos se 30 temas do STJ estavam em vigor ou cancelados. Em 21, o Gemini e o GPT deram respostas opostas.</p></div></div>
+        <div className={s.nativeFirst}><Icon name="layers" /><div><h3>Trocar de IA troca o erro</h3><p>Perguntamos se 30 temas do STJ estavam em vigor ou cancelados. Em 21, o Gemini e o GPT deram respostas opostas.</p><p><a className={d.inline} href={aiTestStudy.pt}>Ler o estudo (PDF, 12 páginas)</a>, com 5 conferências para fazer antes de protocolar.</p></div></div>
         <div className={`${s.faq} ${t.porArea}`}><details><summary>Ver o acerto por área<Icon name="plus" /></summary>
           {/* oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- região rolável da tabela precisa de foco para rolar pelo teclado (WCAG 2.1.1) */}
           <div className={b.tableScroll} role="region" aria-label="Acerto por área" tabIndex={0}><table>

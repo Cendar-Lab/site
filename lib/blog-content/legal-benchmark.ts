@@ -102,6 +102,7 @@ export const legalBenchmarkGuide: BlogArticle = {
           ["deepseek/deepseek-v3.2", "20.0% (3/15)", "57.9% (11/19)", "93.3% (14/15)", "6.7% (1/15)", "33.3% (5/15)", "100.0% (15/15)"],
         ],
       },
+      download: { href: "/downloads/cendar-lab-brazilian-legal-ai-test.pdf", label: "Read the study (PDF, 12 pages)" },
       sourceIds: ["cf88-repo", "stj-temas"],
     },
     {
