@@ -90,7 +90,7 @@ export const legalBenchmarkGuide: BlogArticle = {
       heading: "Fabricated citations and symmetric status bias",
       paragraphs: [
         "An earlier pre-audit draft tested mostly cancelled STJ themes under one prompt phrasing and synthetic themes under another. Switching to a balanced 15 active + 15 cancelled set under the exact same prompt uncovered sharp model biases that an accuracy average conceals.",
-        "Gemini 4 Hydrogen and Claude Sonnet 5.5 held zero or near-zero error on active themes, yet called almost every cancelled theme active (93.3% and 86.7% error). GPT-6.2-sol and DeepSeek V3.2 inverted the failure: 0.0% and 6.7% error on cancelled themes came at the cost of marking 46.7% and 93.3% of valid, active STJ precedents as cancelled.",
+        "Gemini 4 Hydrogen and Claude Sonnet 5.5 held zero or near-zero error on active themes, yet missed almost every cancelled theme (93.3% and 86.7% error), nearly always calling it active. GPT-6.2-sol and DeepSeek V3.2 inverted the failure: 0.0% and 6.7% error on cancelled themes came at the cost of marking 46.7% and 93.3% of valid, active STJ precedents as cancelled.",
       ],
       table: {
         caption: "Error rates on fabrication, temporal validity, active vs. cancelled STJ themes, and statutory linking (lower error is better; higher Exact/F1 is better).",
