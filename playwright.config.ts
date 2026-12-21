@@ -14,7 +14,7 @@ export default defineConfig({
   webServer: {
     command: "bun --bun .next/standalone/server.js", url: baseURL, reuseExistingServer: false, timeout: 60000,
     env: { HOSTNAME: "127.0.0.1", PORT: port, SITE_URL: baseURL, LOCAL_PREVIEW: "true", LOCAL_DATA_DIR: path.join(process.cwd(), ".local-data/e2e"), DATABASE_URL: databaseURL,
-      NEXT_TELEMETRY_DISABLED: "1", LEAD_ALERT_ENABLED: "false", EVOLUTION_API_URL: "", EVOLUTION_API_KEY: "", EVOLUTION_INSTANCE: "", LEAD_ALERT_NUMBER: "" },
+      NEXT_TELEMETRY_DISABLED: "1" },
   },
   projects: [
     { name: "desktop", use: { viewport: { width: 1280, height: 900 } } },

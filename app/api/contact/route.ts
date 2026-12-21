@@ -1,5 +1,4 @@
 import { FieldError, isSubmissionId, parseLead } from "@/lib/intake";
-import { notifyLead } from "@/lib/notify";
 import { readRequest, requestError } from "@/lib/request";
 import { storeLead, SubmissionConflict } from "@/lib/storage";
 
@@ -21,8 +20,8 @@ export async function POST(request: Request) {
   catch (error) {
     return Response.json({ error: error instanceof SubmissionConflict ? "This submission reference was already used with different details." : "We could not confirm receipt. Your message is still here." }, { status: error instanceof SubmissionConflict ? 409 : 503, headers });
   }
-  // No automatic retries or cross-brand fallback. Delivery is not implied by persistence.
-  // Outbound is disabled unless a dedicated integration is explicitly configured and enabled.
-  if (receipt.created) await notifyLead(data);
+  // This container has no outbound network: the harness collector reads this line from the log and alerts the owner.
+  // Both values come from the closed lists in lib/intake.ts. Never add a name, an email or the message here.
+  if (receipt.created) console.log(`[pedido] novo pagina=${data.entryPoint ?? "other"} origem=${data.source}`);
   return Response.json({ ok: true, status: "received", receiptId: receipt.id }, { status: receipt.created ? 201 : 200, headers });
 }

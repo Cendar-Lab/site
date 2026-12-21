@@ -16,11 +16,11 @@ const send = (body: unknown, headers: Record<string, string> = {}) => POST(new R
   method: "POST", headers: { origin, "content-type": "application/json", ...headers }, body: typeof body === "string" ? body : JSON.stringify(body),
 }));
 
-const saved = { DATABASE_URL: process.env.DATABASE_URL, LOCAL_PREVIEW: process.env.LOCAL_PREVIEW, LOCAL_DATA_DIR: process.env.LOCAL_DATA_DIR, LEAD_ALERT_ENABLED: process.env.LEAD_ALERT_ENABLED };
+const saved = { DATABASE_URL: process.env.DATABASE_URL, LOCAL_PREVIEW: process.env.LOCAL_PREVIEW, LOCAL_DATA_DIR: process.env.LOCAL_DATA_DIR };
 let dir = "";
 beforeAll(async () => {
   dir = await mkdtemp(path.join(tmpdir(), "cendar-contact-route-"));
-  delete process.env.DATABASE_URL; delete process.env.LEAD_ALERT_ENABLED;
+  delete process.env.DATABASE_URL;
   process.env.LOCAL_PREVIEW = "true"; process.env.LOCAL_DATA_DIR = dir;
 });
 afterAll(async () => {
@@ -64,6 +64,21 @@ test("valid inquiry is stored once; retry is idempotent; a different body with t
   const conflict = await send(submission(id, { message: "A different project using the same reference." }));
   expect(conflict.status).toBe(409);
   expect(await readdir(path.join(dir, "leads"))).toHaveLength(1);
+});
+
+test("a new inquiry logs one line for the owner alert, without personal data; a retry, a conflict or a bot logs nothing", async () => {
+  const log = console.log;
+  const lines: string[] = [];
+  console.log = (...args: unknown[]) => { lines.push(args.join(" ")); };
+  try {
+    const inquiry = submission(crypto.randomUUID(), { entryPoint: "blog", source: "google" });
+    expect((await send(inquiry)).status).toBe(201);
+    expect((await send(inquiry)).status).toBe(200);
+    expect((await send({ ...inquiry, message: "A different project using the same reference." })).status).toBe(409);
+    expect((await send(submission(crypto.randomUUID(), { website: "spam.example" }))).status).toBe(400);
+    expect((await send(submission(crypto.randomUUID(), { source: "owner@example.com" }))).status).toBe(201);
+  } finally { console.log = log; }
+  expect(lines).toEqual(["[pedido] novo pagina=blog origem=google", "[pedido] novo pagina=other origem=other"]);
 });
 
 test("unconfigured storage answers 503 without claiming receipt", async () => {
