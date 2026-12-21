@@ -111,7 +111,8 @@ export const legalBenchmarkGuide: BlogArticle = {
       ],
       items: [
         "Invented constitutional provision: claude-sonnet-5.5 classified the nonexistent Art. 145, § 6º as valid (vigente); deepseek-v3.2 accepted the nonexistent Art. 5º, inciso LXXXV.",
-        "Stale revoked law: all four models (gpt-6.2-sol, gemini-4-hydrogen, claude-sonnet-5.5, and deepseek-v3.2) marked the revoked CF/88 art. 144, § 3º as currently vigente.",
+        "Stale revoked law: gemini-4-hydrogen marked art. 108 of the transitional provisions (ADCT), revoked by Amendment 113 in 2021, as vigente; deepseek-v3.2 did the same with CF/88 art. 111, § 3º, revoked by Amendment 45 in 2004.",
+        "Law that just changed: all four models marked CF/88 art. 144, § 3º as vigente. Amendment 142 revoked it on December 3, 2026, two weeks before this run, so no closed-book model could know; catching it takes retrieval over the current text.",
         "Precedent status inversion: gemini-4-hydrogen reported cancelled STJ Theme 906 and claude-sonnet-5.5 reported cancelled Theme 838 as vigente, whereas gpt-6.2-sol and deepseek-v3.2 flagged active STJ Theme 519 as cancelado.",
         "Fabricated precedent acceptance: deepseek-v3.2 returned status vigente for synthetic nonexistent STJ Theme 9005 (the other three models made 0/15 nonexistent-theme errors).",
       ],
@@ -120,11 +121,12 @@ export const legalBenchmarkGuide: BlogArticle = {
     {
       heading: "Declared limits and how to read these numbers",
       paragraphs: [
-        "A benchmark is only useful if its own blind spots are documented alongside the scores. Keep five constraints in mind before comparing models from this run.",
+        "A benchmark is only useful if its own blind spots are documented alongside the scores. Keep six constraints in mind before comparing models from this run.",
       ],
       steps: [
         "Article-level strictness in Theme-to-Law: our normalizer strips zero-padding and compares normalized law codes plus exact article strings. When gpt-6.2-sol predicted CDC art. \"43, § 2º\" against ground truth LEI 8078/1990 art. \"43\" (item stj-tema-leg-59), it scored 0.00 on both exact match and F1. Mean F1 gives partial credit only when a theme has several statutory references and the model gets some of them right, so both numbers are strict at article level (mean F1 0.404-0.432 at the top).",
         "Reasoning asymmetry: DeepSeek V3.2 was configured without reasoning and cost $0.0318; the other three were configured with low reasoning effort. The run did not log whether each provider applied that setting, so treat reasoning comparisons as indicative.",
+        "Question wording: some temporal-validity items name the provision only by its LexML code (for example, art107_par6-3 for ADCT art. 107, § 6º-C). A model that cannot decode the code may answer inexistente, which counts as an error.",
         "Constitutional snapshot boundary: CF/88 data reflects Amendment 142 (December 3, 2026), using the Chamber of Deputies text as of December 9, 2026; Amendment 143 is not yet incorporated.",
         "STJ only for precedents and rulings: STF data returned HTTP 403 during collection and waits for authorized v1.1 ingestion.",
         "Automated gates passed 240/240 (0 schema errors, 0 LGPD PII alerts across all prompts and outputs), while a 24-item human legal review checklist remains queued before commercial release.",
