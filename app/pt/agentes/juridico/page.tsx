@@ -67,7 +67,7 @@ export default function JuridicoPage() {
 
       <section id="prova" className={s.section} aria-labelledby="prova-heading">
         <div className={s.sectionIntro}><p className={s.eyebrow}>POR QUE MEDIR ANTES</p><h2 id="prova-heading">Sozinha, a IA erra o precedente.</h2>
-          <p>Testamos quatro modelos de ponta em {aiTestQuestions} perguntas sobre a Constituição e o STJ. Nos temas do STJ, o melhor acertou {aiTestResults[0].precedents}. Por isso o agente responde com o trecho na mão, e o acerto é medido em casos do escritório antes de entrar em uso.</p>
+          <p>Testamos quatro IAs em {aiTestQuestions} perguntas sobre a Constituição e o STJ. Nos temas do STJ, a melhor acertou {aiTestResults[0].precedents}. Por isso o agente responde com o trecho na mão, e o acerto é medido em casos do escritório antes de entrar em uso.</p>
           <p><Link className={d.inline} href={aiTestPath}>Ver onde cada IA errou</Link></p>
         </div>
       </section>

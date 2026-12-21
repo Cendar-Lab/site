@@ -1,4 +1,4 @@
-/* Placar: uma medida só (acerto geral), por isso uma cor só e o valor escrito em cada linha. */
+/* Placar: uma medida só (acerto nos temas do STJ), por isso uma cor só e o valor escrito em cada linha. */
 .placar { margin: 0; min-width: 0; padding: 32px; background: var(--color-surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--soft-shadow); }
 .placar figcaption strong { display: block; font: 400 clamp(26px, 2.6vw, 32px)/1.15 Georgia, serif; letter-spacing: -.8px; color: var(--color-ink); }
 .placar figcaption span { display: block; margin-top: 8px; font-size: 13px; line-height: 1.6; color: var(--color-muted); }

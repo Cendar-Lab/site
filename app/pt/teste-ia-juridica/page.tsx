@@ -10,8 +10,8 @@ import b from "../../(en)/blog/blog.module.css";
 import d from "../../(en)/datasets/datasets.module.css";
 import t from "./teste.module.css";
 
-const title = "Teste de IA Jurídica: 4 Modelos, 240 Perguntas";
-const description = "Quatro IAs responderam 240 perguntas sobre a Constituição e o STJ. A melhor acertou 64,6%. Veja onde cada uma errou e teste a IA do seu escritório.";
+const title = "Teste de IA Jurídica: 4 Modelos, 119 Perguntas";
+const description = "Quatro IAs responderam 119 perguntas sobre a Constituição e o STJ. Nos temas do STJ, a melhor errou 1 em cada 4. Veja os erros e teste a do escritório.";
 
 export const metadata: Metadata = {
   title, description, alternates: { canonical: path },
@@ -28,10 +28,10 @@ const errors: [string, string][] = [
 
 const limits = [
   "As IAs responderam sozinhas, sem busca em base de jurisprudência. Ferramenta com busca pode acertar mais.",
-  "O STF ficou de fora.",
-  "A correção é exata: quem citou o art. 43, § 2º onde a resposta era o art. 43 levou zero.",
+  "O STF e as decisões fora dos temas repetitivos ficaram de fora.",
+  "A correção é exata: artigo certo com parágrafo errado levou zero.",
   "O DeepSeek rodou sem modo de raciocínio; as outras três, com raciocínio baixo.",
-  "Falta a segunda leitura de um advogado, numa amostra de 24 perguntas.",
+  "Falta a segunda leitura de um advogado, numa amostra de 18 perguntas.",
   "Foi uma rodada só. Os modelos mudam, e o placar também.",
 ];
 
@@ -46,7 +46,7 @@ const faq: [string, string][] = [
   ["A IA inventa jurisprudência?", "Perguntamos sobre 15 temas do STJ que não existem: três das quatro reconheceram que eram falsos, e o DeepSeek tratou 5 como reais. Numa minuta o risco pode ser maior, porque a IA escreve a citação sozinha. Isso se mede com os casos do escritório."],
   ["Vocês testam a ferramenta que já pagamos?", "Sim: ChatGPT, Gemini, Claude ou plataforma jurídica, pela conta do escritório. O resultado é de vocês; nada é publicado."],
   ["E o sigilo dos casos?", "Os casos entram sem nome de parte. Onde ficam, quem lê e o que é apagado no fim vai no contrato."],
-  ["Por que confiar no teste de vocês?", "O método, os números e os limites estão publicados. A amostra com as 240 perguntas e o gabarito vai a quem pedir pelo formulário."],
+  ["Por que confiar no teste de vocês?", "O método, os limites e o erro que corrigimos estão publicados. As 119 perguntas com gabarito vão a quem pedir pelo formulário."],
 ];
 
 export default function AiTestPage() {
@@ -73,10 +73,10 @@ export default function AiTestPage() {
           <p className={s.caption}>Diagnóstico de 2 semanas, para escritórios de 10 a 50 advogados.</p>
         </div>
         <figure className={t.placar}>
-          <figcaption><strong>Nenhuma passou de 65%.</strong><span>Acerto geral, de 0 a 100%. Rodada de 17/12/2026.</span></figcaption>
+          <figcaption><strong>Nos temas do STJ, a melhor errou 1 em 4.</strong><span>Acerto em 60 perguntas, na rodada de 17/12/2026. Na Constituição, a mesma IA acertou 58 de 59.</span></figcaption>
           <ol>{aiTestResults.map(result => <li key={result.id}>
-            <span>{result.name}</span><span className={t.valor}>{result.overall}</span>
-            <span className={t.trilho} aria-hidden="true"><span style={{ width: `${(result.correct / aiTestQuestions) * 100}%` }} /></span>
+            <span>{result.name}</span><span className={t.valor}>{result.precedents}</span>
+            <span className={t.trilho} aria-hidden="true"><span style={{ width: result.precedents.replace(",", ".") }} /></span>
           </li>)}</ol>
         </figure>
       </header>
@@ -84,13 +84,13 @@ export default function AiTestPage() {
       <section id="erros" className={s.section} aria-labelledby="erros-heading">
         <div className={s.sectionIntro}><p className={s.eyebrow}>ONDE ERRARAM</p><h2 id="erros-heading">Quatro erros para pegar antes de protocolar.</h2></div>
         <ol className={s.process}>{errors.map(([name, body], i) => <li key={name}><span className={s.processNumber}>0{i + 1}</span><div><h3>{name}</h3><p>{body}</p></div></li>)}</ol>
-        <div className={s.nativeFirst}><Icon name="layers" /><div><h3>Trocar de IA não resolve</h3><p>65 das {aiTestQuestions} perguntas nenhuma acertou. Em 43 delas, a pergunta era que artigo de lei o tema do STJ aplica.</p></div></div>
+        <div className={s.nativeFirst}><Icon name="layers" /><div><h3>Trocar de IA troca o erro</h3><p>Perguntamos se 30 temas do STJ ainda valem. Em 21, o Gemini e o GPT deram respostas opostas.</p></div></div>
         <div className={`${s.faq} ${t.porArea}`}><details><summary>Ver o acerto por área<Icon name="plus" /></summary>
           {/* oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- região rolável da tabela precisa de foco para rolar pelo teclado (WCAG 2.1.1) */}
           <div className={b.tableScroll} role="region" aria-label="Acerto por área" tabIndex={0}><table>
             <caption>Entre parênteses, o número de perguntas.</caption>
-            <thead><tr>{["IA", "Constituição (60)", "Temas do STJ (120)", "Decisões do STJ (60)"].map(header => <th scope="col" key={header}>{header}</th>)}</tr></thead>
-            <tbody>{aiTestResults.map(r => <tr key={r.id}><th scope="row">{r.name}</th><td>{r.constitution}</td><td>{r.precedents}</td><td>{r.decisions}</td></tr>)}</tbody>
+            <thead><tr>{["IA", "Geral (119)", "Constituição (59)", "Temas do STJ (60)"].map(header => <th scope="col" key={header}>{header}</th>)}</tr></thead>
+            <tbody>{aiTestResults.map(r => <tr key={r.id}><th scope="row">{r.name}</th><td>{r.overall}</td><td>{r.constitution}</td><td>{r.precedents}</td></tr>)}</tbody>
           </table></div>
         </details></div>
       </section>
@@ -98,7 +98,8 @@ export default function AiTestPage() {
       <section id="limites" className={s.section} aria-labelledby="limites-heading">
         <div className={s.sectionIntro}><p className={s.eyebrow}>O QUE O TESTE NÃO MEDE</p><h2 id="limites-heading">No seu escritório, o número pode ser outro.</h2>
           <ul className={d.list}>{limits.map(item => <li key={item}>{item}</li>)}</ul>
-          <p className={`${d.note} ${t.nota}`}>Dados do STJ com licença CC BY, adaptados pela Cendar Lab. O STJ e os fabricantes das IAs não participaram do teste. <Link className={d.inline} href="/blog/measuring-legal-citation-hallucination-portuguese" hrefLang="en">Método completo, em inglês</Link></p>
+          <p className={`${d.note} ${t.nota}`}><strong>Corrigido em 20/12/2026.</strong> A primeira versão dava 64,6% de acerto geral à melhor IA; o certo é {aiTestResults[0].overall}. Nosso corretor marcava como erro respostas certas, e tiramos 121 perguntas com gabarito ou enunciado falho. As respostas das IAs são as mesmas.</p>
+          <p className={d.note}>Dados do STJ com licença CC BY, adaptados pela Cendar Lab. O STJ e os fabricantes das IAs não participaram do teste. <Link className={d.inline} href="/blog/measuring-legal-citation-hallucination-portuguese" hrefLang="en">Método completo, em inglês</Link></p>
         </div>
       </section>
 

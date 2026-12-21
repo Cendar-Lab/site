@@ -14,8 +14,8 @@ type Copy = {
 export const legalDataEn: Copy = {
   layers: [
     { name: "Constitution", body: "The official text of each provision of the 1988 Constitution, versioned by amendment and linked to our Lean 4 formalization where it exists. Tasks: find the article, give the text in force on a date, formalize it." },
-    { name: "Binding precedents", body: `STJ repetitive-appeal themes in v1 (STF general-repercussion themes planned for v1.1): number, question, thesis, status and the article the thesis applies. The STJ publishes ${stjThemeRecords} theme records, ${stjThemesWithThesis} with a settled thesis, and only ${stjThemesWithLegislation} with a structured reference to the law. That link is what we add.` },
-    { name: "Decisions", body: "STJ decisions labelled with the outcome and the precedent applied, so a model can be graded on the result, not only on the text." },
+    { name: "Binding precedents", body: `STJ repetitive-appeal themes in v1 (STF general-repercussion themes planned for v1.1): number, question, thesis and status. The STJ publishes ${stjThemeRecords} theme records, ${stjThemesWithThesis} with a settled thesis, and only ${stjThemesWithLegislation} with a structured reference to the law. We are building that link; it ships after a lawyer reviews it.` },
+    { name: "Decisions", body: "In preparation: STJ decisions labelled with the outcome and the precedent applied, so a model can be graded on the result. They ship after a lawyer reviews the labels." },
   ],
   fields: [
     ["source_url", "The official page or file the record came from"],
@@ -37,15 +37,15 @@ export const legalDataEn: Copy = {
     "Removal requests go through the form below and are answered by a person.",
   ],
   delivery: [
-    ["Open sample", "A slice of each layer on Hugging Face, so you can test the format and the checkers before buying."],
+    ["Sample on request", "119 questions on the Constitution and STJ themes, with the answers and the checker, so you can test the format before buying."],
     ["Full set", "JSONL or Parquet files, or API access, under a commercial license. Priced per layer and volume, sent with the sample."],
     ["Custom slice", "A legal area, court or task you need, built from the same sources and schema."],
-    ["Private evaluation", "New items, never published, run on your product and on four frontier models. You get accuracy by error type, side by side."],
+    ["Private evaluation", "New items, never published, run on your product and on GPT, Gemini, Claude and DeepSeek. You get accuracy by error type, side by side."],
   ],
   faq: [
-    ["How is this different from existing Brazilian legal corpora?", "Large raw corpora already exist, mostly text without labels. This set adds the answer and its source, so you can train and grade against it. In our v0.1 benchmark of 240 verifiable checks across CF/88 and STJ CC BY data, four frontier models scored between 32.1% and 64.6% overall accuracy and missed up to 93.3% of active or cancelled STJ precedent status checks."],
+    ["How is this different from existing Brazilian legal corpora?", "Large raw corpora already exist, mostly text without labels. This set adds the answer and its source, so you can train and grade against it. In our benchmark of 119 checks on the Constitution and STJ themes, four models scored between 42.0% and 86.6%. Asked whether 30 STJ themes still stand, Gemini and GPT gave opposite answers on 21."],
     ["Can I train a commercial model on it?", "Yes. The full set ships with a commercial license, and its sources are official acts, court decisions and STJ open data under CC BY."],
-    ["When is the sample ready?", "The Constitution layer is open now. The v0.1 sample (1988 Constitution plus STJ precedents and decisions under CC BY) is ready for sample requests via the form."],
+    ["When is the sample ready?", "The Constitution layer is open now. The v0.2 sample, with 119 questions on the Constitution and STJ themes, goes to anyone who asks through the form."],
     ["What language is it in?", "The legal text is Brazilian Portuguese. Field names and documentation are in English."],
   ],
 };
@@ -53,8 +53,8 @@ export const legalDataEn: Copy = {
 export const legalDataPt: Copy = {
   layers: [
     { name: "Constituição", body: "O texto oficial de cada dispositivo da Constituição de 1988, por emenda, ligado à nossa formalização em Lean 4 onde ela existe. Tarefas: achar o artigo, dar o texto vigente numa data, formalizar." },
-    { name: "Precedentes", body: `Temas repetitivos do STJ na v1 (repercussão geral do STF prevista para a v1.1): número, questão, tese, situação e o artigo a que a tese se aplica. O STJ publica ${stjThemeRecords.replace(",", ".")} registros de tema, ${stjThemesWithThesis.replace(",", ".")} com tese firmada, e só ${stjThemesWithLegislation} com a referência à lei estruturada. Essa ligação é o que acrescentamos.` },
-    { name: "Decisões", body: "Decisões do STJ com o resultado e o precedente aplicado como rótulo, para avaliar o modelo pelo resultado, não só pelo texto." },
+    { name: "Precedentes", body: `Temas repetitivos do STJ na v1 (repercussão geral do STF prevista para a v1.1): número, questão, tese e situação. O STJ publica ${stjThemeRecords.replace(",", ".")} registros de tema, ${stjThemesWithThesis.replace(",", ".")} com tese firmada, e só ${stjThemesWithLegislation} com a referência à lei estruturada. Estamos construindo essa ligação; ela sai depois da revisão de um advogado.` },
+    { name: "Decisões", body: "Em preparação: decisões do STJ com o resultado e o precedente aplicado como rótulo, para avaliar o modelo pelo resultado. Saem depois que um advogado revisar os rótulos." },
   ],
   fields: [
     ["source_url", "A página ou o arquivo oficial de onde o registro saiu"],
@@ -76,15 +76,15 @@ export const legalDataPt: Copy = {
     "Pedido de remoção chega pelo formulário abaixo e é respondido por uma pessoa.",
   ],
   delivery: [
-    ["Amostra aberta", "Um recorte de cada camada no Hugging Face, para testar o formato e os conferidores antes de comprar."],
+    ["Amostra sob pedido", "119 perguntas sobre a Constituição e os temas do STJ, com as respostas e o corretor, para testar o formato antes de comprar."],
     ["Base completa", "Arquivos JSONL ou Parquet, ou acesso por API, com licença comercial. Preço por camada e volume, enviado com a amostra."],
     ["Recorte sob medida", "A área, o tribunal ou a tarefa que você precisa, com as mesmas fontes e o mesmo esquema."],
-    ["Avaliação privada", "Itens novos, nunca publicados, rodados no seu produto e em quatro modelos de ponta. Você recebe o acerto por tipo de erro, lado a lado."],
+    ["Avaliação privada", "Itens novos, nunca publicados, rodados no seu produto, no GPT, no Gemini, no Claude e no DeepSeek. Você recebe o acerto por tipo de erro, lado a lado."],
   ],
   faq: [
-    ["O que muda em relação aos corpora jurídicos que já existem?", "Já existem corpora grandes de texto, quase sempre sem rótulo. Esta base traz a resposta e a fonte dela, para treinar e avaliar contra elas. No benchmark v0.1 com 240 checagens verificáveis na CF/88 e no STJ (CC BY), quatro modelos de fronteira acertaram entre 32,1% e 64,6% no geral e erraram até 93,3% na situação vigente ou cancelada de temas do STJ."],
+    ["O que muda em relação aos corpora jurídicos que já existem?", "Já existem corpora grandes de texto, quase sempre sem rótulo. Esta base traz a resposta e a fonte dela, para treinar e avaliar contra elas. No nosso teste de 119 perguntas sobre a Constituição e os temas do STJ, quatro IAs acertaram de 42,0% a 86,6%. Perguntadas se 30 temas ainda valem, o Gemini e o GPT deram respostas opostas em 21."],
     ["Posso treinar um modelo comercial com ela?", "Sim. A base completa vem com licença comercial, e as fontes são atos oficiais, decisões judiciais e dados abertos do STJ com licença CC BY."],
-    ["Quando sai a amostra?", "A camada da Constituição já está aberta. A amostra v0.1 (Constituição de 1988 mais precedentes e decisões do STJ sob licença CC BY) é enviada mediante pedido no formulário."],
+    ["Quando sai a amostra?", "A camada da Constituição já está aberta. A amostra v0.2, com 119 perguntas sobre a Constituição e os temas do STJ, vai a quem pedir pelo formulário."],
     ["Em que língua está?", "O texto jurídico está em português do Brasil. Os nomes de campo e a documentação, em inglês."],
   ],
 };
