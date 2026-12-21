@@ -8,7 +8,7 @@ import { jsonLd, breadcrumbs } from "@/lib/schema";
 export const metadata: Metadata = {
   title: "Free AI Inference & Token Cost Calculator",
   description:
-    "Compare estimated API and dedicated GPU inference costs using your token volume and pricing assumptions. Crossover estimates depend on utilization, model choice, and operating costs.",
+    "Compare estimated API and dedicated GPU inference costs from your token volume and pricing. Crossover depends on utilization, model and operating costs.",
   alternates: { canonical: "/tools/inference-calculator" },
   openGraph: {
     title: "AI Inference & Token Cost Calculator | Cendar Lab",

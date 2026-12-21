@@ -1,22 +1,11 @@
-import type { Metadata } from "next";
 import { siteUrl, profile } from "@/lib/profile";
 import { Interaction } from "@/components/interaction";
-import sitemap from "./sitemap";
-import "./globals.css";
-import "./inquiry.css";
+import sitemap from "@/app/sitemap";
+import "@/app/globals.css";
+import "@/app/inquiry.css";
 
-const index = process.env.LOCAL_PREVIEW !== "true" && siteUrl.startsWith("https://");
-export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  title: { default: "Brazilian Legal Training Data & AI Agents | Cendar Lab", template: "%s | Cendar Lab" },
-  description: "Brazilian legal datasets you can verify, for pre-training, post-training, RL and RAG, plus the legal AI agents built on them. Constitution, precedents and court decisions.",
-  // Pages with their own artwork override these; this is the fallback card for every other route.
-  openGraph: { type: "website", locale: "en_US", siteName: "Cendar Lab", images: [{ url: "/social-card.png", width: 1200, height: 630, alt: "Cendar Lab: domain AI agents and verified training datasets." }] },
-  twitter: { card: "summary_large_image", images: ["/social-card.png"] },
-  robots: { index, follow: index, googleBot: { index, follow: index } },
-  ...(process.env.GOOGLE_SITE_VERIFICATION ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } } : {}),
-};
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+/** Document shell shared by the two root layouts; `lang` is the only thing that differs. */
+export function SiteShell({ lang, children }: Readonly<{ lang: "en" | "pt-BR"; children: React.ReactNode }>) {
   const schema = { "@context": "https://schema.org", "@graph": [
     { "@type": "Organization", "@id": `${siteUrl}/#organization`, name: "Cendar Lab", url: siteUrl,
       description: "Cendar Lab builds domain-specialist AI agents and the verified datasets behind them, for pre-training, post-training, RL, RAG and API delivery.",
@@ -30,7 +19,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     { "@type": "WebSite", "@id": `${siteUrl}/#website`, url: siteUrl, name: "Cendar Lab", inLanguage: "en",
       publisher: { "@id": `${siteUrl}/#organization` } },
   ] };
-  return <html lang="en" data-scroll-behavior="smooth"><body>
+  return <html lang={lang} data-scroll-behavior="smooth"><body>
     <a className="skip-link" href="#main">Skip to content</a>
     {children}
     <Interaction paths={sitemap().map(page => new URL(page.url).pathname)} />

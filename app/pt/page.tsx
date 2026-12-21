@@ -4,13 +4,13 @@ import { publicStyles as s } from "@/components/public-site";
 import { PtHeader, PtFooter, PtInquiry } from "@/components/public-site-pt";
 import { siteUrl } from "@/lib/profile";
 import { breadcrumbs, jsonLd } from "@/lib/schema";
-import d from "../datasets/datasets.module.css";
+import d from "../(en)/datasets/datasets.module.css";
 
-const title = "Dados Jurídicos e Agentes de IA que Citam a Fonte";
-const description = "A Cendar Lab transforma Constituição, precedentes e decisões dos tribunais em dados que se conferem, e constrói agentes de IA jurídicos que respondem com a fonte de cada informação.";
+const title = "Dados Jurídicos e Agentes de IA com Fonte";
+const description = "A Cendar Lab transforma Constituição, precedentes e decisões dos tribunais em dados que se conferem e constrói agentes de IA que citam a fonte.";
 
 export const metadata: Metadata = {
-  title, description,
+  title: { absolute: `${title} | Cendar Lab` }, description,
   alternates: { canonical: "/pt", languages: { en: "/", "pt-BR": "/pt", "x-default": "/" } },
   openGraph: { title: `${title} | Cendar Lab`, description, url: "/pt", locale: "pt_BR" },
   twitter: { card: "summary_large_image", title: `${title} | Cendar Lab`, description },

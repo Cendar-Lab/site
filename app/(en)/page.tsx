@@ -7,7 +7,7 @@ import { siteUrl } from "@/lib/profile";
 import { openDatasets, datasetUses as uses } from "@/lib/datasets";
 
 const title = "Brazilian Legal Training Data & AI Agents | Cendar Lab";
-const description = "Brazilian legal datasets you can verify: the 1988 Constitution in Lean 4, binding precedents and court decisions, each answer tied to its source. For pre-training, post-training, RL, RAG and legal agents.";
+const description = "Brazilian legal datasets you can verify: the 1988 Constitution in Lean 4, precedents, court decisions, each answer tied to its source, for training and RAG.";
 
 export const metadata: Metadata = {
   title: { absolute: title },

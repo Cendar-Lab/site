@@ -9,10 +9,10 @@ import s from "./blog.module.css";
 
 export const metadata: Metadata = {
   title: "Field Notes on AI Models, Data and Agents",
-  description: "Guides on verified training data, model evaluation, retrieval and agent engineering, each with its primary sources.",
+  description: "Guides on verified training data, model evaluation, retrieval and agent engineering. Each guide lists the primary sources behind its claims.",
   alternates: { canonical: "/blog" },
-  openGraph: { title: "Field Notes on AI Models, Data and Agents | Cendar Lab", description: "Guides on verified training data, model evaluation, retrieval and agent engineering, each with its primary sources.", url: "/blog" },
-  twitter: { card: "summary_large_image", title: "Field Notes on AI Models, Data and Agents | Cendar Lab", description: "Guides on verified training data, model evaluation, retrieval and agent engineering, each with its primary sources." },
+  openGraph: { title: "Field Notes on AI Models, Data and Agents | Cendar Lab", description: "Guides on verified training data, model evaluation, retrieval and agent engineering. Each guide lists the primary sources behind its claims.", url: "/blog" },
+  twitter: { card: "summary_large_image", title: "Field Notes on AI Models, Data and Agents | Cendar Lab", description: "Guides on verified training data, model evaluation, retrieval and agent engineering. Each guide lists the primary sources behind its claims." },
 };
 
 /** Editorial clusters. Each one names the question it answers, not a keyword. */

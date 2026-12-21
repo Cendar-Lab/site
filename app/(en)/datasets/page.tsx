@@ -6,7 +6,7 @@ import { siteUrl } from "@/lib/profile";
 import { breadcrumbs, jsonLd } from "@/lib/schema";
 import d from "./datasets.module.css";
 
-const title = "Verified Datasets for Pre-training, Post-training, RL and RAG";
+const title = "Verified Datasets for LLM Training and RAG";
 const description = "Open and custom domain datasets in Portuguese, with sources, licenses and machine-checked answers. Legal, electoral and math data formalized in Lean 4.";
 
 export const metadata: Metadata = {

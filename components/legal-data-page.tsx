@@ -4,7 +4,7 @@ import { PtHeader, PtFooter, PtInquiry } from "./public-site-pt";
 import { legalDataEn, legalDataPt } from "@/lib/legal-data";
 import { siteUrl } from "@/lib/profile";
 import { breadcrumbs, jsonLd } from "@/lib/schema";
-import d from "@/app/datasets/datasets.module.css";
+import d from "@/app/(en)/datasets/datasets.module.css";
 
 export const legalDataPaths = { en: "/datasets/brazilian-legal-data", pt: "/pt/dados-juridicos" } as const;
 

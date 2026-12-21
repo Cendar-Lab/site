@@ -5,10 +5,10 @@ import { PtHeader, PtFooter, PtInquiry } from "@/components/public-site-pt";
 import { siteUrl } from "@/lib/profile";
 import { breadcrumbs, jsonLd } from "@/lib/schema";
 import { ptMethod, ptSteps } from "@/lib/pt-offer";
-import d from "../../../datasets/datasets.module.css";
+import d from "../../../(en)/datasets/datasets.module.css";
 
 const title = "Agente de IA para Escritório de Advocacia";
-const description = "Agente de IA que responde com o artigo, a cláusula ou o trecho de onde tirou a resposta. Para escritórios de 10 a 50 advogados. Comece por um diagnóstico de 2 semanas.";
+const description = "Agente de IA que responde com o artigo, a cláusula ou o trecho de onde tirou a resposta. Para escritórios de 10 a 50 advogados. Diagnóstico de 2 semanas.";
 const path = "/pt/agentes/juridico";
 
 export const metadata: Metadata = {

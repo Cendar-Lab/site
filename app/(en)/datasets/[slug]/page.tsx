@@ -5,6 +5,7 @@ import { PublicHeader, PublicFooter, ProjectInquiry, publicStyles as s } from "@
 import { openDatasets, githubUrl } from "@/lib/datasets";
 import { siteUrl } from "@/lib/profile";
 import { breadcrumbs, jsonLd } from "@/lib/schema";
+import { datasetSeoDescriptions } from "@/lib/seo-meta";
 import d from "../datasets.module.css";
 
 export function generateStaticParams() { return openDatasets.map(dataset => ({ slug: dataset.slug })); }
@@ -14,10 +15,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const dataset = openDatasets.find(item => item.slug === slug);
   if (!dataset) return {};
   const path = `/datasets/${dataset.slug}`;
+  const description = datasetSeoDescriptions[dataset.slug] ?? dataset.description;
   return {
-    title: dataset.name, description: dataset.description, alternates: { canonical: path },
-    openGraph: { title: `${dataset.name} | Cendar Lab`, description: dataset.description, url: path },
-    twitter: { card: "summary_large_image", title: `${dataset.name} | Cendar Lab`, description: dataset.description },
+    title: dataset.name, description, alternates: { canonical: path },
+    openGraph: { title: `${dataset.name} | Cendar Lab`, description, url: path },
+    twitter: { card: "summary_large_image", title: `${dataset.name} | Cendar Lab`, description },
   };
 }
 

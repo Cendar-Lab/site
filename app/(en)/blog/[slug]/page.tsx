@@ -6,6 +6,7 @@ import { blogArticles, readingMinutes } from "@/lib/blog";
 import { siteUrl, profile } from "@/lib/profile";
 import { breadcrumbs, jsonLd } from "@/lib/schema";
 import { PublicHeader, PublicFooter, ProjectInquiry, publicStyles } from "@/components/public-site";
+import { blogSeo } from "@/lib/seo-meta";
 import s from "../blog.module.css";
 const brandImage = { src: "/social-card.png", socialSrc: "/social-card.png", width: 1200, height: 630, alt: "Cendar Lab: domain AI agents and verified training datasets", caption: "Cendar Lab social card." };
 type Props = { params: Promise<{ slug: string }> };
@@ -15,9 +16,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const original = blogArticles.find(a => a.slug === slug);
   const article = original ? { ...original, image: original.image || brandImage } : undefined;
   if (!article) return {};
-  return { title: article.title, description: article.summary, alternates: { canonical: `/blog/${article.slug}` },
-    openGraph: { title: article.title, description: article.summary, type: "article", url: `/blog/${article.slug}`, modifiedTime: article.updatedAt, ...(article.publishedAt ? { publishedTime: article.publishedAt } : {}), ...(article.image ? { images: [{ url: article.image.socialSrc, width: article.image.width, height: article.image.height, alt: article.image.alt }] } : {}) },
-    ...(article.image ? { twitter: { card: "summary_large_image", title: article.title, description: article.summary, images: [article.image.socialSrc] } } : {}) };
+  const seo = blogSeo[article.slug];
+  const description = seo?.description ?? article.summary;
+  return { title: seo?.title ?? article.title, description, alternates: { canonical: `/blog/${article.slug}` },
+    openGraph: { title: article.title, description, type: "article", url: `/blog/${article.slug}`, modifiedTime: article.updatedAt, ...(article.publishedAt ? { publishedTime: article.publishedAt } : {}), ...(article.image ? { images: [{ url: article.image.socialSrc, width: article.image.width, height: article.image.height, alt: article.image.alt }] } : {}) },
+    ...(article.image ? { twitter: { card: "summary_large_image", title: article.title, description, images: [article.image.socialSrc] } } : {}) };
 }
 export default async function ArticlePage({ params }: Props) {
   const { slug } = await params;

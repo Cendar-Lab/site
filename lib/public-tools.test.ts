@@ -45,13 +45,13 @@ function metadata(ast: ts.SourceFile): ts.ObjectLiteralExpression {
 
 describe("public tool page contracts", () => {
   test("root title template composes each tool title with the brand once", () => {
-    const layout = metadata(source("app/layout.tsx").ast);
+    const layout = metadata(source("lib/root-metadata.ts").ast);
     const template = literal(property(object(property(layout, "title")), "template"));
     expect(template).toBe("%s | Cendar Lab");
     expect(layout.properties.some(item => ts.isPropertyAssignment(item) && item.name.getText() === "robots")).toBe(true);
 
     for (const tool of tools) {
-      const page = metadata(source(`app/tools/${tool.route}/page.tsx`).ast);
+      const page = metadata(source(`app/(en)/tools/${tool.route}/page.tsx`).ast);
       const title = literal(property(page, "title"));
       const composed = template.replace("%s", title);
       expect(title).not.toContain(brand);
@@ -68,7 +68,7 @@ describe("public tool page contracts", () => {
   });
 
   test("calculator copy frames crossover as a simulation, not measured savings or automatic compliance", () => {
-    const page = source("app/tools/inference-calculator/page.tsx").text;
+    const page = source("app/(en)/tools/inference-calculator/page.tsx").text;
     expect(page).toMatch(/simulated[\s\S]*?utilization/u);
     expect(page).toMatch(/there is no universal token cutoff/u);
     expect(page).toMatch(/regulatory compliance require separate design and verification/u);
@@ -77,7 +77,7 @@ describe("public tool page contracts", () => {
 
   test("tool routes and service calls to action remain intact", () => {
     for (const tool of tools) {
-      const page = source(`app/tools/${tool.route}/page.tsx`).text;
+      const page = source(`app/(en)/tools/${tool.route}/page.tsx`).text;
       expect(page).toContain(`inquiry="${tool.inquiry}"`);
       expect(page).toContain(`href="${tool.cta}"`);
       expect(page).toContain("<InferenceCalculator />");

@@ -6,6 +6,7 @@ const config: NextConfig = {
   turbopack: { root: process.cwd() },
   poweredByHeader: false,
   experimental: {
+    globalNotFound: true,
     optimizePackageImports: ["@google/model-viewer"],
   },
   async redirects() {

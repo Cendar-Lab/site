@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { LegalDataPage, legalDataPaths } from "@/components/legal-data-page";
 
-const title = "Brazilian Legal Dataset for LLMs: Constitution, Precedents, Decisions";
-const description = "Brazilian legal training data with checkable answers: the 1988 Constitution by amendment, STJ binding precedents and STJ decisions in v1 (STF planned for v1.1), each with its official source. Commercial license, parties pseudonymized.";
+const title = "Brazilian Legal Dataset for LLMs";
+const description = "Brazilian legal training data with checkable answers: the 1988 Constitution, STJ precedents and decisions, each with its official source. Commercial license.";
 const path = legalDataPaths.en;
 
 export const metadata: Metadata = {
