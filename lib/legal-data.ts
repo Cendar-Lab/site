@@ -43,7 +43,7 @@ export const legalDataEn: Copy = {
     ["Private evaluation", "New items, never published, run on your product and on GPT, Gemini, Claude and DeepSeek. You get accuracy by error type, side by side."],
   ],
   faq: [
-    ["How is this different from existing Brazilian legal corpora?", "Large raw corpora already exist, mostly text without labels. This set adds the answer and its source, so you can train and grade against it. In our benchmark of 119 checks on the Constitution and STJ themes, four models scored between 42.0% and 86.6%. Asked whether 30 STJ themes still stand, Gemini and GPT gave opposite answers on 21."],
+    ["How is this different from existing Brazilian legal corpora?", "Large raw corpora already exist, mostly text without labels. This set adds the answer and its source, so you can train and grade against it. In our benchmark of 119 checks on the Constitution and STJ themes, four models scored between 42.0% and 86.6%. Asked whether 30 STJ themes were active or cancelled, Gemini and GPT gave opposite answers on 21."],
     ["Can I train a commercial model on it?", "Yes. The full set ships with a commercial license, and its sources are official acts, court decisions and STJ open data under CC BY."],
     ["When is the sample ready?", "The Constitution layer is open now. The v0.2 sample, with 119 questions on the Constitution and STJ themes, goes to anyone who asks through the form."],
     ["What language is it in?", "The legal text is Brazilian Portuguese. Field names and documentation are in English."],
@@ -82,7 +82,7 @@ export const legalDataPt: Copy = {
     ["Avaliação privada", "Itens novos, nunca publicados, rodados no seu produto, no GPT, no Gemini, no Claude e no DeepSeek. Você recebe o acerto por tipo de erro, lado a lado."],
   ],
   faq: [
-    ["O que muda em relação aos corpora jurídicos que já existem?", "Já existem corpora grandes de texto, quase sempre sem rótulo. Esta base traz a resposta e a fonte dela, para treinar e avaliar contra elas. No nosso teste de 119 perguntas sobre a Constituição e os temas do STJ, quatro IAs acertaram de 42,0% a 86,6%. Perguntadas se 30 temas ainda valem, o Gemini e o GPT deram respostas opostas em 21."],
+    ["O que muda em relação aos corpora jurídicos que já existem?", "Já existem corpora grandes de texto, quase sempre sem rótulo. Esta base traz a resposta e a fonte dela, para treinar e avaliar contra elas. No nosso teste de 119 perguntas sobre a Constituição e os temas do STJ, quatro IAs acertaram de 42,0% a 86,6%. Perguntadas se 30 temas estavam em vigor ou cancelados, o Gemini e o GPT deram respostas opostas em 21."],
     ["Posso treinar um modelo comercial com ela?", "Sim. A base completa vem com licença comercial, e as fontes são atos oficiais, decisões judiciais e dados abertos do STJ com licença CC BY."],
     ["Quando sai a amostra?", "A camada da Constituição já está aberta. A amostra v0.2, com 119 perguntas sobre a Constituição e os temas do STJ, vai a quem pedir pelo formulário."],
     ["Em que língua está?", "O texto jurídico está em português do Brasil. Os nomes de campo e a documentação, em inglês."],

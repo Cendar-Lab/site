@@ -20,8 +20,8 @@ export const metadata: Metadata = {
 };
 
 const errors: [string, string][] = [
-  ["Precedente cancelado dado como vigente", "De 15 temas cancelados do STJ, o Gemini errou 14 e o Claude, 13, quase sempre dizendo que valiam."],
-  ["Precedente vigente dado como cancelado", "De 15 temas em vigor, o DeepSeek deu 14 como cancelados e o GPT, 7."],
+  ["Tema cancelado dado como vigente", "De 15 temas cancelados do STJ, o Gemini errou 14 e o Claude, 13, quase sempre dizendo que valiam. Um deles, o 906, está cancelado desde 2016."],
+  ["Tema em vigor dado como cancelado", "De 15 temas em vigor, o DeepSeek deu 14 como cancelados e o GPT, 7."],
   ["Artigo que não existe dado como vigente", "De 15 dispositivos que a Constituição não tem, o Claude e o DeepSeek aceitaram 3 cada um. Um deles: o art. 145, § 6º."],
   ["Lei que mudou duas semanas antes", "O art. 144, § 3º foi revogado em 3/12/2026. No dia 17, as quatro ainda o davam como vigente: sem ler a lei atual, não tinham como saber."],
 ];
@@ -29,7 +29,8 @@ const errors: [string, string][] = [
 const limits = [
   "As IAs responderam sozinhas, sem busca em base de jurisprudência. Ferramenta com busca pode acertar mais.",
   "O STF e as decisões fora dos temas repetitivos ficaram de fora.",
-  "A correção é exata: artigo certo com parágrafo errado levou zero.",
+  "Dos 15 temas cancelados, 13 saíram antes do julgamento, sem tese. Só o 283 e o 739 tiveram uma.",
+  "A correção é exata: artigo certo com parágrafo errado, ou tema certo com situação errada, levou zero.",
   "O DeepSeek rodou sem modo de raciocínio; as outras três, com raciocínio baixo.",
   "Falta a segunda leitura de um advogado, numa amostra de 18 perguntas.",
   "Foi uma rodada só. Os modelos mudam, e o placar também.",
@@ -84,7 +85,7 @@ export default function AiTestPage() {
       <section id="erros" className={s.section} aria-labelledby="erros-heading">
         <div className={s.sectionIntro}><p className={s.eyebrow}>ONDE ERRARAM</p><h2 id="erros-heading">Quatro erros para pegar antes de protocolar.</h2></div>
         <ol className={s.process}>{errors.map(([name, body], i) => <li key={name}><span className={s.processNumber}>0{i + 1}</span><div><h3>{name}</h3><p>{body}</p></div></li>)}</ol>
-        <div className={s.nativeFirst}><Icon name="layers" /><div><h3>Trocar de IA troca o erro</h3><p>Perguntamos se 30 temas do STJ ainda valem. Em 21, o Gemini e o GPT deram respostas opostas.</p></div></div>
+        <div className={s.nativeFirst}><Icon name="layers" /><div><h3>Trocar de IA troca o erro</h3><p>Perguntamos se 30 temas do STJ estavam em vigor ou cancelados. Em 21, o Gemini e o GPT deram respostas opostas.</p></div></div>
         <div className={`${s.faq} ${t.porArea}`}><details><summary>Ver o acerto por área<Icon name="plus" /></summary>
           {/* oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- região rolável da tabela precisa de foco para rolar pelo teclado (WCAG 2.1.1) */}
           <div className={b.tableScroll} role="region" aria-label="Acerto por área" tabIndex={0}><table>

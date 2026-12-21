@@ -38,7 +38,7 @@ const cendarLegal = {
 export const legalBenchmarkGuide: BlogArticle = {
   slug: "measuring-legal-citation-hallucination-portuguese",
   title: "Measuring Legal Citation Hallucination in Portuguese (CF/88 and STJ)",
-  summary: "We quizzed four models on Brazil's Constitution and STJ precedents. The best scored 86.6%; GPT and Gemini disagreed on 21 of 30 precedent statuses.",
+  summary: "We quizzed four models on Brazil's Constitution and STJ precedents. The best scored 86.6%; GPT and Gemini disagreed on 21 of 30 theme statuses.",
   category: "Training data",
   publishedAt: date,
   updatedAt: "2026-12-20",
@@ -53,7 +53,7 @@ export const legalBenchmarkGuide: BlogArticle = {
   takeaways: [
     "On 119 programmatic checks, four models scored 42.0% to 86.6%. The best one missed 1 of 59 items on the Constitution and 15 of 60 on STJ repetitive themes.",
     "A balanced set of 15 active and 15 cancelled STJ themes caught opposite biases: Gemini 4 Hydrogen missed 14 cancelled themes and Claude Sonnet 5.5 missed 13, while GPT-6.2-sol called 7 active themes cancelled and DeepSeek V3.2 called 14.",
-    "Naming the theme number from its settled thesis was the hardest task: the best models got 7 of 15. Closed-book recall does not replace a lookup in the official registry.",
+    "Naming a theme and its status from the settled thesis was the hardest task: the best models got 7 of 15. Closed-book recall does not replace a lookup in the official registry.",
   ],
   sections: [
     {
@@ -89,12 +89,12 @@ export const legalBenchmarkGuide: BlogArticle = {
       heading: "Fabricated citations and symmetric status bias",
       paragraphs: [
         "An earlier pre-audit draft tested mostly cancelled STJ themes under one prompt phrasing and synthetic themes under another. Switching to a balanced 15 active + 15 cancelled set under the exact same prompt uncovered sharp model biases that an accuracy average conceals.",
-        "Gemini 4 Hydrogen and Claude Sonnet 5.5 made zero and one error on active themes, yet missed 14 and 13 of the 15 cancelled ones, nearly always calling them active. GPT-6.2-sol and DeepSeek V3.2 inverted the failure: zero and one error on cancelled themes, at the cost of marking 7 and 14 of the 15 active precedents as cancelled.",
+        "Gemini 4 Hydrogen and Claude Sonnet 5.5 made zero and one error on active themes, yet missed 14 and 13 of the 15 cancelled ones, nearly always calling them active. GPT-6.2-sol and DeepSeek V3.2 inverted the failure: zero and one error on cancelled themes, at the cost of marking 7 and 14 of the 15 active themes as cancelled.",
         "Switching models moves the error instead of removing it. On 21 of the 30 status checks, GPT-6.2-sol and Gemini 4 Hydrogen gave opposite answers.",
       ],
       table: {
         caption: "Error rates by task (lower is better).",
-        headers: ["Model", "CF/88 nonexistent", "CF/88 temporal", "STJ active", "STJ cancelled", "STJ nonexistent", "Theme number from thesis"],
+        headers: ["Model", "CF/88 nonexistent", "CF/88 temporal", "STJ active", "STJ cancelled", "STJ nonexistent", "Theme from thesis"],
         rows: [
           ["openai/gpt-6.2-sol", "0.0% (0/15)", "5.3% (1/19)", "46.7% (7/15)", "0.0% (0/15)", "0.0% (0/15)", "53.3% (8/15)"],
           ["google/gemini-4-hydrogen", "0.0% (0/15)", "21.1% (4/19)", "0.0% (0/15)", "93.3% (14/15)", "0.0% (0/15)", "53.3% (8/15)"],
@@ -113,8 +113,8 @@ export const legalBenchmarkGuide: BlogArticle = {
         "Invented constitutional provision: claude-sonnet-5.5 classified the nonexistent Art. 145, § 6º as valid (vigente); deepseek-v3.2 accepted the nonexistent Art. 5º, inciso LXXXV.",
         "Stale revoked law: gemini-4-hydrogen marked art. 108 of the transitional provisions (ADCT), revoked by Amendment 113 in 2021, as vigente; deepseek-v3.2 did the same with CF/88 art. 111, § 3º, revoked by Amendment 45 in 2004.",
         "Law that just changed: all four models marked CF/88 art. 144, § 3º as vigente. Amendment 142 revoked it on December 3, 2026, two weeks before this run, so no closed-book model could know; catching it takes retrieval over the current text.",
-        "Precedent status inversion: gemini-4-hydrogen reported cancelled STJ Theme 906 and claude-sonnet-5.5 reported cancelled Theme 838 as vigente, whereas gpt-6.2-sol and deepseek-v3.2 flagged active STJ Theme 519 as cancelado.",
-        "Fabricated precedent acceptance: deepseek-v3.2 returned status vigente for synthetic nonexistent STJ Theme 9005 (the other three models made 0/15 nonexistent-theme errors).",
+        "Theme status inversion: gemini-4-hydrogen, claude-sonnet-5.5 and deepseek-v3.2 reported STJ Theme 906 as vigente. It was cancelled in 2016, because the question was already settled in Theme 714. In the other direction, gpt-6.2-sol and deepseek-v3.2 flagged active Theme 519 as cancelado.",
+        "Made-up theme accepted: deepseek-v3.2 returned status vigente for the nonexistent STJ Theme 9005 (the other three models made 0/15 nonexistent-theme errors).",
       ],
       sourceIds: ["cf88-repo", "stj-temas"],
     },
@@ -135,11 +135,12 @@ export const legalBenchmarkGuide: BlogArticle = {
     {
       heading: "Declared limits and how to read these numbers",
       paragraphs: [
-        "A benchmark is only useful if its own blind spots are documented alongside the scores. Keep six constraints in mind before comparing models from this run.",
+        "A benchmark is only useful if its own blind spots are documented alongside the scores. Keep seven constraints in mind before comparing models from this run.",
       ],
       steps: [
         "Small cells: each status group has 15 items, so one answer moves its rate by 6.7 points. Read the biases, not the decimals.",
-        "Wording and strict grading: 12 temporal items show an internal code beside the article, as in \"art. 107 (art107_par6_inc6)\", and 8 lookup items quote the text with its amendment note. The right article with the wrong paragraph scores zero.",
+        "What cancelled means: it is the STJ registry status. 13 of the 15 cancelled themes were withdrawn before judgment and never carried a thesis; only Themes 283 and 739 did. Active means the registry lists a final judgment (Trânsito em Julgado).",
+        "Wording and strict grading: 12 temporal items show an internal code beside the article, as in \"art. 107 (art107_par6_inc6)\", and 8 lookup items quote the text with its amendment note. The right article with the wrong paragraph scores zero, and so does the right theme number with the wrong status (one item each for GPT and Claude).",
         "Reasoning asymmetry: DeepSeek V3.2 was configured without reasoning; the other three were configured with low reasoning effort. The run did not log whether each provider applied that setting, so treat reasoning comparisons as indicative.",
         "Constitutional snapshot boundary: CF/88 data reflects Amendment 142 (December 3, 2026), using the Chamber of Deputies text as of December 9, 2026; Amendment 143 is not yet incorporated.",
         "STJ themes only: STF data returned HTTP 403 during collection and waits for authorized v1.1 ingestion. Theme-to-law links and ruling outcomes return after their keys are rebuilt and reviewed.",
