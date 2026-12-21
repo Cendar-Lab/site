@@ -3,14 +3,14 @@
 import { useId, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { FieldError, isSubmissionId, parseLead } from "@/lib/intake";
-import { formCopy, inquiryCopy, inquiryCopyPt, legalInquiryCopy, type InquiryEntryPoint, type Locale } from "@/lib/inquiry-copy";
+import { formCopy, inquiryCopyFor, type InquiryEntryPoint, type Locale } from "@/lib/inquiry-copy";
+import { visitSource } from "@/lib/visit-source";
 import { track } from "./interaction";
 import { Icon } from "./icon";
 
 export function ContactForm({ entryPoint = "home", locale = "en" }: { entryPoint?: InquiryEntryPoint; locale?: Locale }) {
   const t = formCopy[locale];
-  const legal = entryPoint === "legal" ? legalInquiryCopy[locale] : undefined;
-  const copy = legal ?? (locale === "pt" ? inquiryCopyPt : inquiryCopy);
+  const copy = inquiryCopyFor(entryPoint, locale);
   const prefix = useId();
   const [state, setState] = useState<"idle" | "sending" | "sent" | "uncertain" | "error">("idle");
   const [message, setMessage] = useState("");
@@ -29,7 +29,7 @@ export function ContactForm({ entryPoint = "home", locale = "en" }: { entryPoint
     field?.focus();
   };
   function invalid(field: string, text: string) {
-    setErrors({ [field]: (field === "message" && legal?.messageError) || (t.errors[field] ?? text) }); setState("error");
+    setErrors({ [field]: (field === "message" && copy.messageError) || (t.errors[field] ?? text) }); setState("error");
     setMessage(t.checkField);
     // Wait until the error description is rendered before moving focus.
     requestAnimationFrame(() => focusField(field));
@@ -40,7 +40,7 @@ export function ContactForm({ entryPoint = "home", locale = "en" }: { entryPoint
     setErrors({}); setMessage("");
     if (!pending.current) {
       const values = Object.fromEntries(new FormData(event.currentTarget));
-      const payload = { ...values, entryPoint, consent: values.consent === "on", source: new URLSearchParams(location.search).get("utm_source") || "direct" };
+      const payload = { ...values, entryPoint, consent: values.consent === "on", source: visitSource() };
       try { parseLead(payload); }
       catch (error) {
         if (error instanceof FieldError) invalid(error.field, error.message);
@@ -122,7 +122,7 @@ export function ContactForm({ entryPoint = "home", locale = "en" }: { entryPoint
         <span id={`${fieldId("consent")}-error`} className="field-error">{errors.consent}</span>
       </fieldset>
       {state !== "sent" && <button className="button" type="submit" disabled={state === "sending"}>
-        {state === "sending" ? t.sending : state === "uncertain" ? t.retry : legal?.submit ?? t.submit}<Icon />
+        {state === "sending" ? t.sending : state === "uncertain" ? t.retry : copy.submit ?? t.submit}<Icon />
       </button>}
       <p role="status" aria-live="polite" className={`form-status ${state === "error" || state === "uncertain" ? "form-error" : "form-success"}`}>{message}</p>
       {state === "sent" && <button className="text-link" type="button" onClick={() => {

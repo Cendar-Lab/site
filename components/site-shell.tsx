@@ -20,7 +20,7 @@ export function SiteShell({ lang, children }: Readonly<{ lang: "en" | "pt-BR"; c
       publisher: { "@id": `${siteUrl}/#organization` } },
   ] };
   return <html lang={lang} data-scroll-behavior="smooth"><body>
-    <a className="skip-link" href="#main">Skip to content</a>
+    <a className="skip-link" href="#main">{lang === "pt-BR" ? "Ir para o conteúdo" : "Skip to content"}</a>
     {children}
     <Interaction paths={sitemap().map(page => new URL(page.url).pathname)} />
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />

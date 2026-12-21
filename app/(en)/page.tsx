@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 const datasetIcons = ["codigo", "busca", "ia"];
 const tones = { emerald: s.badgeEmerald, indigo: s.badgeIndigo, amber: s.badgeAmber };
 
-const featuredSlugs = ["how-to-evaluate-hugging-face-models", "local-vs-cloud-llm-inference-economics", "what-is-an-ai-agent-harness"];
+const featuredSlugs = ["measuring-legal-citation-hallucination-portuguese", "brazilian-legal-data-official-sources", "brazil-constitution-1988-lean-dataset"];
 
 export default function Home() {
   const featuredNotes = featuredSlugs.flatMap(slug => listedArticles.filter(article => article.slug === slug));

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { publicStyles as s } from "@/components/public-site";
 import { PtHeader, PtFooter, PtInquiry } from "@/components/public-site-pt";
+import { aiTestPath } from "@/lib/legal-benchmark-pt";
 import { siteUrl } from "@/lib/profile";
 import { breadcrumbs, jsonLd } from "@/lib/schema";
 import d from "../(en)/datasets/datasets.module.css";
@@ -56,6 +57,7 @@ export default function PtHome() {
         <div className={s.sectionIntro}><p className={s.eyebrow}>O QUE JÁ FIZEMOS</p><h2 id="prova-heading">Lei brasileira em código conferido.</h2>
           <ul className={d.list}>{proof.map(([name, body]) => <li key={name}><strong>{name}:</strong> {body}</li>)}</ul>
           <p>Os dois conjuntos são abertos, com licença MIT, no <a className={d.inline} href="https://github.com/Cendar-Lab">GitHub da Cendar Lab</a>.</p>
+          <p><Link className={d.inline} href={aiTestPath}>Também testamos 4 IAs na lei brasileira</Link>: nenhuma passou de 65%.</p>
         </div>
       </section>
 

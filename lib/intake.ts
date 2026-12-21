@@ -3,12 +3,12 @@ export const consentVersion = "project-inquiry-2026-09-14";
 export const budgetRanges = ["", "under-3000", "3000-10000", "over-10000", "not-sure"] as const;
 export function sourceCategory(value: unknown) {
   const source = typeof value === "string" ? value.toLowerCase() : "";
-  return ["linkedin", "github", "base", "direct", "google", "meta", "instagram", "facebook"].includes(source) ? source : "other";
+  return ["linkedin", "github", "base", "direct", "google", "meta", "instagram", "facebook", "imprensa", "email"].includes(source) ? source : "other";
 }
 export type Lead = {
   name: string; email: string; phone: string; company: string; role: string; message: string;
   companyWebsite: string; tools: string; timeline: string; budgetRange: string;
-  source: string; consent: true; consentVersion: string; entryPoint?: "home" | "workflow" | "blog" | "pt" | "legal";
+  source: string; consent: true; consentVersion: string; entryPoint?: "home" | "workflow" | "blog" | "pt" | "legal" | "teste";
 };
 export class FieldError extends Error {
   constructor(public field: string, message: string) { super(message); }
@@ -43,7 +43,7 @@ export function parseLead(value: unknown): Lead {
     source: sourceCategory(v.source), consent: true, consentVersion,
   };
   if (v.entryPoint !== undefined) {
-    if (!["home", "workflow", "blog", "pt", "legal"].includes(String(v.entryPoint))) throw new Error("Invalid entry point");
+    if (!["home", "workflow", "blog", "pt", "legal", "teste"].includes(String(v.entryPoint))) throw new Error("Invalid entry point");
     lead.entryPoint = v.entryPoint as Lead["entryPoint"];
   }
   if (!lead.name || lead.name.length > 100) throw new FieldError("name", "Enter your name (up to 100 characters).");

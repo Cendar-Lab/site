@@ -27,7 +27,7 @@ describe("technical SEO contracts", () => {
     expect(urls).toContain(`${siteUrl}/tools/inference-calculator`);
     expect(urls).toContain(`${siteUrl}/datasets`);
     expect(urls).toContain(`${siteUrl}/agents`);
-    for (const path of ["/pt", "/pt/agentes/juridico", "/pt/agentes/setor-publico", "/pt/dados-juridicos", "/datasets/brazilian-legal-data", "/blog/brazilian-legal-data-official-sources"]) expect(urls).toContain(`${siteUrl}${path}`);
+    for (const path of ["/pt", "/pt/teste-ia-juridica", "/pt/agentes/juridico", "/pt/agentes/setor-publico", "/pt/dados-juridicos", "/datasets/brazilian-legal-data", "/blog/brazilian-legal-data-official-sources"]) expect(urls).toContain(`${siteUrl}${path}`);
     for (const dataset of openDatasets) {
       const entry = entries.find(e => e.url === `${siteUrl}/datasets/${dataset.slug}`);
       expect(entry?.lastModified).toBe(dataset.measuredAt);

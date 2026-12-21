@@ -1,0 +1,17 @@
+/* Placar: uma medida só (acerto geral), por isso uma cor só e o valor escrito em cada linha. */
+.placar { margin: 0; min-width: 0; padding: 32px; background: var(--color-surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--soft-shadow); }
+.placar figcaption strong { display: block; font: 400 clamp(26px, 2.6vw, 32px)/1.15 Georgia, serif; letter-spacing: -.8px; color: var(--color-ink); }
+.placar figcaption span { display: block; margin-top: 8px; font-size: 13px; line-height: 1.6; color: var(--color-muted); }
+.placar ol { display: grid; gap: 20px; list-style: none; margin: 28px 0 0; padding: 0; }
+.placar li { display: grid; grid-template-columns: 1fr auto; gap: 8px 16px; font-size: 15px; font-weight: 600; line-height: 1.4; }
+.valor { font-variant-numeric: tabular-nums; }
+.trilho { grid-column: 1 / -1; height: 14px; background: var(--color-sage); border-radius: 0 4px 4px 0; }
+.trilho > span { display: block; height: 100%; background: var(--color-accent); border-radius: 0 4px 4px 0; }
+.porArea { margin-top: 32px; }
+.nota { margin-top: 24px; }
+@media (max-width: 600px) {
+  .placar { padding: 24px 20px; }
+  /* As quatro colunas cabem no celular, sem esconder os temas do STJ atrás da rolagem. */
+  .porArea details table { min-width: 0; font-size: 14px; }
+  .porArea details th, .porArea details td { padding-inline: 8px; }
+}

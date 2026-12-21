@@ -40,6 +40,7 @@ export const legalDataEn: Copy = {
     ["Open sample", "A slice of each layer on Hugging Face, so you can test the format and the checkers before buying."],
     ["Full set", "JSONL or Parquet files, or API access, under a commercial license. Priced per layer and volume, sent with the sample."],
     ["Custom slice", "A legal area, court or task you need, built from the same sources and schema."],
+    ["Private evaluation", "New items, never published, run on your product and on four frontier models. You get accuracy by error type, side by side."],
   ],
   faq: [
     ["How is this different from existing Brazilian legal corpora?", "Large raw corpora already exist, mostly text without labels. This set adds the answer and its source, so you can train and grade against it. In our v0.1 benchmark of 240 verifiable checks across CF/88 and STJ CC BY data, four frontier models scored between 32.1% and 64.6% overall accuracy and missed up to 93.3% of active or cancelled STJ precedent status checks."],
@@ -78,6 +79,7 @@ export const legalDataPt: Copy = {
     ["Amostra aberta", "Um recorte de cada camada no Hugging Face, para testar o formato e os conferidores antes de comprar."],
     ["Base completa", "Arquivos JSONL ou Parquet, ou acesso por API, com licença comercial. Preço por camada e volume, enviado com a amostra."],
     ["Recorte sob medida", "A área, o tribunal ou a tarefa que você precisa, com as mesmas fontes e o mesmo esquema."],
+    ["Avaliação privada", "Itens novos, nunca publicados, rodados no seu produto e em quatro modelos de ponta. Você recebe o acerto por tipo de erro, lado a lado."],
   ],
   faq: [
     ["O que muda em relação aos corpora jurídicos que já existem?", "Já existem corpora grandes de texto, quase sempre sem rótulo. Esta base traz a resposta e a fonte dela, para treinar e avaliar contra elas. No benchmark v0.1 com 240 checagens verificáveis na CF/88 e no STJ (CC BY), quatro modelos de fronteira acertaram entre 32,1% e 64,6% no geral e erraram até 93,3% na situação vigente ou cancelada de temas do STJ."],

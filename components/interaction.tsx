@@ -2,7 +2,8 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { events, sourceCategory } from "@/lib/intake";
+import { events } from "@/lib/intake";
+import { visitSource } from "@/lib/visit-source";
 import { analyticsConsentKey as key, gaMeasurementId, googleEvent, sendGoogleAnalytics, suspendGoogleAnalytics } from "@/lib/google-analytics";
 let sessionChoice: "yes" | "no" | undefined;
 function consent() { if (sessionChoice) return sessionChoice === "yes"; try { return localStorage.getItem(key) === "yes"; } catch { return false; } }
@@ -18,8 +19,8 @@ export function track(event: string, project?: string) {
   // First-party, allowlisted aggregate events only. No URL, lead ID, free-text UTM or PII.
   void fetch("/api/events", { method: "POST", headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ event, project: ["atlas", "logos", "gateway", "artemis", "arquimedes"].includes(project || "") ? project : undefined,
-      source: sourceCategory(new URLSearchParams(location.search).get("utm_source") || "direct"), consent: true }), keepalive: true }).catch(() => {});
-  const google = googleEvent(event, location.pathname, publicPaths, new URLSearchParams(location.search).get("utm_source") || "direct");
+      source: visitSource(), consent: true }), keepalive: true }).catch(() => {});
+  const google = googleEvent(event, location.pathname, publicPaths, visitSource());
   if (google) sendGoogleAnalytics(google);
 }
 export function Interaction({ paths }: { paths: readonly string[] }) {
@@ -30,6 +31,7 @@ export function Interaction({ paths }: { paths: readonly string[] }) {
   const trigger = useRef<HTMLElement | null>(null);
   useEffect(() => {
     publicPaths = paths;
+    visitSource();
     // oxlint-disable-next-line react/set-state-in-effect -- o efeito sincroniza o aviso com a rota e com o localStorage (sistemas externos), e roda uma vez por navegação
     if (!paths.includes(pathname)) { setShow(false); lastPageView = undefined; suspendGoogleAnalytics(); return; }
     try { if (localStorage.getItem(key) === null) setShow(true); } catch { setShow(true); }

@@ -1,7 +1,7 @@
 // Presentation copy only.
-export type InquiryEntryPoint = "home" | "blog" | "pt" | "legal";
+export type InquiryEntryPoint = "home" | "blog" | "pt" | "legal" | "teste";
 export type Locale = "en" | "pt";
-export type InquiryCopy = { label: string; help: string; example: string };
+export type InquiryCopy = { label: string; help: string; example: string; submit?: string; messageError?: string };
 
 export const inquiryCopy: InquiryCopy = {
   label: "Which data or agent do you need?",
@@ -51,8 +51,17 @@ export const formCopy = {
   },
 } as const;
 
-/** Dataset jurídico: a pergunta e o botão mudam; o resto do formulário é o mesmo. */
-export const legalInquiryCopy: Record<Locale, InquiryCopy & { submit: string; messageError?: string }> = {
+/** Teste de IA jurídica: a conversa começa pela IA que o escritório já usa. */
+const aiTestInquiryCopy: InquiryCopy = {
+  label: "Que IA vocês usam, e para quê?",
+  help: "Diga a ferramenta, a área e um exemplo de tarefa. Não envie senhas nem documentos de clientes.",
+  example: "“Somos 22 advogados, área trabalhista. Usamos o ChatGPT para resumir processos e queremos saber quanto ele erra.”",
+  submit: "Pedir o teste",
+  messageError: "Conte que IA vocês usam e para quê (10 a 3.000 caracteres).",
+};
+
+/** Dataset jurídico. */
+const legalInquiryCopy: Record<Locale, InquiryCopy> = {
   en: {
     label: "Which legal task are you training or evaluating?",
     help: "Share the layer (Constitution, precedents or decisions), the task, the training stage and the rough volume. Do not send credentials or private data.",
@@ -67,3 +76,10 @@ export const legalInquiryCopy: Record<Locale, InquiryCopy & { submit: string; me
     messageError: "Descreva a tarefa jurídica (10 a 3.000 caracteres).",
   },
 };
+
+/** A pergunta, o exemplo e o botão mudam por página; o resto do formulário é o mesmo. */
+export function inquiryCopyFor(entryPoint: InquiryEntryPoint, locale: Locale): InquiryCopy {
+  if (entryPoint === "legal") return legalInquiryCopy[locale];
+  if (entryPoint === "teste") return aiTestInquiryCopy;
+  return locale === "pt" ? inquiryCopyPt : inquiryCopy;
+}

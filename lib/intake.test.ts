@@ -7,6 +7,7 @@ test("entry point is allowlisted and legacy payloads keep their original shape",
   expect(parseLead({...valid,entryPoint:"blog"}).entryPoint).toBe("blog");
   expect(parseLead({...valid,entryPoint:"pt"}).entryPoint).toBe("pt");
   expect(parseLead({...valid,entryPoint:"legal"}).entryPoint).toBe("legal");
+  expect(parseLead({...valid,entryPoint:"teste"}).entryPoint).toBe("teste");
   expect(parseLead(valid)).not.toHaveProperty("entryPoint");
   expect(()=>parseLead({...valid,entryPoint:"person@example.com"})).toThrow();
 });
@@ -29,6 +30,7 @@ test("invalid website schemes, oversized fields and unrecognized budgets are rej
 });
 test("google and meta remain broad categories, never raw UTM values",()=>{
   expect(sourceCategory("Google")).toBe("google");expect(sourceCategory("Meta")).toBe("meta");
+  expect(sourceCategory("imprensa")).toBe("imprensa");expect(sourceCategory("email")).toBe("email");
   expect(sourceCategory("person@example.com")).toBe("other");
   expect(parseEvent({event:"form_start",consent:true,source:"direct"}).event).toBe("form_start");
 });

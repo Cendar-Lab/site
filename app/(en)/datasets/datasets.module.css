@@ -1,4 +1,6 @@
 .page { max-width: 860px; padding-block: clamp(40px, 6vw, 72px) 0; }
+/* No topo da página vem uma seção com linha divisória logo abaixo: sem este respiro, o texto encosta nela. */
+header.page { padding-bottom: clamp(32px, 5vw, 56px); }
 .page h1 { font: 400 clamp(2.1rem, 4.2vw, 3.4rem)/1.08 Georgia, serif; letter-spacing: -0.04em; margin-block: 18px 20px; text-wrap: balance; }
 .page h2 { font: 400 clamp(24px, 3vw, 32px)/1.2 Georgia, serif; letter-spacing: -0.8px; margin-block: 48px 16px; }
 .lede { font-size: 18px; max-width: 62ch; }

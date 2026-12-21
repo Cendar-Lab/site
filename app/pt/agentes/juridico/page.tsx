@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { publicStyles as s } from "@/components/public-site";
 import { PtHeader, PtFooter, PtInquiry } from "@/components/public-site-pt";
+import { aiTestPath, aiTestQuestions, aiTestResults } from "@/lib/legal-benchmark-pt";
 import { siteUrl } from "@/lib/profile";
 import { breadcrumbs, jsonLd } from "@/lib/schema";
 import { ptMethod, ptSteps } from "@/lib/pt-offer";
@@ -65,9 +66,9 @@ export default function JuridicoPage() {
       </section>
 
       <section id="prova" className={s.section} aria-labelledby="prova-heading">
-        <div className={s.sectionIntro}><p className={s.eyebrow}>A BASE DO MÉTODO</p><h2 id="prova-heading">A Constituição em código que o computador confere.</h2>
-          <p>Formalizamos a Constituição de 1988 em Lean 4: 390 teoremas conferidos pelo computador, cada um ligado ao texto oficial. É o mesmo cuidado com a fonte que levamos para o seu escritório.</p>
-          <p><Link className={d.inline} href="/datasets/brazil-constitution-1988-lean" hrefLang="en">Ver o dataset (em inglês)</Link></p>
+        <div className={s.sectionIntro}><p className={s.eyebrow}>POR QUE MEDIR ANTES</p><h2 id="prova-heading">Sozinha, a IA erra o precedente.</h2>
+          <p>Testamos quatro modelos de ponta em {aiTestQuestions} perguntas sobre a Constituição e o STJ. Nos temas do STJ, o melhor acertou {aiTestResults[0].precedents}. Por isso o agente responde com o trecho na mão, e o acerto é medido em casos do escritório antes de entrar em uso.</p>
+          <p><Link className={d.inline} href={aiTestPath}>Ver onde cada IA errou</Link></p>
         </div>
       </section>
 

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ContactForm } from "./contact-form";
 import { Icon } from "./icon";
 import { profile } from "@/lib/profile";
-import { inquiryCopy as copy, legalInquiryCopy, type InquiryEntryPoint } from "@/lib/inquiry-copy";
+import { inquiryCopyFor, type InquiryEntryPoint } from "@/lib/inquiry-copy";
 import styles from "./public-site.module.css";
 
 export { styles as publicStyles };
@@ -52,7 +52,7 @@ export function ProjectInquiry({ entryPoint = "home", headline, intro }: { entry
   return <section id="contact" className={`${styles.section} ${styles.inquiry}`}>
     <div className={styles.inquiryIntro}><p className={styles.eyebrow}>START WITH YOUR DOMAIN</p><h2 id="inquiry-heading">{headline ?? "Which domain do you need data for?"}</h2>
       <p>{intro ?? "Tell us the domain, the training stage and the volume you need. We reply with questions and a sample."}</p>
-      <div className={styles.inquiryExample}><span>A USEFUL FIRST MESSAGE</span><p>{(entryPoint === "legal" ? legalInquiryCopy.en : copy).example}</p></div>
+      <div className={styles.inquiryExample}><span>A USEFUL FIRST MESSAGE</span><p>{inquiryCopyFor(entryPoint, "en").example}</p></div>
       <div className={styles.nextStep}><Icon name="mail" /><p><strong>What happens after you send it?</strong>We review your description and reply with questions about your project. No calendar booking or newsletter signup.</p></div>
     </div>
     <div id="project-inquiry" className={styles.formPanel} aria-labelledby="inquiry-heading"><div className={styles.formHeading}><h3>Your project, in a few sentences.</h3><p>No technical brief needed to start.</p></div><ContactForm entryPoint={entryPoint} /></div>

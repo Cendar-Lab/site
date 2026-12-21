@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { blogArticles, listedArticles } from "../lib/blog";
+import { blogSeo } from "../lib/seo-meta";
 
 test("blog discovers reviewed guides with route-specific metadata and no unsupported results", async ({ page, request, baseURL }) => {
   // This inventory visits every article; keep each locator's normal assertion timeout.
@@ -11,7 +12,7 @@ test("blog discovers reviewed guides with route-specific metadata and no unsuppo
     const url = `/blog/${article.slug}`;
     await page.goto(url);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(article.title);
-    await expect(page).toHaveTitle(`${article.title} | Cendar Lab`);
+    await expect(page).toHaveTitle(`${blogSeo[article.slug]?.title ?? article.title} | Cendar Lab`);
     await expect(page.getByRole("navigation", { name: "In this guide" })).toBeVisible();
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `${baseURL}${url}`);
     await expect(page.locator("main")).not.toContainText(/391%|98% open|Zero scheduling errors|\$15,480|Deploy for Your Business in 48h/);
