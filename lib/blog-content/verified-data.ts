@@ -15,7 +15,7 @@ export const verifiableRewardsGuide: BlogArticle = {
   slug: "verifiable-rewards-lean-proofs",
   title: "Verifiable Rewards from Lean Proofs: RL Data a Kernel Can Check",
   summary: "Why a Lean proof makes a strong reward signal for reinforcement learning, what the kernel does not check, and how to build the reward without letting a model game it.",
-  category: "Training data", publishedAt: date, updatedAt: date,
+  category: "Training data", publishedAt: date, updatedAt: "2026-12-22",
   disclaimer: "Method note by Cendar Lab, the author of the three datasets described here. It cites the published RLVR and DeepSeek-Prover-V2 papers; it does not report a training run on these datasets.",
   relatedSlugs: ["brazil-constitution-1988-lean-dataset", "brazil-election-2026-lean-dataset", "how-to-evaluate-hugging-face-models"],
   sources: [tulu, prover, leanValidate, leanAxioms, cf88, elections, obm],
@@ -46,10 +46,10 @@ export const verifiableRewardsGuide: BlogArticle = {
     ], sourceIds: ["cf88-repo"] },
     { heading: "What the three datasets contain", paragraphs: [
       "All three are MIT-licensed, pinned to Lean v4.36.0 and contain no sorry. The counts come from each repository's README and from the extracted rows.",
-    ], table: { caption: "Open Lean datasets by Cendar Lab, counted on December 15, 2026.", headers: ["Dataset", "Rows", "Theorems", "Rows with a Portuguese docstring"], rows: [
-      ["Brazil's 1988 Constitution", "1,137 declarations", "390", "710"],
+    ], table: { caption: "Open Lean datasets by Cendar Lab, counted on December 22, 2026.", headers: ["Dataset", "Rows", "Theorems", "Rows with a Portuguese docstring"], rows: [
+      ["Brazil's 1988 Constitution", "1,128 declarations", "393", "713"],
       ["Brazil's 2026 election", "169 declarations", "128", "49"],
-      ["Brazilian olympiad problems", "10 problems", "10 (1 partial)", "10, with a proof sketch"],
+      ["Brazilian olympiad problems", "73 declarations from 14 problems", "57", "20"],
     ] }, sourceIds: ["cf88-repo", "elections-repo", "obm-repo"] },
     { heading: "A reward checklist", paragraphs: [
       "Most failures in RL on proofs come from the harness around the kernel, not from the kernel. Check these before the first training step.",
@@ -66,19 +66,19 @@ export const verifiableRewardsGuide: BlogArticle = {
 export const constitutionDatasetGuide: BlogArticle = {
   slug: "brazil-constitution-1988-lean-dataset",
   title: "Brazil's 1988 Constitution in Lean 4: Inside a Formal Legal Dataset",
-  summary: "What 390 theorems and 568 definitions on Brazil's Constitution look like, what the coverage numbers measure, and where the legal reading still needs review.",
-  category: "Training data", publishedAt: date, updatedAt: date,
-  disclaimer: "Written by Cendar Lab, the author of the repository. Figures come from its README, measured December 11, 2026. The formalization is a declared model of the text, not legal advice, and has not had an independent legal audit.",
+  summary: "What 393 theorems and 568 definitions on Brazil's Constitution look like, what the coverage numbers measure, and where the legal reading still needs review.",
+  category: "Training data", publishedAt: date, updatedAt: "2026-12-22",
+  disclaimer: "Written by Cendar Lab, the author of the repository. Figures come from its README, measured December 22, 2026. The formalization is a declared model of the text, not legal advice, and has not had an independent legal audit.",
   relatedSlugs: ["verifiable-rewards-lean-proofs", "brazil-election-2026-lean-dataset", "hybrid-search-pgvector-bm25-reciprocal-rank-fusion"],
   sources: [cf88, leanValidate],
   takeaways: [
     "The repository covers the Constitution up to Amendment 142 (December 3, 2026), anchored to official texts locked by SHA-256.",
     "Every one of the 278 permanent articles and 150 transitional articles is tagged. Tags measure reach, not the fidelity of each provision.",
-    "710 declarations pair a Portuguese explanation, usually citing the article, with a Lean statement: material for legal reasoning, retrieval and autoformalization in Portuguese.",
+    "713 declarations pair a Portuguese explanation, usually citing the article, with a Lean statement: material for legal reasoning, retrieval and autoformalization in Portuguese.",
   ],
   sections: [
     { heading: "What is in it", paragraphs: [
-      "The repository formalizes the content of Brazil's 1988 Federal Constitution: definitions, theorems with proofs, and conjectures whose status the kernel checks. It holds 390 theorems, 568 definitions and 167 types. Of the theorems, 203 are general statements with quantifiers and 187 are closed checks on fixed values.",
+      "The repository formalizes the content of Brazil's 1988 Federal Constitution: definitions, theorems with proofs, and conjectures whose status the kernel checks. It holds 393 theorems, 568 definitions and 167 types. Of the theorems, 206 are general statements with quantifiers and 187 are closed checks on fixed values.",
       "It also keeps the official sources. The 1988 original and the current text up to Amendment 142 are stored as snapshots with SHA-256 hashes, and a list of the Constitution's 3,498 provisions carries LexML identifiers. Continuous integration checks that every cited provision exists.",
     ], sourceIds: ["cf88-repo"] },
     { heading: "One example, end to end", paragraphs: [
@@ -90,7 +90,7 @@ export const constitutionDatasetGuide: BlogArticle = {
       "Depth is measured provision by provision where the work is finished. In the legislative process articles, 59 to 69, 58 of the 81 provisions in force have a theorem and the other 23 have a definition. None is left without a declaration, and CI fails if one loses its definition.",
     ], sourceIds: ["cf88-repo"] },
     { heading: "Conjectures, not only proofs", paragraphs: [
-      "The repository also records 10 conjectures about the text, with a status the kernel checks: 3 proved, 6 refuted and 1 open. A refuted conjecture is a claim that sounds right about the Constitution and is false under the model. Those are useful hard negatives for a model that reasons about law.",
+      "The repository also records 10 conjectures about the text, with a status the kernel checks: 4 proved and 6 refuted. A refuted conjecture is a claim that sounds right about the Constitution and is false under the model. Those are useful hard negatives for a model that reasons about law.",
     ], sourceIds: ["cf88-repo"] },
     { heading: "What it is useful for", paragraphs: [
       "Portuguese legal data with an answer a machine can check is scarce. This dataset gives three things that are hard to collect otherwise.",

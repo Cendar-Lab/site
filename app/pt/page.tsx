@@ -24,7 +24,7 @@ const offers: { href: string; name: string; body: string; lang?: string }[] = [
 ];
 
 const proof: [string, string][] = [
-  ["Constituição de 1988", "390 teoremas conferidos pelo computador, ligados ao texto oficial"],
+  ["Constituição de 1988", "393 teoremas conferidos pelo computador, ligados ao texto oficial"],
   ["Eleição de 2026", "128 teoremas sobre a apuração em 27 estados, com dados abertos do TSE"],
 ];
 

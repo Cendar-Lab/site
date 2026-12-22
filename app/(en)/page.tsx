@@ -40,7 +40,7 @@ export default function Home() {
             </a>
             <Link className={s.secondary} href="/datasets/brazilian-legal-data">See the legal dataset</Link>
           </div>
-          <p className={s.caption}>Open today: the 1988 Constitution in Lean 4, 390 theorems checked by the kernel.</p>
+          <p className={s.caption}>Open today: the 1988 Constitution in Lean 4, 393 theorems checked by the kernel.</p>
         </div>
         <aside className={s.heroNote}>
           {/* oxlint-disable-next-line next/no-img-element -- arte estática já em webp, no tamanho final; next/image mudaria o markup e o LCP medido */}
