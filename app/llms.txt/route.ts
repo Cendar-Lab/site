@@ -24,6 +24,7 @@ export function GET() {
     `- [Domain agents](${siteUrl}/agents): How we build agents that stay inside one domain.`,
     `- [Field notes](${siteUrl}/blog): Educational guides and their sources.`,
     `- [Inference calculator](${siteUrl}/tools/inference-calculator): Compare a managed model API with dedicated inference.`,
+    `- [Games](${siteUrl}/games): Sentinela de Pindorama, a free browser tower defense set in Brazil, and Pindorama, an RPG with an AI game master (Portuguese page: ${siteUrl}/pt/jogos).`,
     `- [Em português](${siteUrl}/pt): Domain agents for Brazilian law firms (${siteUrl}/pt/agentes/juridico) and public tenders (${siteUrl}/pt/agentes/setor-publico), in Portuguese.`,
     "",
     "## Field notes",

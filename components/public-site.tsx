@@ -19,7 +19,7 @@ export function PublicFooter() {
   return <footer className={styles.footer}>
     <div><strong>Cendar Lab<span aria-hidden="true">.</span></strong><p>Remote delivery from Brazil</p></div>
     <div className={styles.footerLinks}>
-      <Link href="/datasets">Datasets</Link><Link href="/agents">Domain agents</Link><Link href="/tools/inference-calculator">Inference Calculator</Link><Link href="/blog">Field notes</Link><a href={orgGithub}>GitHub</a><a href={orgLinkedin} data-track="linkedin_click">LinkedIn</a><Link href="/resume">Marketing director’s background</Link>
+      <Link href="/datasets">Datasets</Link><Link href="/agents">Domain agents</Link><Link href="/tools/inference-calculator">Inference Calculator</Link><Link href="/blog">Field notes</Link><Link href="/games">Games</Link><a href={orgGithub}>GitHub</a><a href={orgLinkedin} data-track="linkedin_click">LinkedIn</a><Link href="/resume">Marketing director’s background</Link>
       <Link href="/privacy">Privacy notice</Link><button type="button" data-privacy-settings>Analytics preferences</button>
     </div>
   </footer>;

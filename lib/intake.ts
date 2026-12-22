@@ -1,4 +1,4 @@
-export const events = ["page_view", "work_open", "project_open", "resume_view", "resume_download", "github_click", "linkedin_click", "email_click", "contact_open", "form_start", "lead_sent"] as const;
+export const events = ["page_view", "work_open", "project_open", "resume_view", "resume_download", "github_click", "linkedin_click", "email_click", "contact_open", "form_start", "lead_sent", "game_open"] as const;
 export const consentVersion = "project-inquiry-2026-09-14";
 export const budgetRanges = ["", "under-3000", "3000-10000", "over-10000", "not-sure"] as const;
 export function sourceCategory(value: unknown) {

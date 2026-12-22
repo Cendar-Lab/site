@@ -13,8 +13,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "" }, { path: "/datasets" }, { path: "/datasets/brazilian-legal-data" }, { path: "/agents" },
     ...openDatasets.map(dataset => ({ path: `/datasets/${dataset.slug}`, lastModified: dataset.measuredAt })),
     { path: "/blog" }, { path: "/resume" }, { path: "/privacy" },
-    { path: "/tools/inference-calculator" },
-    { path: "/pt" }, { path: "/pt/teste-ia-juridica" }, { path: "/pt/dados-juridicos" }, { path: "/pt/agentes/juridico" }, { path: "/pt/agentes/setor-publico" },
+    { path: "/tools/inference-calculator" }, { path: "/games" },
+    { path: "/pt" }, { path: "/pt/teste-ia-juridica" }, { path: "/pt/dados-juridicos" }, { path: "/pt/agentes/juridico" }, { path: "/pt/agentes/setor-publico" }, { path: "/pt/jogos" },
     ...listedArticles.map(article => ({ path: `/blog/${article.slug}`, lastModified: article.updatedAt })),
   ];
   return entries.map(({ path, lastModified }) => ({
