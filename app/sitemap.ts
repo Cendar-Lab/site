@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { siteUrl } from "@/lib/profile";
 import { listedArticles } from "@/lib/blog";
+import { ptArticles } from "@/lib/blog-pt";
 import { openDatasets } from "@/lib/datasets";
 
 type Entry = { path: string; lastModified?: string };
@@ -14,7 +15,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...openDatasets.map(dataset => ({ path: `/datasets/${dataset.slug}`, lastModified: dataset.measuredAt })),
     { path: "/blog" }, { path: "/resume" }, { path: "/privacy" },
     { path: "/tools/inference-calculator" }, { path: "/games" },
-    { path: "/pt" }, { path: "/pt/teste-ia-juridica" }, { path: "/pt/dados-juridicos" }, { path: "/pt/agentes/juridico" }, { path: "/pt/agentes/setor-publico" }, { path: "/pt/jogos" },
+    { path: "/pt" }, { path: "/pt/teste-ia-juridica" }, { path: "/pt/dados-juridicos" }, { path: "/pt/agentes/juridico" }, { path: "/pt/agentes/setor-publico" }, { path: "/pt/jogos" }, { path: "/pt/blog" },
+    ...ptArticles.map(article => ({ path: `/pt/blog/${article.slug}`, lastModified: article.updatedAt })),
     ...listedArticles.map(article => ({ path: `/blog/${article.slug}`, lastModified: article.updatedAt })),
   ];
   return entries.map(({ path, lastModified }) => ({

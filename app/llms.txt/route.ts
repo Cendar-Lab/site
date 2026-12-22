@@ -1,5 +1,6 @@
 import { listedArticles } from "@/lib/blog";
 import { siteUrl } from "@/lib/profile";
+import { ptArticles } from "@/lib/blog-pt";
 import { openDatasets, githubUrl } from "@/lib/datasets";
 
 export const dynamic = "force-static";
@@ -29,6 +30,9 @@ export function GET() {
     "",
     "## Field notes",
     ...listedArticles.map(article => `- [${article.title}](${siteUrl}/blog/${article.slug}): ${article.summary}`),
+    "",
+    "## Blog em português",
+    ...ptArticles.map(article => `- [${article.title}](${siteUrl}/pt/blog/${article.slug}): ${article.summary}`),
     "",
     "## Context and contact",
     `- [Sample request](${siteUrl}/#project-inquiry): Describe the domain, language, training stage and volume. No passwords, API keys, private documents or sensitive personal information.`,

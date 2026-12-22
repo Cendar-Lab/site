@@ -5,6 +5,7 @@ const pages: { path: string; h1: string; label?: string }[] = [
   { path: "/pt/teste-ia-juridica", h1: "Testamos 4 IAs na lei brasileira.", label: "Que IA vocês usam, e para quê?" },
   { path: "/pt/agentes/juridico", h1: "Agente de IA que cita a fonte em cada resposta." },
   { path: "/pt/agentes/setor-publico", h1: "Análise de edital com cada exigência ligada ao item." },
+  { path: "/pt/blog/como-impedir-ia-de-inventar-jurisprudencia", h1: "Como impedir a IA de inventar jurisprudência", label: "Que IA vocês usam, e para quê?" },
 ];
 
 test("páginas em português: idioma, título, canônica e sem rolagem lateral", async ({ page, baseURL }) => {

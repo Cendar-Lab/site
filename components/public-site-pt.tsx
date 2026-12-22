@@ -20,7 +20,7 @@ export function PtFooter() {
     <div><strong>Cendar Lab<span aria-hidden="true">.</span></strong><p>Rio de Janeiro</p></div>
     <div className={styles.footerLinks}>
       <Link href={aiTestPath}>Teste das IAs</Link><Link href="/pt/dados-juridicos">Dataset jurídico</Link><Link href="/pt/agentes/juridico">Agentes para escritórios</Link><Link href="/pt/agentes/setor-publico">Análise de edital</Link>
-      <Link href="/datasets" hrefLang="en">Datasets (EN)</Link><Link href="/blog" hrefLang="en">Blog (EN)</Link><Link href="/pt/jogos">Jogos</Link>
+      <Link href="/datasets" hrefLang="en">Datasets (EN)</Link><Link href="/pt/blog">Blog</Link><Link href="/blog" hrefLang="en">Blog (EN)</Link><Link href="/pt/jogos">Jogos</Link>
       <a href={orgLinkedin} data-track="linkedin_click">LinkedIn</a><Link href="/resume">Quem atende</Link>
       <Link href="/privacy">Privacidade (EN)</Link><button type="button" data-privacy-settings>Preferências de medição</button>
     </div>
