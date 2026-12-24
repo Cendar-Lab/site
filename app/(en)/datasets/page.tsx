@@ -5,13 +5,14 @@ import { openDatasets, datasetUses } from "@/lib/datasets";
 import { siteUrl } from "@/lib/profile";
 import { breadcrumbs, jsonLd } from "@/lib/schema";
 import d from "./datasets.module.css";
+import { socialImages } from "@/lib/root-metadata";
 
 const title = "Verified Datasets for LLM Training and RAG";
 const description = "Open and custom domain datasets in Portuguese, with sources, licenses and machine-checked answers. Legal, electoral and math data formalized in Lean 4.";
 
 export const metadata: Metadata = {
   title, description, alternates: { canonical: "/datasets" },
-  openGraph: { title: `${title} | Cendar Lab`, description, url: "/datasets" },
+  openGraph: { title: `${title} | Cendar Lab`, description, url: "/datasets", images: socialImages },
   twitter: { card: "summary_large_image", title: `${title} | Cendar Lab`, description },
 };
 

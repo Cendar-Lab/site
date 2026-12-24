@@ -5,15 +5,16 @@ import { PublicHeader, PublicFooter, ProjectInquiry, FounderNote, publicStyles a
 import { listedArticles, readingMinutes } from "@/lib/blog";
 import { siteUrl } from "@/lib/profile";
 import { openDatasets, datasetUses as uses } from "@/lib/datasets";
+import { socialImages } from "@/lib/root-metadata";
 
 const title = "Brazilian Legal Training Data & AI Agents | Cendar Lab";
-const description = "Brazilian legal datasets you can verify: the 1988 Constitution in Lean 4, precedents, court decisions, each answer tied to its source, for training and RAG.";
+const description = "Brazilian legal datasets you can verify: the 1988 Constitution in Lean 4 and STJ precedents, each answer tied to its source, for training and RAG.";
 
 export const metadata: Metadata = {
   title: { absolute: title },
   description,
   alternates: { canonical: siteUrl, languages: { en: "/", "pt-BR": "/pt", "x-default": "/" } },
-  openGraph: { title, description, url: siteUrl, siteName: "Cendar Lab", locale: "en_US", type: "website" },
+  openGraph: { title, description, url: siteUrl, siteName: "Cendar Lab", locale: "en_US", type: "website", images: socialImages },
   twitter: { card: "summary_large_image", title, description },
 };
 
@@ -32,7 +33,7 @@ export default function Home() {
           <p className={s.eyebrow}>BRAZILIAN LEGAL DATA AND AGENTS</p>
           <h1>Brazilian law, <em>as data you can verify.</em></h1>
           <p className={s.heroDescription}>
-            Datasets built from Brazil’s Constitution, binding precedents and court decisions, with every answer tied to the article, thesis or ruling it came from. For pre-training, post-training, RL and RAG, and for the legal agents that use them.
+            Datasets built from Brazil’s Constitution and STJ precedents, with every answer tied to the article or thesis it came from. For pre-training, post-training, RL and RAG, and for the legal agents that use them.
           </p>
           <div className={s.actions}>
             <a className="button" href="#project-inquiry" data-track="contact_open">

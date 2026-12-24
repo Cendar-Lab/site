@@ -20,7 +20,7 @@ export function GET() {
     "",
     "## Start here",
     `- [Cendar Lab](${siteUrl}/): Datasets, domain agents and sample requests.`,
-    `- [Brazilian legal dataset](${siteUrl}/datasets/brazilian-legal-data): Constitution by amendment, STJ binding precedents and STJ decisions in v1 (STF planned for v1.1), with checkable answers and official sources; commercial license (Portuguese page: ${siteUrl}/pt/dados-juridicos).`,
+    `- [Brazilian legal dataset](${siteUrl}/datasets/brazilian-legal-data): Constitution by amendment, STJ binding precedents and, in preparation, STJ decisions (STF planned for v1.1), with checkable answers and official sources; commercial license (Portuguese page: ${siteUrl}/pt/dados-juridicos).`,
     `- [Datasets](${siteUrl}/datasets): Open datasets and custom data for pre-training, post-training, RL, RAG and API delivery.`,
     `- [Domain agents](${siteUrl}/agents): How we build agents that stay inside one domain.`,
     `- [Field notes](${siteUrl}/blog): Educational guides and their sources.`,

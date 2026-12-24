@@ -4,13 +4,14 @@ import { PublicHeader, PublicFooter, ProjectInquiry, publicStyles as s } from "@
 import { siteUrl } from "@/lib/profile";
 import { breadcrumbs, jsonLd } from "@/lib/schema";
 import d from "../datasets/datasets.module.css";
+import { socialImages } from "@/lib/root-metadata";
 
 const title = "Domain AI Agents Built on Verified Data";
 const description = "AI agents that work inside one domain: they read its sources, cite them, check answers where a checker exists and hand off to a person outside their scope.";
 
 export const metadata: Metadata = {
   title, description, alternates: { canonical: "/agents" },
-  openGraph: { title: `${title} | Cendar Lab`, description, url: "/agents" },
+  openGraph: { title: `${title} | Cendar Lab`, description, url: "/agents", images: socialImages },
   twitter: { card: "summary_large_image", title: `${title} | Cendar Lab`, description },
 };
 

@@ -2,6 +2,8 @@
 // (precedentes qualificados, CC BY): 1.506 registros de tema, 1.200 com tese firmada, 41 com referência legislativa.
 // Atualize as duas línguas juntas e só com nova medida.
 export const legalDataMeasuredAt = "2026-12-15";
+/** lastmod das duas páginas do dataset jurídico no sitemap: atualize quando o texto delas mudar. */
+export const legalDataPageUpdatedAt = "2026-12-24";
 export const stjThemeRecords = "1,506";
 export const stjThemesWithThesis = "1,200";
 export const stjThemesWithLegislation = "41";
@@ -14,7 +16,7 @@ type Copy = {
 export const legalDataEn: Copy = {
   layers: [
     { name: "Constitution", body: "The official text of each provision of the 1988 Constitution, versioned by amendment and linked to our Lean 4 formalization where it exists. Tasks: find the article, give the text in force on a date, formalize it." },
-    { name: "Binding precedents", body: `STJ repetitive-appeal themes in v1 (STF general-repercussion themes planned for v1.1): number, question, thesis and status. The STJ publishes ${stjThemeRecords} theme records, ${stjThemesWithThesis} with a settled thesis, and only ${stjThemesWithLegislation} with a structured reference to the law. We are building that link; it ships after a lawyer reviews it.` },
+    { name: "Binding precedents", body: `STJ repetitive-appeal themes in v1 (STF general-repercussion themes planned for v1.1): number, question, thesis and status. On ${legalDataMeasuredAt}, the STJ file had ${stjThemeRecords} theme records, ${stjThemesWithThesis} with a settled thesis, and only ${stjThemesWithLegislation} with a structured reference to the law. We are building that link; it ships after a lawyer reviews it.` },
     { name: "Decisions", body: "In preparation: STJ decisions labelled with the outcome and the precedent applied, so a model can be graded on the result. They ship after a lawyer reviews the labels." },
   ],
   fields: [
@@ -45,6 +47,7 @@ export const legalDataEn: Copy = {
   faq: [
     ["How is this different from existing Brazilian legal corpora?", "Large raw corpora already exist, mostly text without labels. This set adds the answer and its source, so you can train and grade against it. In our benchmark of 119 checks on the Constitution and STJ themes, four models scored between 42.0% and 86.6%. Asked whether 30 STJ themes were active or cancelled, Gemini and GPT gave opposite answers on 21."],
     ["Can I train a commercial model on it?", "Yes. The full set ships with a commercial license, and its sources are official acts, court decisions and STJ open data under CC BY."],
+    ["Is there a case law API I can use in a product?", "The CNJ DataJud API returns case metadata, and its terms rule out commercial use. The STJ publishes open data files under CC BY. The Cendar set covers STJ themes, delivered as files or through an API. It is not a search engine for court rulings."],
     ["When is the sample ready?", "The Constitution layer is open now. The v0.2 sample, with 119 questions on the Constitution and STJ themes, goes to anyone who asks through the form."],
     ["What language is it in?", "The legal text is Brazilian Portuguese. Field names and documentation are in English."],
   ],
@@ -53,7 +56,7 @@ export const legalDataEn: Copy = {
 export const legalDataPt: Copy = {
   layers: [
     { name: "Constituição", body: "O texto oficial de cada dispositivo da Constituição de 1988, por emenda, ligado à nossa formalização em Lean 4 onde ela existe. Tarefas: achar o artigo, dar o texto vigente numa data, formalizar." },
-    { name: "Precedentes", body: `Temas repetitivos do STJ na v1 (repercussão geral do STF prevista para a v1.1): número, questão, tese e situação. O STJ publica ${stjThemeRecords.replace(",", ".")} registros de tema, ${stjThemesWithThesis.replace(",", ".")} com tese firmada, e só ${stjThemesWithLegislation} com a referência à lei estruturada. Estamos construindo essa ligação; ela sai depois da revisão de um advogado.` },
+    { name: "Precedentes", body: `Temas repetitivos do STJ na v1 (repercussão geral do STF prevista para a v1.1): número, questão, tese e situação. Em ${legalDataMeasuredAt.split("-").reverse().join("/")}, o arquivo do STJ tinha ${stjThemeRecords.replace(",", ".")} registros de tema, ${stjThemesWithThesis.replace(",", ".")} com tese firmada, e só ${stjThemesWithLegislation} com a referência à lei estruturada. Estamos construindo essa ligação; ela sai depois da revisão de um advogado.` },
     { name: "Decisões", body: "Em preparação: decisões do STJ com o resultado e o precedente aplicado como rótulo, para avaliar o modelo pelo resultado. Saem depois que um advogado revisar os rótulos." },
   ],
   fields: [
@@ -84,6 +87,7 @@ export const legalDataPt: Copy = {
   faq: [
     ["O que muda em relação aos corpora jurídicos que já existem?", "Já existem corpora grandes de texto, quase sempre sem rótulo. Esta base traz a resposta e a fonte dela, para treinar e avaliar contra elas. No nosso teste de 119 perguntas sobre a Constituição e os temas do STJ, quatro IAs acertaram de 42,0% a 86,6%. Perguntadas se 30 temas estavam em vigor ou cancelados, o Gemini e o GPT deram respostas opostas em 21."],
     ["Posso treinar um modelo comercial com ela?", "Sim. A base completa vem com licença comercial, e as fontes são atos oficiais, decisões judiciais e dados abertos do STJ com licença CC BY."],
+    ["Existe API de jurisprudência para usar em produto?", "A API Datajud do CNJ entrega metadados e o termo veda uso comercial. O STJ publica arquivos abertos, com licença CC BY. A base da Cendar traz temas do STJ, por arquivo ou API. Não é uma busca de acórdãos."],
     ["Quando sai a amostra?", "A camada da Constituição já está aberta. A amostra v0.2, com 119 perguntas sobre a Constituição e os temas do STJ, vai a quem pedir pelo formulário."],
     ["Em que língua está?", "O texto jurídico está em português do Brasil. Os nomes de campo e a documentação, em inglês."],
   ],

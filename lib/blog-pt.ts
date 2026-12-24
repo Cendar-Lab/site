@@ -1,19 +1,29 @@
 import type { BlogArticle } from "./blog";
+import { comandoOculto } from "./blog-pt/comando-oculto-em-peticao";
+import { multaIa } from "./blog-pt/multa-jurisprudencia-inventada-por-ia";
+import { temasCancelados } from "./blog-pt/temas-repetitivos-cancelados-stj";
+import { temasRelevancia } from "./blog-pt/temas-de-relevancia-stj";
 import { aiTestPath, aiTestQuestions, aiTestStudy } from "./legal-benchmark-pt";
 
 const accessedAt = "2026-12-22";
 
+/** `rowLinks` põe o link oficial na 1ª célula de cada linha da tabela; `links` leva a outras páginas do site. */
+type PtSection = BlogArticle["sections"][number] & { links?: { href: string; label: string }[]; rowLinks?: Record<string, string> };
+export type PtArticle = Omit<BlogArticle, "takeaways" | "publishedAt" | "sections"> & { publishedAt: string; sections: PtSection[] };
+
 /** Artigos em português. O título e o resumo já cabem no resultado de busca (60 e 158 caracteres, com a marca). */
-export const ptArticles: (Omit<BlogArticle, "relatedSlugs" | "takeaways" | "publishedAt"> & { publishedAt: string })[] = [
+export const ptArticles: PtArticle[] = [
+  temasRelevancia, temasCancelados, multaIa, comandoOculto,
   {
     slug: "como-impedir-ia-de-inventar-jurisprudencia",
-    title: "Como impedir a IA de inventar jurisprudência",
-    summary: "A IA cita processo que não existe e tema já cancelado. Veja o que STJ e TST decidiram e as 5 conferências para fazer antes de protocolar a peça.",
-    category: "IA no escritório", publishedAt: "2026-12-22", updatedAt: "2026-12-22",
+    title: "IA inventa jurisprudência? Como impedir",
+    summary: "A IA cita processo que não existe e tema cancelado. Veja o que STJ e TST decidiram e as 5 conferências antes de protocolar a peça.",
+    category: "IA no escritório", publishedAt: "2026-12-22", updatedAt: "2026-12-24",
+    relatedSlugs: ["multa-jurisprudencia-inventada-por-ia", "temas-repetitivos-cancelados-stj", "comando-oculto-em-peticao"],
     sources: [
       { id: "tst", title: "TST: empresa e advogado condenados por citações falsas", url: "https://www.tst.jus.br/en/-/empresa-e-advogado-sao-condenados-por-possivel-uso-de-ia-com-citacoes-falsas-de-jurisprudencia", accessedAt, note: "Notícia de 10/03/2026, processo RR-0000284-92.2024.5.06.0351." },
       { id: "stj-hc", title: "STJ: habeas corpus com alucinações de IA", url: "https://www.stj.jus.br/sites/portalp/paginas/comunicacao/noticias/2026/19052026-relator-identifica-habeas-corpus-com-erros-e-alucinacoes-criadas-por-ia.aspx", accessedAt, note: "Notícia de 19/05/2026, HC 1.094.270." },
-      { id: "stj-decisoes", title: "STJ: as primeiras decisões sobre o uso de IA", url: "https://www.stj.jus.br/sites/portalp/Paginas/Comunicacao/Noticias/2026/18102026-Quando-a-inteligencia-artificial-vira-questao-de-Justica-as-primeiras-decisoes-do-STJ-sobre-o-uso-de-IA.aspx", accessedAt, note: "Reportagem de 18/10/2026, com vários processos." },
+      { id: "stj-decisoes", title: "STJ: as primeiras decisões sobre o uso de IA", url: "https://www.stj.jus.br/sites/portalp/Paginas/Comunicacao/Noticias/2026/18102026-Quando-a-inteligencia-artificial-vira-questao-de-Justica-as-primeiras-decisoes-do-STJ-sobre-o-uso-de-IA.aspx", accessedAt: "2026-12-24", note: "Reportagem de 18/10/2026, com vários processos." },
       { id: "stj-consulta", title: "STJ: como evitar citações falsas geradas por IA", url: "https://www.stj.jus.br/sites/portalp/Paginas/Comunicacao/Noticias/2026/03112026-Consulta-a-pagina-de-jurisprudencia-do-STJ-ajuda-a-evitar-citacoes-falsas-geradas-por-IA.aspx", accessedAt, note: "Orientação de 03/11/2026." },
       { id: "stj-busca", title: "STJ: pesquisa de jurisprudência", url: "https://scon.stj.jus.br/SCON/", accessedAt, note: "Para achar o processo e abrir o inteiro teor." },
       { id: "stj-temas", title: "STJ: temas repetitivos", url: "https://processo.stj.jus.br/repetitivos/temas_repetitivos/", accessedAt, note: "Busca por número do tema, com filtro de situação." },
@@ -30,7 +40,7 @@ export const ptArticles: (Omit<BlogArticle, "relatedSlugs" | "takeaways" | "publ
       {
         id: "resposta", heading: "Peça a fonte e abra a fonte",
         paragraphs: [
-          "Nenhum comando garante que a IA não invente. O que evita a citação falsa é o processo: a IA trabalha sobre decisões que você entregou a ela, e uma pessoa abre cada citação no site do tribunal antes do protocolo.",
+          "Sim, a IA inventa jurisprudência, e nenhum comando garante que não invente. O que evita a citação falsa é o processo: a IA trabalha sobre decisões que você entregou a ela, e uma pessoa abre cada citação no site do tribunal antes do protocolo.",
         ],
       },
       {
@@ -61,6 +71,7 @@ export const ptArticles: (Omit<BlogArticle, "relatedSlugs" | "takeaways" | "publ
           "STJ, HC 1.094.270, maio de 2026: o advogado disse que o uso de IA tinha sido eventual. O relator comunicou a OAB mesmo assim.",
           "STJ, 6ª Turma, HC 1.023.732, agosto de 2025: o habeas corpus, com leis e precedentes inexistentes, não foi conhecido.",
           "TJSC, setembro de 2026: multa mantida, embora a citação possa ter entrado sem intenção de enganar. Para o tribunal, o advogado tinha o dever de conferir.",
+          "Enunciado aprovado em 2026 no 2º Congresso STJ da Segunda Instância Federal e Estadual: apresentar jurisprudência inexistente por falta de revisão do advogado pode caracterizar litigância de má-fé. Enunciado orienta, mas não é decisão.",
         ],
         sourceIds: ["tst", "stj-decisoes", "stj-hc", "tjsc"],
       },

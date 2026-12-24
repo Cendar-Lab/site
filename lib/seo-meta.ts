@@ -9,7 +9,7 @@ export const blogSeo: Record<string, { title?: string; description?: string }> =
   "verifiable-rewards-lean-proofs": { title: "Verifiable Rewards from Lean Proofs", description: "Why a Lean proof makes a strong reward signal for reinforcement learning, what the kernel does not check, and how to keep a model from gaming it." },
   "brazil-constitution-1988-lean-dataset": { title: "Brazil's 1988 Constitution in Lean 4 Dataset" },
   "brazil-election-2026-lean-dataset": { title: "Brazil's 2026 Election Count Checked in Lean 4" },
-  "codex-claude-code-pi-coding-harnesses": { title: "Codex vs Claude Code vs Pi Coding Harnesses" },
+  "codex-claude-code-pi-coding-harnesses": { title: "Codex vs Claude Code vs Pi Coding Harnesses", description: "Codex, Claude Code and Pi as coding harnesses: which permissions to check in each setup and how to test them fairly on your own repository." },
   "sandbox-vs-microvm-for-ai-agents": { title: "Sandbox vs MicroVM for AI Agents" },
   "how-to-evaluate-hugging-face-models": { title: "How to Choose a Hugging Face Model" },
   "agent-orchestration-mcp-tools": { title: "AI Agent Orchestration with MCP Tools" },

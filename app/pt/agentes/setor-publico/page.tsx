@@ -5,6 +5,7 @@ import { siteUrl } from "@/lib/profile";
 import { breadcrumbs, jsonLd } from "@/lib/schema";
 import { ptMethod, ptSteps } from "@/lib/pt-offer";
 import d from "../../../(en)/datasets/datasets.module.css";
+import { socialImages } from "@/lib/root-metadata";
 
 const title = "Análise de Edital com IA para Licitações";
 const description = "O agente lê o edital e o termo de referência e devolve cada exigência ligada ao item de onde saiu. Para empresas que disputam licitações e equipes de compras.";
@@ -12,7 +13,7 @@ const path = "/pt/agentes/setor-publico";
 
 export const metadata: Metadata = {
   title, description, alternates: { canonical: path },
-  openGraph: { title: `${title} | Cendar Lab`, description, url: path, locale: "pt_BR" },
+  openGraph: { title: `${title} | Cendar Lab`, description, url: path, locale: "pt_BR", images: socialImages },
   twitter: { card: "summary_large_image", title: `${title} | Cendar Lab`, description },
 };
 

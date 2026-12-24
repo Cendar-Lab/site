@@ -67,6 +67,7 @@
 .tableScroll caption { text-align:left;font-weight:600;padding:16px;background:var(--color-sage); }
 .tableScroll th,.tableScroll td { padding:15px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line); }
 .tableScroll th { font-weight:600; }
+.tableScroll a { text-decoration:underline;text-underline-offset:4px; }
 .tableScroll thead { background:var(--color-sage); }
 .tableScroll tbody tr:last-child th,.tableScroll tbody tr:last-child td { border-bottom:0; }
 .body .citations { font-size:14px;padding-top:6px;border-top:1px solid var(--line);color:var(--color-muted); }

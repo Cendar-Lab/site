@@ -6,12 +6,13 @@ import { siteUrl } from "@/lib/profile";
 import { breadcrumbs, jsonLd } from "@/lib/schema";
 import { PublicHeader, PublicFooter, publicStyles } from "@/components/public-site";
 import s from "./blog.module.css";
+import { socialImages } from "@/lib/root-metadata";
 
 export const metadata: Metadata = {
   title: "Field Notes on AI Models, Data and Agents",
   description: "Guides on verified training data, model evaluation, retrieval and agent engineering. Each guide lists the primary sources behind its claims.",
   alternates: { canonical: "/blog" },
-  openGraph: { title: "Field Notes on AI Models, Data and Agents | Cendar Lab", description: "Guides on verified training data, model evaluation, retrieval and agent engineering. Each guide lists the primary sources behind its claims.", url: "/blog" },
+  openGraph: { title: "Field Notes on AI Models, Data and Agents | Cendar Lab", description: "Guides on verified training data, model evaluation, retrieval and agent engineering. Each guide lists the primary sources behind its claims.", url: "/blog", images: socialImages },
   twitter: { card: "summary_large_image", title: "Field Notes on AI Models, Data and Agents | Cendar Lab", description: "Guides on verified training data, model evaluation, retrieval and agent engineering. Each guide lists the primary sources behind its claims." },
 };
 

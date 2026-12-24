@@ -3,6 +3,7 @@ import Link from "next/link";
 import { gaMeasurementId } from "@/lib/google-analytics";
 import { breadcrumbs, jsonLd } from "@/lib/schema";
 import { PublicFooter, publicStyles as s } from "@/components/public-site";
+import { socialImages } from "@/lib/root-metadata";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
     title: "Privacy Policy | Cendar Lab",
     description: "Cendar Lab privacy notice: project inquiries, handling of submitted data, optional analytics controls and access rights.",
     url: "/privacy",
+    images: socialImages,
   },
   twitter: { card: "summary_large_image" },
 };

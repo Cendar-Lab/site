@@ -294,6 +294,7 @@
   .nextStep { margin-top: 24px; }
 }
 @media (max-width: 360px) {
+  .sectionNav { gap: 8px; }
   .brand { gap: 6px; font-size: 13px; }
   .headerCta { font-size: 11px; gap: 6px; }
   .mark { font-size: 30px; }

@@ -1,4 +1,6 @@
 import { describe, expect, test } from "bun:test";
+import { Glob } from "bun";
+import { readFileSync } from "node:fs";
 import sitemap from "@/app/sitemap";
 import robots from "@/app/robots";
 import { siteUrl } from "./profile";
@@ -46,6 +48,21 @@ describe("technical SEO contracts", () => {
     // Archived AEO guides and the founder's past projects stay online but are not promoted
     for (const slug of archivedSlugs) expect(urls).not.toContain(`${siteUrl}/blog/${slug}`);
     for (const url of urls) expect(url).not.toContain("/work/");
+  });
+
+  test("every page that sets openGraph also sets its image", () => {
+    let checked = 0;
+    for (const file of new Glob("app/**/page.tsx").scanSync()) {
+      const source = readFileSync(file, "utf8");
+      for (const match of source.matchAll(/openGraph:\s*\{/g)) {
+        // Next replaces the layout's openGraph with the page's, so the image has to be repeated here.
+        let depth = 1, end = match.index + match[0].length;
+        while (depth && end < source.length) { if (source[end] === "{") depth++; else if (source[end] === "}") depth--; end++; }
+        expect(source.slice(match.index, end), file).toMatch(/\bimages\b/);
+        checked++;
+      }
+    }
+    expect(checked).toBeGreaterThanOrEqual(18);
   });
 
   test("robots configuration declares sitemap and protects private API surface", () => {

@@ -6,6 +6,7 @@ import { ptArticles } from "@/lib/blog-pt";
 import { siteUrl } from "@/lib/profile";
 import { breadcrumbs, jsonLd } from "@/lib/schema";
 import s from "../../(en)/blog/blog.module.css";
+import { socialImages } from "@/lib/root-metadata";
 
 const title = "Blog: IA no Escritório de Advocacia";
 const description = "Guias para usar IA no escritório sem citar decisão falsa: o que os tribunais decidiram, o que medimos em cada IA e como conferir antes de protocolar.";
@@ -13,7 +14,7 @@ const path = "/pt/blog";
 
 export const metadata: Metadata = {
   title, description, alternates: { canonical: path },
-  openGraph: { title: `${title} | Cendar Lab`, description, url: path, locale: "pt_BR" },
+  openGraph: { title: `${title} | Cendar Lab`, description, url: path, locale: "pt_BR", images: socialImages },
   twitter: { card: "summary_large_image", title: `${title} | Cendar Lab`, description },
 };
 

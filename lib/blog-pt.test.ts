@@ -11,7 +11,18 @@ describe("blog em português", () => {
       expect(article.summary.length).toBeGreaterThanOrEqual(120);
       expect(article.summary.length).toBeLessThanOrEqual(158);
       const ids = article.sources!.map(source => source.id);
-      for (const section of article.sections) for (const id of section.sourceIds ?? []) expect(ids).toContain(id);
+      expect(new Set(ids).size).toBe(ids.length);
+      expect(new Set(article.sections.map(section => section.id)).size).toBe(article.sections.length);
+      for (const section of article.sections) {
+        for (const id of section.sourceIds ?? []) expect(ids).toContain(id);
+        const keys = section.table?.rows.map(row => row[0]) ?? [];
+        expect(new Set(keys).size).toBe(keys.length);
+        for (const row of section.table?.rows ?? []) expect(row.length).toBe(section.table!.headers.length);
+        for (const key of Object.keys(section.rowLinks ?? {})) expect(keys).toContain(key);
+      }
+      expect(article.relatedSlugs.length).toBeGreaterThan(0);
+      for (const related of article.relatedSlugs) { expect(related).not.toBe(article.slug); expect(ptArticles.map(a => a.slug)).toContain(related); }
+      expect(JSON.stringify(article)).not.toContain("Em redação");
       expect(sitemap().find(entry => entry.url === `${siteUrl}/pt/blog/${article.slug}`)?.lastModified).toBe(article.updatedAt);
     }
   });

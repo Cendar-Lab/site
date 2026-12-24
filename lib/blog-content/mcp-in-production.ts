@@ -19,8 +19,8 @@ export const mcpInProductionGuide: BlogArticle = {
   },
   relatedSlugs: [
     "what-is-an-ai-agent-harness",
-    "structured-data-for-ai-answers",
-    "which-ai-crawlers-should-you-allow",
+    "agent-orchestration-mcp-tools",
+    "prompt-caching-context-compaction-llm-economics",
     "local-vs-cloud-llm-inference-economics"
   ],
   sources: [mcpSpec, { id: "mcp-transports", title: "MCP specification — Transports (2025-11-25)", url: "https://modelcontextprotocol.io/specification/2025-11-25/basic/transports", accessedAt: "2026-09-27", note: "Current standard stdio and Streamable HTTP transports, security requirements and compatibility with the older HTTP+SSE transport." }, anthropicMcp, mcpGithub, googleAi, schemaOrg],

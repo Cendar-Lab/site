@@ -14,7 +14,7 @@ const config: NextConfig = {
       { source: "/tools/agent-readiness", destination: "/blog/aeo-readiness-checklist", permanent: true },
       { source: "/tools/aeo-checker", destination: "/blog/aeo-readiness-checklist", permanent: true },
       // Marketing and automation services retired on 2026-12-15: the site now covers datasets and domain agents.
-      ...["workflow-automation", "voice-ai-systems", "ai-workload-infrastructure", "autonomous-sre-agents"]
+      ...["workflow-automation", "voice-ai-systems", "ai-workload-infrastructure", "autonomous-sre-agents", "precision-rag"]
         .map(slug => ({ source: `/services/${slug}`, destination: "/agents", permanent: true })),
       { source: "/services/:slug*", destination: "/", permanent: true },
       { source: "/solutions/:slug*", destination: "/agents", permanent: true },
@@ -32,6 +32,13 @@ const config: NextConfig = {
         "who-owns-the-answer": "structured-data-for-ai-answers",
         "ai-model-updates-september-2026": "how-to-evaluate-hugging-face-models",
         "jev-typesafe-system-one-decision-model": "how-to-evaluate-hugging-face-models",
+      }).map(([from, to]) => ({ source: `/blog/${from}`, destination: `/blog/${to}`, permanent: true })),
+      // Endereços antigos que davam 404: cada um para o artigo atual sobre o mesmo assunto.
+      ...Object.entries({
+        "context-caching-llm-cost-reduction-guide": "prompt-caching-context-compaction-llm-economics",
+        "mcp-protocol-multi-agent-mesh-architecture": "model-context-protocol-in-production",
+        "vllm-production-optimization-guide-2026": "local-vs-cloud-llm-inference-economics",
+        "private-vpc-ai-data-sovereignty": "local-vs-cloud-llm-inference-economics",
       }).map(([from, to]) => ({ source: `/blog/${from}`, destination: `/blog/${to}`, permanent: true })),
       // Demo removida em 03/12/2026 (métricas simuladas); a URL estava indexada.
       { source: "/prometheus", destination: "/", permanent: true },

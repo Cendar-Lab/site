@@ -7,6 +7,7 @@ import { siteUrl } from "@/lib/profile";
 import { breadcrumbs, jsonLd } from "@/lib/schema";
 import { datasetSeoDescriptions } from "@/lib/seo-meta";
 import d from "../datasets.module.css";
+import { socialImages } from "@/lib/root-metadata";
 
 export function generateStaticParams() { return openDatasets.map(dataset => ({ slug: dataset.slug })); }
 
@@ -18,7 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const description = datasetSeoDescriptions[dataset.slug] ?? dataset.description;
   return {
     title: dataset.name, description, alternates: { canonical: path },
-    openGraph: { title: `${dataset.name} | Cendar Lab`, description, url: path },
+    openGraph: { title: `${dataset.name} | Cendar Lab`, description, url: path, images: socialImages },
     twitter: { card: "summary_large_image", title: `${dataset.name} | Cendar Lab`, description },
   };
 }

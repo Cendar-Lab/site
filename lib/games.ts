@@ -2,7 +2,7 @@
 export type Lang = "en" | "pt";
 export const gamesPaths = { en: "/games", pt: "/pt/jogos" } as const;
 export const sentinelaUrl = "https://sentinela.cendarlab.com";
-export const pindoramaUrl = "https://rpg.msccompany.com.br";
+export const pindoramaUrl = "https://pindorama.cendarlab.com";
 
 type Region = { id: string; name: string; rule: Record<Lang, string> };
 export const regions: readonly Region[] = [

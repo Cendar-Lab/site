@@ -20,7 +20,7 @@ export const inferenceFinOpsGuide: BlogArticle = {
   relatedSlugs: [
     "model-context-protocol-in-production",
     "what-is-an-ai-agent-harness",
-    "structured-data-for-ai-answers",
+    "agent-orchestration-mcp-tools",
     "prompt-caching-context-compaction-llm-economics"
   ],
   sources: [vllmProject, nvidiaTensorRt, openaiPricing, googleAi, schemaOrg],

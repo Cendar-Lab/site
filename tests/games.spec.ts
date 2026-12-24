@@ -7,7 +7,7 @@ for (const { path, h1, play, rpg } of [
   await page.goto(path);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(h1);
   await expect(page.getByRole("link", { name: play })).toHaveAttribute("href", "https://sentinela.cendarlab.com");
-  await expect(page.getByRole("link", { name: rpg })).toHaveAttribute("href", "https://rpg.msccompany.com.br");
+  await expect(page.getByRole("link", { name: rpg })).toHaveAttribute("href", "https://pindorama.cendarlab.com");
   await page.getByRole("button", { name: "Cerrado" }).click();
   await expect(page.locator("figcaption strong")).toHaveText("Cerrado");
   await expect(page.getByRole("button", { name: "Cerrado" })).toHaveAttribute("aria-pressed", "true");

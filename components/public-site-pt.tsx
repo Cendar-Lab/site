@@ -10,7 +10,7 @@ const orgLinkedin = "https://www.linkedin.com/company/cendar-lab";
 export function PtHeader({ inquiry = "#project-inquiry" }: { inquiry?: string }) {
   return <header className={styles.header}>
     <Link className={styles.brand} href="/pt" aria-label="Cendar Lab, página inicial em português"><span aria-hidden="true" className={styles.mark}>cl<span>.</span></span><span>Cendar Lab<small>Agentes de IA que citam a fonte.</small></span></Link>
-    <nav className={styles.sectionNav} aria-label="Navegação do site"><Link href={aiTestPath}>Teste das IAs</Link><Link href="/pt/dados-juridicos">Dados jurídicos</Link><Link href="/pt/agentes/juridico">Agentes jurídicos</Link><Link href="/datasets" hrefLang="en">Datasets (EN)</Link><Link href="/" hrefLang="en" lang="en">English</Link></nav>
+    <nav className={styles.sectionNav} aria-label="Navegação do site"><Link href={aiTestPath}>Teste das IAs</Link><Link href="/pt/dados-juridicos">Dados jurídicos</Link><Link href="/pt/agentes/juridico">Agentes jurídicos</Link><Link href="/pt/blog">Blog</Link><Link href="/datasets" hrefLang="en">Datasets (EN)</Link><Link href="/" hrefLang="en" lang="en">English</Link></nav>
     <a className={styles.headerCta} href={inquiry} data-track="contact_open">Pedir diagnóstico<Icon /></a>
   </header>;
 }

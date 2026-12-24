@@ -11,7 +11,7 @@ export const legalDataPaths = { en: "/datasets/brazilian-legal-data", pt: "/pt/d
 const text = {
   en: {
     eyebrow: "BRAZILIAN LEGAL DATASET", h1: "Brazilian law, with an answer you can check.",
-    lede: "Three layers built together: the 1988 Constitution amendment by amendment, STJ binding precedents (CC BY) and STJ decisions in v1, with STF general repercussion planned for v1.1. Every record carries its official source and an answer a script can check.",
+    lede: "Three layers: the 1988 Constitution amendment by amendment, STJ binding precedents (CC BY) and, in preparation, STJ decisions. STF general repercussion is planned for v1.1. Every record carries its official source and an answer a script can check.",
     cta: "Request the sample", secondary: "See the open Constitution layer",
     status: "Open today: the Constitution layer in Lean 4, 393 theorems, MIT license. On request: 119 checked questions on the Constitution and STJ themes. Decisions come next; STF general repercussion enters in v1.1.",
     layersEyebrow: "THREE LAYERS", layersH2: "One schema, three kinds of answer.",
@@ -26,7 +26,7 @@ const text = {
   },
   pt: {
     eyebrow: "DATASET JURÍDICO BRASILEIRO", h1: "Direito brasileiro em dados, com resposta que se confere.",
-    lede: "Três camadas construídas juntas: a Constituição de 1988 emenda por emenda, precedentes do STJ (CC BY) e decisões do STJ na v1, com repercussão geral do STF prevista para a v1.1. Cada registro traz a fonte oficial e uma resposta que um programa confere.",
+    lede: "Três camadas: a Constituição de 1988 emenda por emenda, os precedentes do STJ (CC BY) e, em preparação, as decisões do STJ. A repercussão geral do STF está prevista para a v1.1. Cada registro traz a fonte oficial e uma resposta que um programa confere.",
     cta: "Pedir a amostra", secondary: "Ver a camada aberta da Constituição",
     status: "Aberta hoje: a camada da Constituição em Lean 4, 393 teoremas, licença MIT. Sob pedido: 119 perguntas conferidas sobre a Constituição e os temas do STJ. As decisões vêm depois; a repercussão geral do STF entra na v1.1.",
     layersEyebrow: "TRÊS CAMADAS", layersH2: "Um esquema, três tipos de resposta.",

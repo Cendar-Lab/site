@@ -10,7 +10,7 @@ export const codingHarnessComparison: BlogArticle = {
   slug: "codex-claude-code-pi-coding-harnesses",
   title: "Codex, Claude Code and Pi: Compare the Coding Harness, Not Just the Model",
   summary: "A source-based comparison of three coding agents: what the harness controls, which boundaries to inspect and how to run a fair task evaluation.",
-  category: "Agent engineering", publishedAt: accessedAt, updatedAt: accessedAt,
+  category: "Agent engineering", publishedAt: accessedAt, updatedAt: "2026-12-24",
   disclaimer: "Documentation comparison as of September 27, 2026. No head-to-head benchmark was run. Capabilities and defaults may differ by version, account, environment and configuration.",
   image: art("coding-harnesses", "Three coding harness paths connect a model to context, tools and a review gate.", "Original Cendar Lab diagram. Compare the complete task loop and its permissions."),
   relatedSlugs: ["what-is-an-ai-agent-harness", "sandbox-vs-microvm-for-ai-agents", "agent-orchestration-mcp-tools"],
@@ -26,10 +26,15 @@ export const codingHarnessComparison: BlogArticle = {
     "Compare completed tasks, failed runs, human intervention and cost under a recorded setup.",
   ],
   sections: [
+    { heading: "The three harnesses in short", paragraphs: [], items: [
+      "Codex CLI works in a local repository, with an edit-and-run loop you can review.",
+      "Claude Code gathers context, takes action and verifies the result, as Anthropic describes it.",
+      "Pi is a smaller terminal harness, built to be extended.",
+    ], sourceIds: ["codex-cli", "claude-harness", "pi-readme"] },
     { heading: "The useful comparison unit", paragraphs: [
       "A coding task needs more than a model response. The application reads files, assembles context, offers tools, runs commands, observes output and decides when to stop or ask a person. That surrounding application is the harness. Changing its tools or permissions can change the result even when the model stays the same.",
-      "Codex CLI works in a local repository and supports a reviewable edit-and-run loop. Anthropic describes Claude Code's context gathering, action and verification loop. Pi presents a smaller terminal harness with an extension surface. These descriptions tell us what to inspect; they do not rank the products."
-    ], sourceIds: ["codex-cli", "claude-harness", "pi-readme"] },
+      "The descriptions above tell you what to inspect. They do not rank the products."
+    ] },
     { heading: "Questions to ask of each setup", paragraphs: [
       "Record the model, product version, operating system, starting repository state and available tools. Then inspect who can read or write files, whether commands can reach the network, how approval works and whether tool results are retained. A permission prompt and an operating-system sandbox solve different problems.",
       "The same product can behave differently in a local CLI, remote task or managed environment. Pi's minimal defaults and extension path also mean a configured installation may differ substantially from its base README. Compare the environment you will actually use, not a feature list assembled across versions."

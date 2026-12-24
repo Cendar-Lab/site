@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { profile } from "@/lib/profile";
 import { breadcrumbs, jsonLd } from "@/lib/schema";
+import { socialImages } from "@/lib/root-metadata";
 
 export function generateStaticParams() { return profile.projects.map(p => ({ slug: p.id })); }
 
@@ -17,6 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       title: `${title} | Cendar Lab`,
       description: p?.summary,
       url: `/work/${slug}`,
+      images: socialImages,
     },
   };
 }

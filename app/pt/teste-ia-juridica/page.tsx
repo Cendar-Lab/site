@@ -9,15 +9,18 @@ import { breadcrumbs, faqPage, jsonLd } from "@/lib/schema";
 import b from "../../(en)/blog/blog.module.css";
 import d from "../../(en)/datasets/datasets.module.css";
 import t from "./teste.module.css";
+import { socialImages } from "@/lib/root-metadata";
 
 const title = "Teste de IA Jurídica: 4 Modelos, 119 Perguntas";
 const description = "Quatro IAs responderam 119 perguntas sobre a Constituição e o STJ. Nos temas do STJ, a melhor errou 1 em cada 4. Veja os erros e teste a do escritório.";
 
 export const metadata: Metadata = {
   title, description, alternates: { canonical: path },
-  openGraph: { title: `${title} | Cendar Lab`, description, url: path, locale: "pt_BR" },
+  openGraph: { title: `${title} | Cendar Lab`, description, url: path, locale: "pt_BR", images: socialImages },
   twitter: { card: "summary_large_image", title: `${title} | Cendar Lab`, description },
 };
+
+const preventionPost = "/pt/blog/como-impedir-ia-de-inventar-jurisprudencia";
 
 const errors: [string, string][] = [
   ["Tema cancelado dado como vigente", "De 15 temas cancelados do STJ, o Gemini errou 14 e o Claude, 13, quase sempre dizendo que valiam. Um deles, o 906, está cancelado desde 2016."],
@@ -85,7 +88,7 @@ export default function AiTestPage() {
       <section id="erros" className={s.section} aria-labelledby="erros-heading">
         <div className={s.sectionIntro}><p className={s.eyebrow}>ONDE ERRARAM</p><h2 id="erros-heading">Quatro erros para pegar antes de protocolar.</h2></div>
         <ol className={s.process}>{errors.map(([name, body], i) => <li key={name}><span className={s.processNumber}>0{i + 1}</span><div><h3>{name}</h3><p>{body}</p></div></li>)}</ol>
-        <div className={s.nativeFirst}><Icon name="layers" /><div><h3>Trocar de IA troca o erro</h3><p>Perguntamos se 30 temas do STJ estavam em vigor ou cancelados. Em 21, o Gemini e o GPT deram respostas opostas.</p><p><a className={d.inline} href={aiTestStudy.pt}>Ler o estudo (PDF, 12 páginas)</a>, com 5 conferências para fazer antes de protocolar.</p></div></div>
+        <div className={s.nativeFirst}><Icon name="layers" /><div><h3>Trocar de IA troca o erro</h3><p>Perguntamos se 30 temas do STJ estavam em vigor ou cancelados. Em 21, o Gemini e o GPT deram respostas opostas.</p><p><a className={d.inline} href={aiTestStudy.pt}>Ler o estudo (PDF, 12 páginas)</a>, com 5 conferências para fazer antes de protocolar.</p><p><Link className={d.inline} href={preventionPost}>Como impedir a IA de inventar jurisprudência</Link></p></div></div>
         <div className={`${s.faq} ${t.porArea}`}><details><summary>Ver o acerto por área<Icon name="plus" /></summary>
           {/* oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- região rolável da tabela precisa de foco para rolar pelo teclado (WCAG 2.1.1) */}
           <div className={b.tableScroll} role="region" aria-label="Acerto por área" tabIndex={0}><table>
@@ -111,7 +114,7 @@ export default function AiTestPage() {
 
       <section id="perguntas" className={`${s.section} ${s.faqSection}`} aria-labelledby="perguntas-heading">
         <div className={s.sectionIntro}><p className={s.eyebrow}>PERGUNTAS</p><h2 id="perguntas-heading">Antes de pedir o teste.</h2></div>
-        <div className={s.faq}>{faq.map(([q, a]) => <details key={q}><summary>{q}<Icon name="plus" /></summary><p>{a}</p></details>)}</div>
+        <div className={s.faq}>{faq.map(([q, a], i) => <details key={q}><summary>{q}<Icon name="plus" /></summary><p>{a}</p>{i === 0 && <p><Link className={d.inline} href={preventionPost}>Como impedir a IA de inventar jurisprudência</Link></p>}</details>)}</div>
       </section>
 
       <PtInquiry entryPoint="teste" headline="Que IA o escritório usa hoje?" intro="Conte a ferramenta, a área do Direito e o que vocês pedem a ela." />

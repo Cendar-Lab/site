@@ -20,8 +20,8 @@ export const voiceAiLatencyGuide: BlogArticle = {
   relatedSlugs: [
     "what-is-an-ai-agent-harness",
     "model-context-protocol-in-production",
-    "what-is-aeo-and-how-it-relates-to-seo",
-    "structured-data-for-ai-answers"
+    "agent-orchestration-mcp-tools",
+    "prompt-caching-context-compaction-llm-economics"
   ],
   sources: [webrtcSpec, sipSpec, livekitDocs, googleAi, googleHelpful],
   takeaways: [

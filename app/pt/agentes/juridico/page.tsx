@@ -7,6 +7,7 @@ import { siteUrl } from "@/lib/profile";
 import { breadcrumbs, jsonLd } from "@/lib/schema";
 import { ptMethod, ptSteps } from "@/lib/pt-offer";
 import d from "../../../(en)/datasets/datasets.module.css";
+import { socialImages } from "@/lib/root-metadata";
 
 const title = "Agente de IA para Escritório de Advocacia";
 const description = "Agente de IA que responde com o artigo, a cláusula ou o trecho de onde tirou a resposta. Para escritórios de 10 a 50 advogados. Diagnóstico de 2 semanas.";
@@ -14,7 +15,7 @@ const path = "/pt/agentes/juridico";
 
 export const metadata: Metadata = {
   title, description, alternates: { canonical: path },
-  openGraph: { title: `${title} | Cendar Lab`, description, url: path, locale: "pt_BR" },
+  openGraph: { title: `${title} | Cendar Lab`, description, url: path, locale: "pt_BR", images: socialImages },
   twitter: { card: "summary_large_image", title: `${title} | Cendar Lab`, description },
 };
 
@@ -69,6 +70,7 @@ export default function JuridicoPage() {
         <div className={s.sectionIntro}><p className={s.eyebrow}>POR QUE MEDIR ANTES</p><h2 id="prova-heading">Sozinha, a IA erra o precedente.</h2>
           <p>Testamos quatro IAs em {aiTestQuestions} perguntas sobre a Constituição e o STJ. Nos temas do STJ, a melhor acertou {aiTestResults[0].precedents}. Por isso o agente responde com o trecho na mão, e o acerto é medido em casos do escritório antes de entrar em uso.</p>
           <p><Link className={d.inline} href={aiTestPath}>Ver onde cada IA errou</Link></p>
+          <p><Link className={d.inline} href="/pt/blog/como-impedir-ia-de-inventar-jurisprudencia">Como impedir a IA de inventar jurisprudência</Link></p>
         </div>
       </section>
 

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { profile } from "@/lib/profile";
 import { breadcrumbs, jsonLd } from "@/lib/schema";
+import { socialImages } from "@/lib/root-metadata";
 
 export const metadata: Metadata = {
   title: "Résumé — Python & AI Engineering",
@@ -11,6 +12,7 @@ export const metadata: Metadata = {
     title: "Résumé — Python & AI Engineering | Cendar Lab",
     description: `${profile.name} — ${profile.title}. Background, technical focus, experience and selected software engineering projects.`,
     url: "/resume",
+    images: socialImages,
   },
   twitter: { card: "summary_large_image" },
 };

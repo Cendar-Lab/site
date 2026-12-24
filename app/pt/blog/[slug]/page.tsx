@@ -53,12 +53,14 @@ export default async function PtArticlePage({ params }: Props) {
           {/* oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- região rolável da tabela precisa de foco para rolar pelo teclado (WCAG 2.1.1) */}
           {section.table && <div className={s.tableScroll} role="region" aria-label={section.table.caption} tabIndex={0}><table style={{ minWidth: 0 }}><caption>{section.table.caption}</caption>
             <thead><tr>{section.table.headers.map(header => <th scope="col" key={header}>{header}</th>)}</tr></thead>
-            <tbody>{section.table.rows.map(([name, ...cells]) => <tr key={name}><th scope="row">{name}</th>{cells.map((cell, i) => <td key={section.table!.headers[i + 1]}>{cell}</td>)}</tr>)}</tbody></table></div>}
+            <tbody>{section.table.rows.map(([name, ...cells]) => <tr key={name}><th scope="row">{section.rowLinks?.[name] ? <a href={section.rowLinks[name]}>{name}</a> : name}</th>{cells.map((cell, i) => <td key={section.table!.headers[i + 1]}>{cell}</td>)}</tr>)}</tbody></table></div>}
+          {section.links?.map(link => <p key={link.href}><Link href={link.href}>{link.label}</Link></p>)}
           {section.download && <p className={s.download}><a href={section.download.href} download>{section.download.label}</a></p>}
           {section.sourceIds && <p className={s.citations}>Fontes: {sources.filter(source => section.sourceIds!.includes(source.id)).map(source => <a key={source.id} href={source.url}>{source.title}</a>)}</p>}
         </section>)}</div>
         <section id="fontes" className={s.sources} aria-labelledby="fontes-heading"><h2 id="fontes-heading">Fontes</h2>
           <ul>{sources.map(source => <li key={source.id}><a href={source.url}>{source.title}</a><p>{source.note} Consulta em <time dateTime={source.accessedAt}>{day(source.accessedAt)}</time>.</p></li>)}</ul></section>
+        <section className={s.related}><h2>Leia também</h2>{ptArticles.filter(other => article.relatedSlugs.includes(other.slug)).map(other => <Link key={other.slug} href={`/pt/blog/${other.slug}`}>{other.title} →</Link>)}</section>
       </article>
       <PtInquiry entryPoint="teste" headline="Quanto erra a IA do seu escritório?" intro="Medimos em 20 a 40 casos da área de vocês, com preço fechado antes de começar." />
     </main>
