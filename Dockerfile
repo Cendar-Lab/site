@@ -1,3 +1,4 @@
+# syntax=docker/dockerfile:1
 # Dockerfile-modelo Next.js + Bun (E2, 05/12/2026). Explicação em docs/dockerfile-modelo.md.
 # Precisa de BuildKit (padrão no Docker >= 23). Alvos: `verify` (CI) e o último estágio, `runtime` (a imagem).
 #   docker build --target verify --build-arg BUN_VERSION="$(cat .bun-version)" .
@@ -26,15 +27,20 @@ ARG SITE_URL=https://cendarlab.com
 ARG NEXT_PUBLIC_GA_ID=""
 ARG GOOGLE_SITE_VERIFICATION=""
 ENV SITE_URL=$SITE_URL NEXT_TELEMETRY_DISABLED=1 NEXT_PUBLIC_GA_ID=$NEXT_PUBLIC_GA_ID GOOGLE_SITE_VERIFICATION=$GOOGLE_SITE_VERIFICATION
-RUN --mount=type=cache,target=/app/.next/cache bun --bun next build
+RUN --mount=type=cache,id=site-next,target=/app/.next/cache bun --bun next build
 
 # Imagem final: saída `standalone` do Next, rodando com Bun, sem node_modules de desenvolvimento.
 FROM base AS runtime
 ENV NODE_ENV=production PORT=3000 HOSTNAME=0.0.0.0 NEXT_TELEMETRY_DISABLED=1
-COPY --from=build --chown=bun:bun /app/.next/standalone ./
-COPY --from=build --chown=bun:bun /app/.next/static ./.next/static
-COPY --from=build --chown=bun:bun /app/public ./public
+# Separe as dependências rastreadas pelo Next do código que muda a cada versão.
+COPY --link --from=build --chown=1000:1000 /app/.next/standalone/node_modules ./node_modules
+COPY --link --from=build --chown=1000:1000 --exclude=node_modules --exclude=public --exclude=.next/static /app/.next/standalone ./
+COPY --link --from=build --chown=1000:1000 /app/.next/static ./.next/static
+COPY --link --from=build --chown=1000:1000 /app/public ./public
 USER bun
+RUN --network=none test "$(id -u)" = 1000 && test -s server.js && test -d .next/static \
+    && test -s node_modules/next/package.json && test ! -e node_modules/typescript \
+    && test ! -e .git && test ! -e .env && test ! -e .env.production
 EXPOSE 3000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
   CMD wget --no-verbose --tries=1 --spider "http://127.0.0.1:${PORT}/" || exit 1
