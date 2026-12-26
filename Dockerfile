@@ -41,6 +41,16 @@ USER bun
 RUN --network=none test "$(id -u)" = 1000 && test -s server.js && test -d .next/static \
     && test -s node_modules/next/package.json && test ! -e node_modules/typescript \
     && test ! -e .git && test ! -e .env && test ! -e .env.production
+# Mesmo critério no CI e na imagem da main. Valide o conteúdo como usuário do runtime.
+RUN --network=none <<'SH'
+set -eu
+cd node_modules/@img
+ls -1 | grep -q '^sharp-linuxmusl-' || { echo 'faltou a variante musl do sharp' >&2; exit 1; }
+if ls -1 | grep -Eq '^sharp(-libvips)?-linux-'; then
+  echo 'variante glibc do sharp na imagem Alpine: confira os campos libc do bun.lock' >&2
+  exit 1
+fi
+SH
 EXPOSE 3000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
   CMD wget --no-verbose --tries=1 --spider "http://127.0.0.1:${PORT}/" || exit 1

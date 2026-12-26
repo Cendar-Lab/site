@@ -10,6 +10,10 @@ dist
 .DS_Store
 Thumbs.db
 .forgejo
+# Documentação de operação não é conteúdo do site. Não exclua o blog ou public/.
+AGENTS.md
+README.md
+docs/dockerfile-modelo.md
 **/node_modules
 **/.env*
 **/*.tsbuildinfo
