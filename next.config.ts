@@ -45,12 +45,22 @@ const config: NextConfig = {
     ];
   },
   async headers() {
+    // Nomes sem hash: aceite um dia em cache, nunca immutable. Não inclua páginas, APIs ou downloads.
+    const media = [
+      "/images/:path*\\.(png|jpg|webp|svg)",
+      "/brand-elements/:path*\\.(png|webp|svg)",
+      "/system-sculpture.glb", "/system-sculpture.webp",
+      "/social-card.png", "/social-card.svg", "/favicon.ico", "/favicon.svg",
+    ];
     return [{ source: "/(.*)", headers: [
       { key: "X-Content-Type-Options", value: "nosniff" },
       { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
       { key: "X-Frame-Options", value: "DENY" },
       { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" }
-    ] }];
+    ] }, ...media.map(source => ({
+      source,
+      headers: [{ key: "Cache-Control", value: "public, max-age=86400" }],
+    }))];
   }
 };
 export default config;
