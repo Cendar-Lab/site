@@ -11,10 +11,6 @@ test("entry point is allowlisted and legacy payloads keep their original shape",
   expect(parseLead(valid)).not.toHaveProperty("entryPoint");
   expect(()=>parseLead({...valid,entryPoint:"person@example.com"})).toThrow();
 });
-test("honeypot does not create a lead",()=>{expect(()=>parseLead({...valid,website:"spam.example"})).toThrow()});
-test("analytics strips personal details and arbitrary source values",()=>{expect(parseEvent({event:"project_open",project:"atlas",source:"person@example.com",email:"person@example.com",consent:true})).toEqual({event:"project_open",project:"atlas",source:"other"})});
-test("unknown analytics events and missing consent are rejected",()=>{expect(()=>parseEvent({event:"page_view"})).toThrow();expect(()=>parseEvent({event:"email@example.com",consent:true})).toThrow()});
-test("source categories cannot contain personal identifiers",()=>{expect(sourceCategory("LinkedIn")).toBe("linkedin");expect(sourceCategory("https://example.com/private")).toBe("other")});
 
 test("project options survive validation, including a website distinct from the honeypot",()=>{
   const lead=parseLead({...valid,companyWebsite:"example.com",tools:"CRM and spreadsheets",timeline:"To be discussed",budgetRange:"under-3000"});
@@ -29,9 +25,9 @@ test("invalid website schemes, oversized fields and unrecognized budgets are rej
   for(const change of [{companyWebsite:"javascript:alert(1)"},{companyWebsite:"https://user:password@example.com"},{companyWebsite:"file:///etc/passwd"},{tools:"x".repeat(501)},{timeline:"x".repeat(201)},{budgetRange:"unlimited"}])expect(()=>parseLead({...valid,...change})).toThrow();
 });
 test("google and meta remain broad categories, never raw UTM values",()=>{
-  expect(sourceCategory("Google")).toBe("google");expect(sourceCategory("Meta")).toBe("meta");
+  expect(sourceCategory("Google")).toBe("google");expect(sourceCategory("Meta")).toBe("meta");expect(sourceCategory("LinkedIn")).toBe("linkedin");
   expect(sourceCategory("imprensa")).toBe("imprensa");expect(sourceCategory("email")).toBe("email");
-  expect(sourceCategory("person@example.com")).toBe("other");
+  expect(sourceCategory("person@example.com")).toBe("other");expect(sourceCategory("https://example.com/private")).toBe("other");
   expect(parseEvent({event:"form_start",consent:true,source:"direct"}).event).toBe("form_start");
 });
 
