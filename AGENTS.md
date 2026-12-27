@@ -13,7 +13,7 @@ A imagem (base `oven/bun`, runtime em Bun) é construída na KVM 8 a partir da `
 Cada PR tem prévia em `*.previa.cendarlab.com`. Deploy e banco pedem o titular.
 
 ## Não mexer
-- `db/001` a `db/004`: já aplicados em produção; mudança de banco é migração nova.
+- `db/001` a `db/005`: já aplicados em produção; mudança de banco é migração nova.
 - `public/moises-costa-*.pdf`, `public/ai-catalog.json`, `public/downloads/*`, `llms.txt`: URLs indexadas e citadas no blog.
 - Sem segredo no repo: `DATABASE_URL` vem do cofre. Nada de `.env` no git.
 
