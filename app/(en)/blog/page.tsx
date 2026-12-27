@@ -42,13 +42,13 @@ export default function BlogIndexPage() {
         <p className={s.eyebrow}>CENDAR FIELD NOTES</p>
         <h1>Field notes on models, <em>data and agents.</em></h1>
         <p className={s.lede}>How we build checkable training data, evaluate models and run agents, with the sources behind each claim.</p>
-        <p className={s.byline}>Written and edited at Cendar Lab by <Link href="/resume">Moisés Costa</Link> · {listedArticles.length} guides · Updated {new Date(listedArticles.map(a => a.updatedAt).sort().at(-1)!).toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" })}</p>
+        <p className={s.byline}>Written and edited at Cendar Lab by <Link prefetch={false} href="/resume">Moisés Costa</Link> · {listedArticles.length} guides · Updated {new Date(listedArticles.map(a => a.updatedAt).sort().at(-1)!).toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" })}</p>
       </header>
 
       <section className={s.clusters} aria-label="Where to start">
         {clusters.map(cluster => <div key={cluster.title} className={s.cluster}>
           <h2>{cluster.title}</h2><p>{cluster.body}</p>
-          <ul>{cluster.links.map(([label, href]) => <li key={href}><Link href={href}>{label}</Link></li>)}</ul>
+          <ul>{cluster.links.map(([label, href]) => <li key={href}><Link prefetch={false} href={href}>{label}</Link></li>)}</ul>
         </div>)}
       </section>
 
@@ -57,17 +57,17 @@ export default function BlogIndexPage() {
           {featured.image && <Image className={s.cardImage} src={featured.image.src} alt={featured.image.alt} width={featured.image.width} height={featured.image.height} sizes="(max-width: 1200px) 90vw, 1096px" priority />}
           <div className={s.featuredCopy}>
             <div className={s.articleMeta}><span className={s.chip}>{featured.category}</span><span>≈ {readingMinutes(featured)} min read</span></div>
-            <h2><Link href={`/blog/${featured.slug}`}>{featured.title}</Link></h2>
+            <h2><Link prefetch={false} href={`/blog/${featured.slug}`}>{featured.title}</Link></h2>
             <p>{featured.summary}</p>
-            <Link className={s.readLink} href={`/blog/${featured.slug}`}>Read the guide <span aria-hidden="true">↗</span><span className="sr-only">: {featured.title}</span></Link>
+            <Link prefetch={false} className={s.readLink} href={`/blog/${featured.slug}`}>Read the guide <span aria-hidden="true">↗</span><span className="sr-only">: {featured.title}</span></Link>
           </div>
         </article>
         {rest.map(article => <article key={article.slug} className={s.card}>
           {article.image && <Image className={s.cardImage} src={article.image.src} alt={article.image.alt} width={article.image.width} height={article.image.height} sizes="(max-width: 700px) 90vw, 500px" />}
           <div className={s.articleMeta}><span className={s.chip}>{article.category}</span><span>≈ {readingMinutes(article)} min read</span></div>
-          <h2><Link href={`/blog/${article.slug}`}>{article.title}</Link></h2>
+          <h2><Link prefetch={false} href={`/blog/${article.slug}`}>{article.title}</Link></h2>
           <p>{article.summary}</p>
-          <Link className={s.readLink} href={`/blog/${article.slug}`}>Read the guide <span aria-hidden="true">↗</span><span className="sr-only">: {article.title}</span></Link>
+          <Link prefetch={false} className={s.readLink} href={`/blog/${article.slug}`}>Read the guide <span aria-hidden="true">↗</span><span className="sr-only">: {article.title}</span></Link>
         </article>)}
       </section>
 

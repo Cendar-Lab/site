@@ -115,7 +115,7 @@ export default function Home() {
                 <span style={{ fontWeight: 500, color: "#6b7280" }}>≈ {readingMinutes(note)} min read</span>
               </p>
               {note.image && <Image className={s.noteThumb} src={note.image.src} alt={note.image.alt} width={note.image.width} height={note.image.height} sizes="(max-width: 860px) 90vw, 340px" />}
-              <h3><Link href={`/blog/${note.slug}`}>{note.title}</Link></h3>
+              <h3><Link prefetch={false} href={`/blog/${note.slug}`}>{note.title}</Link></h3>
               <p>{note.summary}</p>
             </article>
           ))}

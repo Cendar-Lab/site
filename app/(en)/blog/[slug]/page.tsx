@@ -38,7 +38,7 @@ export default async function ArticlePage({ params }: Props) {
   return <div className={publicStyles.shell}><PublicHeader /><main id="main">
     <div className={s.breadcrumb}><Link href="/blog">← Field notes</Link><span>{article.category}</span></div>
     <article className={s.article}>
-      <header><p className={s.eyebrow}>{article.category}</p><h1>{article.title}</h1><p className={s.subtitle}>{article.summary}</p><div className={s.articleMeta}><span>Cendar Lab · edited by <Link href="/resume">{profile.name}</Link></span><span>Updated <time dateTime={article.updatedAt}>{article.updatedAt}</time></span><span>≈ {readingMinutes(article)} min read</span></div></header>
+      <header><p className={s.eyebrow}>{article.category}</p><h1>{article.title}</h1><p className={s.subtitle}>{article.summary}</p><div className={s.articleMeta}><span>Cendar Lab · edited by <Link prefetch={false} href="/resume">{profile.name}</Link></span><span>Updated <time dateTime={article.updatedAt}>{article.updatedAt}</time></span><span>≈ {readingMinutes(article)} min read</span></div></header>
       {article.image && <figure className={s.cover}><Image src={article.image.src} alt={article.image.alt} width={article.image.width} height={article.image.height} sizes="(max-width: 860px) calc(100vw - 40px), 780px" loading="eager" /><figcaption>{article.image.caption}</figcaption></figure>}
       {article.disclaimer && <aside role="note" className={s.disclaimer}>{article.disclaimer}</aside>}
       {article.sections.filter(section => section.id && section.download).map(section => <aside key={section.id} className={s.callout}><a href={`#${section.id}`}>Jump to the worksheet and blank CSV ↓</a></aside>)}
@@ -57,7 +57,7 @@ export default async function ArticlePage({ params }: Props) {
         })}</p> : null}
       </section>)}</div>
       {article.sources?.length ? <section id="sources" className={s.sources} aria-labelledby="sources-heading"><h2 id="sources-heading">Sources and scope</h2><p>{article.sourcesNote ?? "By Cendar Lab. This guide references the documentation below; it does not imply vendor affiliation or a comparative test. Consult the scope note for the distinction between documented facts, recommendations and illustrative examples."}</p><ul>{article.sources.map(source => <li id={`source-${source.id}`} key={source.id}><a href={source.url}>{source.title}</a><p>{source.note} Consulted <time dateTime={source.accessedAt}>{source.accessedAt}</time>.</p></li>)}</ul></section> : null}
-      <section className={s.related}><h2>Read next</h2>{article.relatedSlugs.map(related => blogArticles.find(a => a.slug === related)).filter(a => a !== undefined).map(a => <Link key={a.slug} href={`/blog/${a.slug}`}>{a.title} →</Link>)}</section>
+      <section className={s.related}><h2>Read next</h2>{article.relatedSlugs.map(related => blogArticles.find(a => a.slug === related)).filter(a => a !== undefined).map(a => <Link prefetch={false} key={a.slug} href={`/blog/${a.slug}`}>{a.title} →</Link>)}</section>
       {article.serviceLink && <aside className={s.callout}><h2>Need help with implementation?</h2><Link className={publicStyles.secondary} href={article.serviceLink.href}>{article.serviceLink.label} →</Link></aside>}
     </article>
     <ProjectInquiry entryPoint="blog" />
