@@ -1,6 +1,9 @@
 import { expect, test } from "bun:test";
 import { Glob } from "bun";
 import type { Metadata } from "next";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import InferenceCalculatorPage from "../app/(en)/tools/inference-calculator/page";
 import { siteUrl } from "./profile";
 import { metadata as root } from "./root-metadata";
 
@@ -20,6 +23,12 @@ for (const file of new Glob("app/**/page.tsx").scanSync()) {
     pages.push({ route, metadata: page.metadata ?? await page.generateMetadata!({ params: Promise.resolve(params) }) });
   }
 }
+
+test("the calculator page opens with the tool, and Request a sample leads to the form on the home page", () => {
+  const html = renderToStaticMarkup(createElement(InferenceCalculatorPage));
+  expect(html).toContain('type="range"');
+  expect(html).toContain('href="/#project-inquiry"');
+});
 
 test("every page publishes its own address, a share image and the brand only once", () => {
   expect(pages.length).toBeGreaterThan(20);
