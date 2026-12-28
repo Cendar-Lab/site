@@ -6,9 +6,22 @@ on:
 jobs:
   testes:
     runs-on: kvm4
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_PASSWORD: teste-ci
+          POSTGRES_DB: cendar_test
+    env:
+      CENDAR_TEST_DATABASE_URL: postgres://cendar_intake_test:teste-ci@postgres:5432/cendar_test
     steps:
       - uses: actions/checkout@v4
       - run: docker build --target verify --output type=cacheonly --build-arg BUN_VERSION="$(cat .bun-version)" .
+      # O formulário de contato gravando num Postgres de verdade, com as permissões de produção.
+      - run: bun install --frozen-lockfile
+      - name: espera o Postgres
+        run: for i in $(seq 1 30); do bun -e "await new Bun.SQL(process.env.CENDAR_TEST_DATABASE_URL.replace('cendar_intake_test', 'postgres'))\`select 1\`" 2>/dev/null && exit 0; sleep 1; done; exit 1
+      - run: bun run test:db
       - run: docker build --output type=cacheonly --build-arg BUN_VERSION="$(cat .bun-version)" .
 
   segredos:

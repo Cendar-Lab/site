@@ -10,7 +10,8 @@ if (databaseURL) {
 }
 export default defineConfig({
   testDir: "./tests", workers: 1, fullyParallel: false,
-  use: { baseURL, channel: "chrome", headless: true, trace: "retain-on-failure" },
+  // The Playwright image brings its own Chromium; elsewhere, the installed Chrome.
+  use: { baseURL, channel: process.env.PLAYWRIGHT_BROWSERS_PATH ? undefined : "chrome", headless: true, trace: "retain-on-failure" },
   webServer: {
     command: "bun --bun .next/standalone/server.js", url: baseURL, reuseExistingServer: false, timeout: 60000,
     env: { HOSTNAME: "127.0.0.1", PORT: port, SITE_URL: baseURL, LOCAL_PREVIEW: "true", LOCAL_DATA_DIR: path.join(process.cwd(), ".local-data/e2e"), DATABASE_URL: databaseURL,

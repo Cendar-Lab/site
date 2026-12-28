@@ -1,4 +1,4 @@
-import { afterAll, expect, test } from "bun:test";
+import { afterAll, beforeAll, expect, test } from "bun:test";
 import { SQL } from "bun";
 import { parseLead } from "../lib/intake";
 import { store, storeLead, SubmissionConflict } from "../lib/storage";
@@ -9,12 +9,23 @@ import { POST as postEvent } from "../app/api/events/route";
 const databaseURL = process.env.CENDAR_TEST_DATABASE_URL;
 if (!databaseURL) throw new Error("Set CENDAR_TEST_DATABASE_URL to the isolated database before running test:db");
 const url = new URL(databaseURL);
-if (url.hostname !== "127.0.0.1" || url.port !== "5468" || url.pathname !== "/cendar_test" || url.username !== "cendar_intake_test") throw new Error("Integration tests require the isolated, limited test role");
+const isolated = url.host === "127.0.0.1:5468" || (process.env.CI && url.host === "postgres:5432");
+if (!isolated || url.pathname !== "/cendar_test" || url.username !== "cendar_intake_test") throw new Error("Integration tests require the isolated, limited test role");
 process.env.DATABASE_URL = databaseURL;
-process.env.LOCAL_PREVIEW = "true";
+if (url.hostname === "127.0.0.1") process.env.LOCAL_PREVIEW = "true"; // the app itself then refuses a remote database
 const limited = new SQL({ url: databaseURL, max: 1 });
 url.username = "postgres";
 const admin = new SQL({ url: url.href, max: 1 });
+// An empty database gets the migrations and a role with the same grants as production: insert events, call submit_lead.
+beforeAll(async () => {
+  const [{ ready }] = await admin`select to_regclass('portfolio.leads') is not null as ready`;
+  if (ready) return;
+  for (const name of ["001-portfolio", "002-idempotent-intake", "003-crm"]) await admin.file(`db/${name}.sql`);
+  await admin.unsafe(`CREATE ROLE cendar_intake_test LOGIN PASSWORD '${url.password}';
+    GRANT USAGE ON SCHEMA portfolio TO cendar_intake_test;
+    GRANT EXECUTE ON FUNCTION portfolio.submit_lead(uuid,jsonb) TO cendar_intake_test;
+    GRANT INSERT ON portfolio.events TO cendar_intake_test;`);
+});
 afterAll(async () => { await limited.close(); await admin.close(); });
 const lead = parseLead({ name: "Synthetic integration", email: "integration@example.com", company: "Example Services", message: "A synthetic project for database integration tests.", companyWebsite: "example.com", tools: "A CRM", timeline: "Not decided", budgetRange: "over-10000", consent: true });
 
