@@ -23,8 +23,6 @@ jobs:
         run: for i in $(seq 1 30); do bun -e "await new Bun.SQL(process.env.CENDAR_TEST_DATABASE_URL.replace('cendar_intake_test', 'postgres'))\`select 1\`" 2>/dev/null && exit 0; sleep 1; done; exit 1
       - run: bun run test:db
       - run: docker build --output type=cacheonly --build-arg BUN_VERSION="$(cat .bun-version)" .
-      # Testes de tela no Chromium. PR que só mexe em documento usa o cache e não os repete.
-      - run: docker build --progress=plain --target navegador --output type=cacheonly --build-arg BUN_VERSION="$(cat .bun-version)" .
 
   segredos:
     runs-on: kvm4

@@ -23,7 +23,7 @@ bun run typecheck
 bun run lint          # oxlint with --deny-warnings (config in .oxlintrc.json)
 bun run test           # unit tests (lib/, app/)
 bun run test:db        # contact form on a real Postgres; CI runs it on every PR (setup below)
-bun run test:e2e       # Playwright; CI runs it on every PR that changes the site (setup below)
+bun run test:e2e       # Playwright; CI runs it on main after each merge (setup below)
 ```
 
 `test:db` prepares an empty database by itself:
@@ -34,8 +34,8 @@ CENDAR_TEST_DATABASE_URL=postgres://cendar_intake_test:test@127.0.0.1:5468/cenda
 docker stop cendar-test
 ```
 
-CI runs `test:e2e` in the `navegador` stage of the `Dockerfile` (Chromium, synthetic Analytics ID); a PR that changes only
-documentation hits the Docker cache. Same run on the server, without a PR:
+`navegador.yml` runs `test:e2e` on `main` after each merge, in the `navegador` stage of the `Dockerfile` (Chromium, synthetic
+Analytics ID). It does not block the PR: check that it is green before publishing. Same run on the server:
 
 ```sh
 docker build --progress=plain --target navegador --output type=cacheonly .

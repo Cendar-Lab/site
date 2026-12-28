@@ -1,0 +1,15 @@
+# Testes de tela depois da mescla: levam minutos e não seguram o PR. Vermelho na main: conserte antes de publicar.
+# Mescla nova cancela a rodada anterior; vale a última.
+name: navegador
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md', 'docs/**']
+enable-email-notifications: true
+
+jobs:
+  tela:
+    runs-on: kvm4
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build --progress=plain --target navegador --output type=cacheonly --build-arg BUN_VERSION="$(cat .bun-version)" .
