@@ -39,9 +39,13 @@ const config: NextConfig = {
         "mcp-protocol-multi-agent-mesh-architecture": "model-context-protocol-in-production",
         "vllm-production-optimization-guide-2026": "local-vs-cloud-llm-inference-economics",
         "private-vpc-ai-data-sovereignty": "local-vs-cloud-llm-inference-economics",
+        "replace-gpt-4-with-a-fine-tuned-model": "local-vs-cloud-llm-inference-economics",
+        "whisper-local-offline-vs-nuvem-transcricao": "local-vs-cloud-llm-inference-economics",
       }).map(([from, to]) => ({ source: `/blog/${from}`, destination: `/blog/${to}`, permanent: true })),
       // Demo removida em 03/12/2026 (métricas simuladas); a URL estava indexada.
       { source: "/prometheus", destination: "/", permanent: true },
+      // Imagem de compartilhamento antiga, ainda pedida por buscadores.
+      { source: "/opengraph-image", destination: "/social-card.png", permanent: true },
     ];
   },
   async headers() {
