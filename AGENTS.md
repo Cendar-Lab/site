@@ -4,8 +4,8 @@ Código de cendarlab.com (Next.js 16, Bun, Postgres). Este repo é a fonte únic
 
 ## Rodar
 `bun install`, `bun run typecheck`, `bun run lint` (oxlint, zero avisos), `bun run test` (unitários). Em todo PR o CI roda os três, o contato
-gravado num Postgres (`test:db`) e a imagem, e só mescla no verde: não precisa repetir antes. Mudou tela ou formulário: `test:e2e` na KVM 8,
-antes de publicar (receita no README). Subir o Bun: `.bun-version` e o `ARG BUN_VERSION` do Dockerfile no mesmo commit.
+gravado num Postgres (`test:db`), a imagem e, se o site mudou, os testes de tela (`test:e2e`), e só mescla no verde: não precisa repetir
+antes. Subir o Bun: `.bun-version` e o `ARG BUN_VERSION` do Dockerfile no mesmo commit.
 
 ## Produção
 A imagem (base `oven/bun`, runtime em Bun) é construída na KVM 8 a partir da `main` daqui por `site.sh construir` e ligada por

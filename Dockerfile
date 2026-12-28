@@ -29,6 +29,21 @@ ARG GOOGLE_SITE_VERIFICATION=""
 ENV SITE_URL=$SITE_URL NEXT_TELEMETRY_DISABLED=1 NEXT_PUBLIC_GA_ID=$NEXT_PUBLIC_GA_ID GOOGLE_SITE_VERIFICATION=$GOOGLE_SITE_VERIFICATION
 RUN --mount=type=cache,id=site-next,target=/app/.next/cache bun --bun next build
 
+# Testes de tela (CI): Chromium da imagem do Playwright, na mesma versão do package.json. Fora da imagem final. Compila de novo
+# porque o endereço do site entra no build. Sem mudança no contexto, a camada vem do cache e nada roda.
+FROM oven/bun:${BUN_VERSION} AS bun-glibc
+FROM mcr.microsoft.com/playwright:v1.66.1-noble AS navegador
+WORKDIR /app
+COPY --from=bun-glibc /usr/local/bin/bun /usr/local/bin/bun
+COPY package.json bun.lock ./
+RUN --mount=type=cache,target=/root/.bun/install/cache bun install --frozen-lockfile
+COPY . .
+# Analytics com ID e endereço fictícios: sem eles, os testes de consentimento ficam pulados. Nada sai para o Google.
+ENV SITE_URL=http://127.0.0.1:3260 NEXT_TELEMETRY_DISABLED=1 CENDAR_GA_TEST=true NEXT_PUBLIC_GA_ID=G-TESTCENDAR \
+    NEXT_PUBLIC_GA_ALLOWED_ORIGIN=http://127.0.0.1:3260 GOOGLE_SITE_VERIFICATION=synthetic-public-verification
+RUN --mount=type=cache,id=site-next-navegador,target=/app/.next/cache bun --bun next build
+RUN cp -r .next/static .next/standalone/.next/ && cp -r public .next/standalone/ && bun x --bun playwright test --reporter=list --retries=1 --workers=2 --timeout=90000
+
 # Imagem final: saída `standalone` do Next, rodando com Bun, sem node_modules de desenvolvimento.
 FROM base AS runtime
 ENV NODE_ENV=production PORT=3000 HOSTNAME=0.0.0.0 NEXT_TELEMETRY_DISABLED=1

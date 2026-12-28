@@ -23,7 +23,7 @@ bun run typecheck
 bun run lint          # oxlint with --deny-warnings (config in .oxlintrc.json)
 bun run test           # unit tests (lib/, app/)
 bun run test:db        # contact form on a real Postgres; CI runs it on every PR (setup below)
-bun run test:e2e       # Playwright, before publishing a page or form change: 92 tests, 1 to 2 min (setup below)
+bun run test:e2e       # Playwright; CI runs it on every PR that changes the site (setup below)
 ```
 
 `test:db` prepares an empty database by itself:
@@ -31,17 +31,14 @@ bun run test:e2e       # Playwright, before publishing a page or form change: 92
 ```sh
 docker run --rm -d --name cendar-test -p 127.0.0.1:5468:5432 -e POSTGRES_PASSWORD=test -e POSTGRES_DB=cendar_test postgres:16-alpine
 CENDAR_TEST_DATABASE_URL=postgres://cendar_intake_test:test@127.0.0.1:5468/cendar_test bun run test:db
+docker stop cendar-test
 ```
 
-`test:e2e` needs Google Chrome and a standalone build. The server has no Chrome, so use the Playwright image there (same
-version as `package.json`), with that database running. `docker stop cendar-test` when done.
+CI runs `test:e2e` in the `navegador` stage of the `Dockerfile` (Chromium, synthetic Analytics ID); a PR that changes only
+documentation hits the Docker cache. Same run on the server, without a PR:
 
 ```sh
-SITE_URL=http://127.0.0.1:3260 bun run build
-cp -r .next/static .next/standalone/.next/ && cp -r public .next/standalone/
-docker run --rm --network host --ipc=host -v "$PWD":/app -v "$(readlink -f "$(command -v bun)")":/usr/local/bin/bun:ro -w /app \
-  -e CENDAR_TEST_DATABASE_URL=postgres://cendar_intake_test:test@127.0.0.1:5468/cendar_test \
-  mcr.microsoft.com/playwright:v1.66.1-noble bun x --bun playwright test
+docker build --progress=plain --target navegador --output type=cacheonly .
 ```
 
 Environment variables read by the app: `DATABASE_URL`, `LOCAL_PREVIEW`, `LOCAL_DATA_DIR`, `SITE_URL`,

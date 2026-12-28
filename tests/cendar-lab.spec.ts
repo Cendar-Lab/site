@@ -101,6 +101,8 @@ test("skip link, optional details and errors are keyboard accessible", async ({ 
 
 test("consent refusal, acceptance, repeated acceptance, revocation and reload", async ({ page }) => {
   const calls: string[] = [], external: string[] = [];
+  // Build do CI tem um ID fictício do Google: responde aqui mesmo, sem sair para a rede.
+  await page.route("https://www.googletagmanager.com/**", route => route.fulfill({ contentType: "application/javascript", body: "" }));
   page.on("request", request => {
     if (request.url().includes("/api/events")) calls.push(request.postData() || "");
     if (/google-analytics|googletagmanager|facebook\.net|api\.msccompany/.test(request.url())) external.push(request.url());
@@ -108,7 +110,7 @@ test("consent refusal, acceptance, repeated acceptance, revocation and reload", 
   await page.goto(`${landing}?utm_source=person@example.com`);
   await page.getByRole("button", { name: "No thanks", exact: true }).click();
   await page.locator("header").getByRole("link", { name: "Request a sample", exact: true }).click();
-  await page.reload(); expect(calls).toHaveLength(0);
+  await page.reload(); expect(calls).toHaveLength(0); expect(external).toEqual([]);
   await page.getByRole("button", { name: "Analytics preferences", exact: true }).click();
   await expect(page.getByRole("button", { name: "Allow analytics", exact: true })).toBeFocused();
   await page.getByRole("button", { name: "Allow analytics", exact: true }).click();
@@ -122,7 +124,9 @@ test("consent refusal, acceptance, repeated acceptance, revocation and reload", 
   await page.getByRole("button", { name: "No thanks", exact: true }).click();
   await page.reload();
   await page.getByLabel("Your name", { exact: true }).fill("Synthetic owner");
-  expect(calls).toHaveLength(2); expect(external).toEqual([]);
+  // Com Google no build: um carregamento por página aberta com o sim, nenhum depois do não.
+  const google = "https://www.googletagmanager.com/gtag/js?id=G-TESTCENDAR";
+  expect(calls).toHaveLength(2); expect(external).toEqual(process.env.CENDAR_GA_TEST === "true" ? [google, google] : []);
   expect(calls.join(" ")).not.toContain("person@example.com");
 });
 

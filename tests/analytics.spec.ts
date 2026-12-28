@@ -52,6 +52,7 @@ test("fresh Google consent, no raw URL or PII, one page view per navigation and 
   await page.getByRole("button", { name: "No thanks", exact: true }).click();
   expect(await page.evaluate(() => (window as unknown as Record<string, unknown>)["ga-disable-G-TESTCENDAR"])).toBe(true);
   const before = (await eventCommands(page)).length;
+  await page.getByRole("link", { name: "← Back to portfolio", exact: true }).click();
   await page.locator("header").getByRole("link", { name: "Request a sample", exact: true }).click();
   expect(await eventCommands(page)).toHaveLength(before);
   await page.reload();

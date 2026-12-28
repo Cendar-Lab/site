@@ -34,7 +34,8 @@ test("resposta barrada volta uma vez para a IA; se insistir no erro, a frase nã
   const errada: Rascunho = { situacao: "respondida", frases: [{ texto: "O limite é de 44 horas por semana.", fontes: [{ id: JORNADA, trecho: TRECHO }] }] };
   const certa: Rascunho = { situacao: "respondida", frases: [{ texto: "O limite é de 42 horas por semana.", fontes: [{ id: JORNADA, trecho: TRECHO }] }] };
   const plano = { tipo: "pergunta", buscas: ["duração do trabalho normal horas semanais"], dispositivos: ["art. 7º, XIII"], temas: [] };
-  const rodar = (falas: unknown[]) => { const pedidos: string[] = []; return responder("Quantas horas por semana?", base, criarBusca(base), async ({ mensagem }) => { pedidos.push(mensagem); return falas.shift(); }, "2026-12-27").then((r) => ({ ...r, pedidos })); };
+  const busca = criarBusca(base); // montar o índice é a parte lenta: uma vez só
+  const rodar = (falas: unknown[]) => { const pedidos: string[] = []; return responder("Quantas horas por semana?", base, busca, async ({ mensagem }) => { pedidos.push(mensagem); return falas.shift(); }, "2026-12-27").then((r) => ({ ...r, pedidos })); };
   const consertou = await rodar([plano, errada, certa]), insistiu = await rodar([plano, errada, errada]);
   expect(consertou.pedidos[2]).toContain("O número 44 não aparece nas fontes da frase.");
   expect(consertou.resposta).toMatchObject({ situacao: "respondida", frases: certa.frases });

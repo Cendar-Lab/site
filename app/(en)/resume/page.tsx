@@ -30,6 +30,7 @@ export default function Resume() {
         <a className="button" href="/moises-costa-resume.pdf" download data-track="resume_download">Download PDF</a>
         <a className="text-link" href="/moises-costa-curriculo-pt.pdf" download lang="pt-BR">Currículo em português</a>
         <button className="print-button" data-print>Print</button>
+        <button className="print-button" data-privacy-settings>Analytics preferences</button>
       </div>
     </div>
     <p className="resume-contact">{profile.location} · UTC−3<br/><a href={`mailto:${profile.email}`}>{profile.email}</a><br/><a href={profile.linkedin}>linkedin.com/in/moises-costa-rj</a> · <a href={profile.github}>github.com/Finish-Him</a></p>
