@@ -50,7 +50,7 @@ const faq: [string, string][] = [
   ["A IA inventa jurisprudência?", "Perguntamos sobre 15 temas do STJ que não existem: três das quatro reconheceram que eram falsos, e o DeepSeek tratou 5 como reais. Numa minuta o risco pode ser maior, porque a IA escreve a citação sozinha. Isso se mede com os casos do escritório."],
   ["Vocês testam a ferramenta que já pagamos?", "Sim: ChatGPT, Gemini, Claude ou plataforma jurídica, pela conta do escritório. O resultado é de vocês; nada é publicado."],
   ["E o sigilo dos casos?", "Os casos entram sem nome de parte. Onde ficam, quem lê e o que é apagado no fim vai no contrato."],
-  ["Por que confiar no teste de vocês?", "O método, os limites e o erro que corrigimos estão publicados. As 119 perguntas com gabarito vão a quem pedir pelo formulário."],
+  ["Por que confiar no teste de vocês?", "O método, os limites e o erro que corrigimos estão publicados. Uma amostra das perguntas, com gabarito, vai a quem pedir pelo formulário."],
 ];
 
 export default function AiTestPage() {

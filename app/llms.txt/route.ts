@@ -23,6 +23,7 @@ export function GET() {
     `- [Brazilian legal dataset](${siteUrl}/datasets/brazilian-legal-data): Constitution by amendment, STJ binding precedents and, in preparation, STJ decisions (STF planned for v1.1), with checkable answers and official sources; commercial license (Portuguese page: ${siteUrl}/pt/dados-juridicos).`,
     `- [Datasets](${siteUrl}/datasets): Open datasets and custom data for pre-training, post-training, RL, RAG and API delivery.`,
     `- [Domain agents](${siteUrl}/agents): How we build agents that stay inside one domain.`,
+    `- [Portfolio](${siteUrl}/portfolio): Two AI agents, shown through recorded answers and a simulated chat, and two games to play. The legal agent answers in Portuguese with the official passage (${siteUrl}/pt/portfolio/agente-juridico); its mistakes are published too.`,
     `- [Field notes](${siteUrl}/blog): Educational guides and their sources.`,
     `- [Inference calculator](${siteUrl}/tools/inference-calculator): Compare a managed model API with dedicated inference.`,
     `- [Games](${siteUrl}/games): Sentinela de Pindorama, a free browser tower defense set in Brazil, and Pindorama, an RPG with an AI game master (Portuguese page: ${siteUrl}/pt/jogos).`,

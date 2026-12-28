@@ -23,7 +23,7 @@ bun run typecheck
 bun run lint          # oxlint with --deny-warnings (config in .oxlintrc.json)
 bun run test           # unit tests (lib/, app/)
 bun run test:db        # contact form on a real Postgres; CI runs it on every PR (setup below)
-bun run test:e2e       # Playwright, before publishing a page or form change: 84 tests, 1 to 2 min (setup below)
+bun run test:e2e       # Playwright, before publishing a page or form change: 92 tests, 1 to 2 min (setup below)
 ```
 
 `test:db` prepares an empty database by itself:
@@ -72,10 +72,11 @@ The source of truth is `git.cendarlab.com` (Forgejo, private). Pull requests are
 - lib/ - content and domain logic (blog data in `blog-content/`, AEO analysis, storage); unit tests sit beside the code
 - db/ - SQL migrations (`001` to `004`, already applied in production)
 - public/ - static files: images, 3D model, resume PDFs, downloads, `ai-catalog.json`
-- scripts/ - `editorial-art.mjs` generates the blog cover images (needs `sharp`)
+- scripts/ - `editorial-art.mjs` generates the blog cover images (needs `sharp`); `agente/` rebuilds what the legal agent page shows, in this
+  order: `montar-base.ts` (official texts), `rodar.ts` (asks the model), `montar-respostas.ts` (recorded runs + `notas.json` = published answers)
 - tests/ - Playwright end-to-end specs
 - integration/ - database integration tests
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). STJ themes in `public/agente/temas-stj.json`: CC BY, Superior Tribunal de Justiça, adapted.

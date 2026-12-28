@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 const config: NextConfig = {
   output: "standalone",
   outputFileTracingRoot: process.cwd(),
-  outputFileTracingExcludes: { "/*": ["./.env*", "./.local-data/**/*", "./tests/**/*", "./integration/**/*", "./test-results/**/*", "./playwright-report/**/*"] },
+  outputFileTracingExcludes: { "/*": ["./.env*", "./.local-data/**/*", "./tests/**/*", "./scripts/**/*", "./integration/**/*", "./test-results/**/*", "./playwright-report/**/*"] },
   turbopack: { root: process.cwd() },
   poweredByHeader: false,
   experimental: {
@@ -50,7 +50,7 @@ const config: NextConfig = {
       "/images/:path*\\.(png|jpg|webp|svg)",
       "/brand-elements/:path*\\.(png|webp|svg)",
       "/system-sculpture.glb", "/system-sculpture.webp",
-      "/social-card.png", "/social-card.svg", "/favicon.ico", "/favicon.svg",
+      "/social-card.png", "/social-card.svg", "/favicon.ico", "/favicon.svg", "/agente/(constituicao|temas-stj)\\.json",
     ];
     return [{ source: "/(.*)", headers: [
       { key: "X-Content-Type-Options", value: "nosniff" },

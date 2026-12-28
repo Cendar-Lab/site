@@ -10,6 +10,8 @@ playwright-report/
 
 # Datasets e artefatos de ML ficam no GCS (scripts/cendar-data.ts); o Git guarda so o manifest.json
 *.jsonl
+# As rodadas do agente são pequenas, e montar-respostas.ts não roda sem elas
+!scripts/agente/rodadas/*.jsonl
 *.parquet
 *.safetensors
 *.gguf

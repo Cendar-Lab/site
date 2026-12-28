@@ -4,6 +4,7 @@ import { listedArticles } from "@/lib/blog";
 import { ptArticles } from "@/lib/blog-pt";
 import { openDatasets } from "@/lib/datasets";
 import { legalDataPageUpdatedAt } from "@/lib/legal-data";
+import { agentePath, portfolioPaths, respostas } from "@/lib/portfolio";
 
 type Entry = { path: string; lastModified?: string };
 
@@ -20,6 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...openDatasets.map(dataset => ({ path: `/datasets/${dataset.slug}`, lastModified: dataset.measuredAt })),
     { path: "/blog", lastModified: latest(listedArticles.map(article => article.updatedAt)) }, { path: "/resume" }, { path: "/privacy" },
     { path: "/tools/inference-calculator" }, { path: "/games" },
+    { path: portfolioPaths.en }, { path: portfolioPaths.pt }, { path: agentePath, lastModified: respostas.data },
     { path: "/pt" }, { path: "/pt/teste-ia-juridica" }, { path: "/pt/dados-juridicos", lastModified: legalDataPageUpdatedAt }, { path: "/pt/agentes/juridico" }, { path: "/pt/agentes/setor-publico" }, { path: "/pt/jogos" }, { path: "/pt/blog", lastModified: latest(ptArticles.map(article => article.updatedAt)) },
     ...ptArticles.map(article => ({ path: `/pt/blog/${article.slug}`, lastModified: article.updatedAt })),
     ...listedArticles.map(article => ({ path: `/blog/${article.slug}`, lastModified: article.updatedAt })),

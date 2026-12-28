@@ -39,7 +39,7 @@ export const legalDataEn: Copy = {
     "Removal requests go through the form below and are answered by a person.",
   ],
   delivery: [
-    ["Sample on request", "119 questions on the Constitution and STJ themes, with the answers and the checker, so you can test the format before buying."],
+    ["Sample on request", "A few questions on the Constitution and STJ themes, with the answers and the checker, so you can test the format before buying."],
     ["Full set", "JSONL or Parquet files, or API access, under a commercial license. Priced per layer and volume, sent with the sample."],
     ["Custom slice", "A legal area, court or task you need, built from the same sources and schema."],
     ["Private evaluation", "New items, never published, run on your product and on GPT, Gemini, Claude and DeepSeek. You get accuracy by error type, side by side."],
@@ -48,7 +48,7 @@ export const legalDataEn: Copy = {
     ["How is this different from existing Brazilian legal corpora?", "Large raw corpora already exist, mostly text without labels. This set adds the answer and its source, so you can train and grade against it. In our benchmark of 119 checks on the Constitution and STJ themes, four models scored between 42.0% and 86.6%. Asked whether 30 STJ themes were active or cancelled, Gemini and GPT gave opposite answers on 21."],
     ["Can I train a commercial model on it?", "Yes. The full set ships with a commercial license, and its sources are official acts, court decisions and STJ open data under CC BY."],
     ["Is there a case law API I can use in a product?", "The CNJ DataJud API returns case metadata, and its terms rule out commercial use. The STJ publishes open data files under CC BY. The Cendar set covers STJ themes, delivered as files or through an API. It is not a search engine for court rulings."],
-    ["When is the sample ready?", "The Constitution layer is open now. The v0.2 sample, with 119 questions on the Constitution and STJ themes, goes to anyone who asks through the form."],
+    ["When is the sample ready?", "The Constitution layer is open now. A sample of the questions on the Constitution and STJ themes goes to anyone who asks through the form."],
     ["What language is it in?", "The legal text is Brazilian Portuguese. Field names and documentation are in English."],
   ],
 };
@@ -79,7 +79,7 @@ export const legalDataPt: Copy = {
     "Pedido de remoção chega pelo formulário abaixo e é respondido por uma pessoa.",
   ],
   delivery: [
-    ["Amostra sob pedido", "119 perguntas sobre a Constituição e os temas do STJ, com as respostas e o corretor, para testar o formato antes de comprar."],
+    ["Amostra sob pedido", "Algumas perguntas sobre a Constituição e os temas do STJ, com as respostas e o corretor, para testar o formato antes de comprar."],
     ["Base completa", "Arquivos JSONL ou Parquet, ou acesso por API, com licença comercial. Preço por camada e volume, enviado com a amostra."],
     ["Recorte sob medida", "A área, o tribunal ou a tarefa que você precisa, com as mesmas fontes e o mesmo esquema."],
     ["Avaliação privada", "Itens novos, nunca publicados, rodados no seu produto, no GPT, no Gemini, no Claude e no DeepSeek. Você recebe o acerto por tipo de erro, lado a lado."],
@@ -88,7 +88,7 @@ export const legalDataPt: Copy = {
     ["O que muda em relação aos corpora jurídicos que já existem?", "Já existem corpora grandes de texto, quase sempre sem rótulo. Esta base traz a resposta e a fonte dela, para treinar e avaliar contra elas. No nosso teste de 119 perguntas sobre a Constituição e os temas do STJ, quatro IAs acertaram de 42,0% a 86,6%. Perguntadas se 30 temas estavam em vigor ou cancelados, o Gemini e o GPT deram respostas opostas em 21."],
     ["Posso treinar um modelo comercial com ela?", "Sim. A base completa vem com licença comercial, e as fontes são atos oficiais, decisões judiciais e dados abertos do STJ com licença CC BY."],
     ["Existe API de jurisprudência para usar em produto?", "A API Datajud do CNJ entrega metadados e o termo veda uso comercial. O STJ publica arquivos abertos, com licença CC BY. A base da Cendar traz temas do STJ, por arquivo ou API. Não é uma busca de acórdãos."],
-    ["Quando sai a amostra?", "A camada da Constituição já está aberta. A amostra v0.2, com 119 perguntas sobre a Constituição e os temas do STJ, vai a quem pedir pelo formulário."],
+    ["Quando sai a amostra?", "A camada da Constituição já está aberta. Uma amostra das perguntas sobre a Constituição e os temas do STJ vai a quem pedir pelo formulário."],
     ["Em que língua está?", "O texto jurídico está em português do Brasil. Os nomes de campo e a documentação, em inglês."],
   ],
 };

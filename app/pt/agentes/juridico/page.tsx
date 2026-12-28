@@ -3,6 +3,7 @@ import Link from "next/link";
 import { publicStyles as s } from "@/components/public-site";
 import { PtHeader, PtFooter, PtInquiry } from "@/components/public-site-pt";
 import { aiTestPath, aiTestQuestions, aiTestResults } from "@/lib/legal-benchmark-pt";
+import { acertos, agentePath } from "@/lib/portfolio";
 import { siteUrl } from "@/lib/profile";
 import { breadcrumbs, jsonLd } from "@/lib/schema";
 import { ptMethod, ptSteps } from "@/lib/pt-offer";
@@ -69,6 +70,7 @@ export default function JuridicoPage() {
       <section id="prova" className={s.section} aria-labelledby="prova-heading">
         <div className={s.sectionIntro}><p className={s.eyebrow}>POR QUE MEDIR ANTES</p><h2 id="prova-heading">Sozinha, a IA erra o precedente.</h2>
           <p>Testamos quatro IAs em {aiTestQuestions} perguntas sobre a Constituição e o STJ. Nos temas do STJ, a melhor acertou {aiTestResults[0].precedents}. Por isso o agente responde com o trecho na mão, e o acerto é medido em casos do escritório antes de entrar em uso.</p>
+          <p><Link className={d.inline} href={agentePath}>Ver o agente responder {acertos.total} perguntas</Link></p>
           <p><Link className={d.inline} href={aiTestPath}>Ver onde cada IA errou</Link></p>
           <p><Link className={d.inline} href="/pt/blog/como-impedir-ia-de-inventar-jurisprudencia">Como impedir a IA de inventar jurisprudência</Link></p>
         </div>

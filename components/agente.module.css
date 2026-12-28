@@ -1,0 +1,82 @@
+/* /pt/portfolio/agente-juridico. O que é igual ao portfólio (vozes, lei, tarja, botões) vem de portfolio.module.css. */
+.topo { padding-block: 24px 40px; }
+.topo h1 { margin-top: 18px; }
+.topo p { margin-top: 18px; max-width: 44ch; font-size: 18px; line-height: 1.55; }
+.mesa { display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(0, .82fr); gap: 56px; align-items: start; }
+.cartao { scroll-margin-top: 12px; }
+.cartao h2:focus { outline: none; }
+.cartao[aria-busy="true"] > * { opacity: .45; }
+
+.chave { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-block: 20px 22px; padding: 4px; border-radius: 14px; background: var(--color-sage); }
+.chave button { min-height: 46px; border: 0; border-radius: 11px; background: none; color: var(--color-ink); font-size: 16px; font-weight: 600; transition: background-color 160ms; }
+.chave button[aria-pressed="true"] { background: var(--color-ink); color: var(--color-canvas); }
+
+.frases { display: grid; gap: 26px; margin: 0; padding: 0; list-style: none; }
+.frases li { display: grid; gap: 10px; }
+.recado { margin-bottom: 18px; color: var(--color-ink); font-size: 19px; font-weight: 700; line-height: 1.45; }
+.avisos { display: grid; gap: 6px; margin: 20px 0 0; padding: 14px 16px; border-radius: 12px; background: var(--color-sky); color: var(--color-ink); font-size: 15px; line-height: 1.5; list-style: none; }
+.selo { display: flex; align-items: center; gap: 8px; margin-top: 20px; color: var(--barro); font-size: 15px; font-weight: 700; }
+.selo svg { width: 18px; transform: rotate(45deg); }
+.selo[data-certa] { color: var(--color-accent); }
+.selo[data-certa] svg { transform: none; }
+.certo { margin-block: 8px; color: var(--color-ink); font-size: 16px; line-height: 1.55; }
+.cartao details { margin-top: 20px; }
+.barrada { display: grid; gap: 6px; padding: 12px 15px; border: 1.5px dashed #ab5c35; border-radius: 12px; }
+.barrada p { font: italic 400 16px/1.5 Georgia, serif; }
+.barrada span { color: var(--barro); font-size: 14px !important; }
+
+.lista h2, .bloco h2 { font: 400 clamp(1.7rem, 3vw, 2.3rem)/1.12 Georgia, serif; letter-spacing: -.03em; text-wrap: balance; }
+.filtros { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 18px 14px; }
+.filtros button { min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 22px; background: var(--color-surface); color: var(--color-ink); font-size: 14px; font-weight: 600; white-space: nowrap; }
+.filtros button span { margin-left: 4px; color: var(--color-muted); font-weight: 400; font-variant-numeric: tabular-nums; }
+.filtros button[aria-pressed="true"] { border-color: var(--color-ink); background: var(--color-ink); color: var(--color-canvas); }
+.filtros button[aria-pressed="true"] span { color: inherit; }
+.lista ul { margin: 0 0 18px; padding: 0; list-style: none; }
+.lista li { border-top: 1px solid var(--line); }
+.lista li a { display: flex; align-items: center; min-height: 58px; padding-block: 12px; font-size: 16px; line-height: 1.45; }
+.lista li a:hover { color: var(--color-accent); }
+.lista li a[aria-current] { padding-left: 14px; border-left: 3px solid var(--color-accent); font-weight: 600; }
+.erro { display: grid; justify-items: start; gap: 10px; margin-block: 12px; }
+.erro p, p.erro { color: var(--barro); font-weight: 600; }
+
+.bloco { display: grid; grid-template-columns: .82fr 1.18fr; gap: 28px 56px; align-items: start; padding-block: 72px; border-top: 1px solid var(--line); }
+.bloco > * { min-width: 0; }
+.bloco > div > p { margin-top: 14px; max-width: 42ch; font-size: 17px; line-height: 1.55; }
+.mesa + .bloco { margin-top: 72px; }
+.conferidor label { display: block; margin-bottom: 8px; font-size: 15px; font-weight: 600; }
+.conferidor textarea { display: block; width: 100%; padding: 14px 16px; border: 1px solid #76857b; border-radius: 14px; background: var(--color-surface); color: var(--color-ink); font: 400 16px/1.55 Arial, sans-serif; resize: vertical; }
+.conferidor textarea:focus-visible { outline: 3px solid #ab5c35; outline-offset: 2px; }
+.conferidor small { display: block; margin-top: 12px; font-size: 14px; color: var(--color-muted); }
+.resumo { margin-top: 26px; font-size: 19px; font-weight: 700; line-height: 1.45; color: var(--color-ink); }
+.achados { display: grid; margin: 12px 0 0; padding: 0; list-style: none; }
+.achados li { display: grid; grid-template-columns: 112px 1fr; gap: 14px; padding-block: 16px; border-top: 1px solid var(--line); }
+.achados li > strong { color: var(--color-accent); font-size: 15px; }
+.achados li:is([data-estado="revogado"], [data-estado="nao_existe"]) > strong { color: var(--barro); }
+.achados li:is([data-estado="outra_lei"], [data-estado="sem_lei"], [data-estado="nao_li"]) > strong { color: var(--color-muted); }
+.achados b, .achados span { display: block; font-size: 16px; line-height: 1.55; overflow-wrap: anywhere; }
+.achados span { color: var(--color-muted); white-space: pre-line; }
+.julgado { margin-top: 14px; padding: 12px 16px; border-radius: 12px; background: var(--color-sky); color: var(--color-ink); font-size: 16px; line-height: 1.5; }
+.limite { font-size: 15px; }
+
+@media (forced-colors: active) {
+  /* O sistema apaga o fundo, que é o que marca o botão apertado. */
+  :is(.chave, .filtros) button[aria-pressed="true"] { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+}
+
+.erros { display: grid; gap: 22px; margin: 0; padding: 0; list-style: none; }
+.erros li { display: grid; gap: 8px; }
+.erros p { color: var(--color-ink); font-size: 16px; line-height: 1.6; }
+.limites { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+.limites li { padding-block: 16px; border-top: 1px solid var(--line); font-size: 17px; line-height: 1.55; }
+.limites li:first-child { border-top: 0; padding-top: 0; }
+
+@media (max-width: 900px) {
+  .topo { padding-block: 12px 28px; }
+  .mesa, .bloco { grid-template-columns: minmax(0, 1fr); }
+  .mesa { gap: 48px; }
+  .mesa + .bloco { margin-top: 48px; }
+  .bloco { padding-block: 48px; }
+}
+@media (max-width: 600px) {
+  .achados li { grid-template-columns: 1fr; gap: 4px; }
+}
