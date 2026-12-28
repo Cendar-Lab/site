@@ -16,6 +16,8 @@ type Page = {
 
 const pages: { route: string; metadata: Metadata }[] = [];
 for (const file of new Glob("app/**/page.tsx").scanSync()) {
+  // The /pt catch-all only answers "not found": it publishes no address.
+  if (file.includes("[...")) continue;
   const page = await import(`../${file}`) as Page;
   for (const params of page.generateStaticParams ? await page.generateStaticParams() : [{}]) {
     let route = file.replace(/\\/g, "/").replace(/^app|\/\([^)]+\)|\/page\.tsx$/g, "");
